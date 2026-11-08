@@ -17,6 +17,7 @@
 \showtodostrue
 \newcommand{\todo}[1]{\ifshowtodos\textcolor{red}{\textbf{[TODO:} #1\textbf{]}}\fi}
 
+\setlength{\emergencystretch}{1.5em}
 \newcommand{\pce}{\mathrm{PCE}}
 \newcommand{\Khat}{\hat{K}}
 
@@ -117,7 +118,9 @@ iPhone generations? We answer it on public photos in the wild, and we report thr
   \item \textbf{The phone's own fingerprint survives underneath.} Subtracting the shared pattern, estimated from
     strangers' photos, and ranking each photo within the line-up instead of against a fixed threshold restores
     identification to a median of 77\% with five photos on nine models from the iPhone~16 to the 18
-    (Section~\ref{sec:recovery}).
+    (Section~\ref{sec:recovery}). Concurrent work by Loison et al.~\cite{loison2026newhope} reaches the same
+    conclusion for the iPhone~17 Pro Max and two Android models with a cohort-normalised score; we add the removal
+    of the shared pattern from the fingerprints themselves, and the generational picture.
 \end{enumerate}
 
 \noindent We also measure how resizing, JPEG recompression and messenger-style copies reduce identification
@@ -144,7 +147,10 @@ threshold of 60 used in much later work. Fridrich~\cite{fridrich2009digital} sur
 Li~\cite{lin2016preprocessing} suppress periodic artifacts by equalising peaks in the spectrum of the reference
 pattern, a step we also use. Model-level traces, by contrast, are the target of camera-model fingerprints such as
 Noiseprint~\cite{cozzolino2020noiseprint}; the shared pattern we report is a trace of this kind that leaks into the
-device-level fingerprint.
+device-level fingerprint. Learned device fingerprints, such as that of Manisha et al.~\cite{manisha2022beyond},
+which lives in lower frequency bands and resists rotation, gamma correction and strong JPEG compression, are an
+alternative to PRNU. We stay with the classical pipeline because its statistic has a known null distribution and a
+calibrated threshold, and because the failure we report is a failure of exactly that calibration.
 
 \paragraph{PRNU on modern smartphones.}
 Iuliani et al.~\cite{iuliani2021leak} tested over \num{33000} Flickr photos from 45 smartphone and 25 DSLR models and
@@ -154,9 +160,23 @@ confirmed the effect on a controlled set of 22 smartphones of five brands. Joshi
 showed that the PRNU estimated from one imaging pipeline may not match photos from another pipeline of the same
 device. Baracchi et al.~\cite{baracchi2021facing} studied source attribution on the iPhone~X, and V{\'a}zquez-Pad{\'i}n
 et al.~\cite{vazquez2026apple} found a synthetic noise pattern in the defocused regions of iPhone portrait-mode
-photos that causes false PRNU matches. Our work extends this line to every iPhone generation from 2013 to 2026, dates
-the onset of a model-wide pattern to the iPhone~16, separates it from the sensor with RAW captures, and shows that the
-device fingerprint can be recovered from ordinary photos.
+photos that causes false PRNU matches. Nisar Bhat and Bianchi~\cite{bhat2022investigating} model how
+computational photography produces non-unique artifacts and propose two detectors that flag affected images, so that
+they can be excluded from analysis. Montibeller et al.~\cite{montibeller2024shedding} trace further leaks to visible
+watermarks and to peaks in the Fourier magnitude of specific Xiaomi and Samsung models, and Butora and
+Bas~\cite{butora2024detection} detect a pattern added by Adobe software.
+
+Closest to our work, and concurrent with it, Loison et al.~\cite{loison2026newhope} study 30 recent smartphones of
+three models (Google Pixel~10 Pro and Pro~XL, Samsung Galaxy~S25~Ultra and iPhone~17~Pro~Max), ten users per model,
+with photos from each model's default processing. They find that a component shared by all fingerprints of a model
+inflates the signed PCE, and propose $\Delta$sPCE: the signed PCE against the candidate's fingerprint minus its mean
+against the other candidates of the same model and software version, in the spirit of T-norm score normalisation.
+For the iPhone~17~Pro~Max, $\Delta$sPCE raises the true-positive rate at 5\% false positives from 11.2\% to 93.8\%
+(iOS~26.1). Our results agree with theirs where they overlap. We differ in scope and in method: we cover 28 iPhone
+models from 2013 to 2026 and date the onset of the shared pattern to the iPhone~16; we locate it in Apple's
+processing with RAW and third-party captures; we remove it from the fingerprints and residuals using a disjoint pool
+of strangers, a step Loison et al.\ leave as an open question; and we measure the effect of resizing and
+recompression.
 
 \paragraph{Data sets.}
 Dresden~\cite{gloe2010dresden} holds compact and DSLR cameras, and VISION~\cite{shullani2017vision} holds 35
@@ -234,7 +254,9 @@ fingerprint and from every test residual before scoring.
 \todo{Confirm the estimator: plain subtraction of $\bar K_m$, or projection of $\Khat$ and $W$ onto the orthogonal
 complement of $\bar K_m$; the size of the stranger pool; whether $\bar K_m$ is cleaned up before subtraction.}
 We then decide by rank within the line-up, assigning a photo to the phone whose fingerprint gives the highest PCE,
-rather than by comparing the PCE with a fixed threshold.
+rather than by comparing the PCE with a fixed threshold. Ranking is invariant to any score offset common to all
+candidates, the offset that $\Delta$sPCE~\cite{loison2026newhope} subtracts explicitly; the subtraction of
+$\bar K_m$, in contrast, acts on the signals before scoring and does not depend on the line-up.
 \todo{If the decision combines rank with an absolute threshold (the post says ``as well as against a fixed
 threshold''), state the rule.}
 
@@ -546,9 +568,11 @@ clean-up, nearly independent across devices. That assumption fails for every iPh
 leaves a model-wide component, and single photos of strangers pass the threshold almost always. A PCE above 60 for a
 recent iPhone is therefore not evidence of a common source. We suggest three safeguards: estimate and remove the
 model's shared pattern from photos of unrelated phones of the same model; report a match relative to a cohort of
-other phones of that model, not only against a fixed threshold; and prefer RAW reference frames when the phone itself
-is available. The same safeguards apply wherever processing adds non-unique artifacts, as reported for other
-brands~\cite{iuliani2021leak,albisani2021checking}.
+other phones of that model, not only against a fixed threshold, as $\Delta$sPCE does~\cite{loison2026newhope};
+and prefer RAW reference frames when the phone itself is available. Where neither is possible, images affected by
+non-unique artifacts can at least be flagged and set aside~\cite{bhat2022investigating}. The same safeguards apply
+wherever processing adds non-unique artifacts, as reported for other
+brands~\cite{iuliani2021leak,albisani2021checking,montibeller2024shedding}.
 
 \paragraph{For privacy.}
 The test in our line-ups uses only public photos and only pixels: no metadata enters the score. Five photos that a
