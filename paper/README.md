@@ -1,4 +1,4 @@
-# Paper: Which iPhone took this photo?
+# Paper: When Camera Fingerprints Collide
 
 The arXiv preprint of the post, in ACM `sigconf` format (the IH&MMSec template).
 
