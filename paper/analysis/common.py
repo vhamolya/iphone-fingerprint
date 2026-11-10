@@ -42,27 +42,50 @@ def strict_originals() -> pd.DataFrame:
 
 
 def fetch(paths, name: str):
-    """Download the given manifest file_paths that are not on disk yet, in one rsync call."""
+    """Download the given manifest file_paths that are not on disk yet: one rsync per model folder, so that each
+    connection stays short. The server refuses connections after a burst of retries, so retries back off."""
     missing = [p for p in paths if not (DATA / p).exists()]
     if not missing:
         return
-    listing = WORK / f'fetch_{name}.txt'
-    listing.write_text('\n'.join(missing) + '\n')
-    print(f'Fetching {len(missing)} photos ...', flush=True)
-    # 0: done. 23/24: some files are listed in the manifest but absent on the server; the analyses skip them.
-    # Anything else (255: the server dropped the connection) is retried; rsync resumes where it stopped.
-    for attempt in range(20):
-        done = subprocess.run(['rsync', '-a', '--partial', '--timeout=120', f'--files-from={listing}',
-                               'camera-look:iphone/', f'{DATA}/'])
-        if done.returncode in (0, 23, 24):
-            break
-        print(f'rsync exited with {done.returncode}; retry {attempt + 1}', flush=True)
-        time.sleep(30)
-    else:
-        raise SystemExit('rsync kept failing')
+    folders = {}
+    for p in missing:
+        folders.setdefault(str(Path(p).parent), []).append(p)
+    print(f'Fetching {len(missing)} photos from {len(folders)} folders ...', flush=True)
+    for folder, files in sorted(folders.items()):
+        listing = WORK / f'fetch_{name}_{Path(folder).name}.txt'
+        listing.write_text('\n'.join(files) + '\n')
+        # 0: done. 23/24: some listed files are absent on the server; the analyses skip them.
+        # Anything else (255: the connection dropped or was refused) is retried; rsync resumes where it stopped.
+        for attempt in range(6):
+            done = subprocess.run(['rsync', '-a', '--partial', '--timeout=120', f'--files-from={listing}',
+                                   'camera-look:iphone/', f'{DATA}/'])
+            if done.returncode in (0, 23, 24):
+                break
+            wait = min(60 * 2 ** attempt, 900)
+            print(f'{folder}: rsync exited with {done.returncode}; retry in {wait} s', flush=True)
+            time.sleep(wait)
+        else:
+            raise SystemExit(f'{folder}: rsync kept failing; try again later')
+        print(f'{folder}: {len(files)} photos done', flush=True)
     absent = [p for p in paths if not (DATA / p).exists()]
     if absent:
         print(f'{len(absent)} photos are not on the server and are skipped.', flush=True)
+
+
+def usable_on_disk(s: pd.DataFrame) -> set[str]:
+    """Downloaded photos whose stored frame is the expected sensor-order size, read from the file headers."""
+    from PIL import Image
+    on_disk = [p for p in s.file_path if (DATA / p).exists()]
+    expected = s.set_index('file_path').mp
+    ok = set()
+    for p in on_disk:
+        try:
+            w, h = Image.open(DATA / p).size
+        except Exception:
+            continue
+        if (h, w) == SENSOR.get(int(expected[p]) if expected[p] == expected[p] else 0):
+            ok.add(p)
+    return ok
 
 
 def _partial(args):

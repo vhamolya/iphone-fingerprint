@@ -14,7 +14,7 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 import pandas as pd
 
-from common import DATA, RESULTS, SENSOR, WORK, fetch, fingerprint, fp, strict_originals
+from common import DATA, RESULTS, SENSOR, WORK, fetch, fingerprint, fp, strict_originals, usable_on_disk
 
 MODELS = ['iPhone 12', 'iPhone 13', 'iPhone 14', 'iPhone 14 Pro', 'iPhone 15', 'iPhone 15 Pro', 'iPhone 15 Pro Max',
           'iPhone 16', 'iPhone 16 Pro', 'iPhone 16 Pro Max', 'iPhone 16e', 'iPhone 17', 'iPhone 17 Pro Max']
@@ -24,12 +24,16 @@ SPLITS = 3           # splits of one cell's photographers into two groups; the t
 SEED = 2027
 
 
-def pool_of(c: pd.DataFrame, rng) -> pd.DataFrame:
+def pool_of(c: pd.DataFrame, rng, ready: set[str]) -> pd.DataFrame:
     """2 × PER_GROUP photos of one cell, from as many photographers as possible: one each in turn."""
-    by_owner = {o: list(g.sample(frac=1, random_state=int(rng.integers(1 << 31))).file_path)
+    # Random order, except that usable photos already on disk come first: the choice is random either way, and this
+    # saves downloading a new random set after a change of plan. pop() takes from the end of each list.
+    by_owner = {o: sorted(g.sample(frac=1, random_state=int(rng.integers(1 << 31))).file_path,
+                          key=lambda p: p in ready)
                 for o, g in c.groupby('owner')}
     order = list(by_owner)
     rng.shuffle(order)
+    order.sort(key=lambda o: by_owner[o][-1] not in ready)
     chosen = []
     while len(chosen) < 2 * PER_GROUP and any(by_owner.values()):
         for o in order:
@@ -54,6 +58,7 @@ def halves(pool: pd.DataFrame, rng) -> tuple[list[str], list[str]]:
 
 def plan(s: pd.DataFrame):
     rng = np.random.default_rng(SEED)
+    ready = usable_on_disk(s)
     cells = []
     for model in MODELS:
         t = s[s.phone == model]
@@ -62,7 +67,7 @@ def plan(s: pd.DataFrame):
         for ios, c in t.groupby('ios_major'):
             if c.owner.nunique() < MIN_OWNERS:
                 continue
-            pool = pool_of(c, rng)
+            pool = pool_of(c, rng, ready)
             for split in range(SPLITS):
                 a, b = halves(pool, rng)
                 cells.append(dict(model=model, ios=int(ios), mp=int(mp), split=split,
