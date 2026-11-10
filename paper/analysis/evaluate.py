@@ -1,0 +1,95 @@
+"""Metrics for the line-ups of lineups.py: rank-1 identification and verification, for four scores.
+
+  plain           PCE after the clean-up (the post's method)
+  dspce           ΔsPCE: plain minus its mean over the other phones of the line-up (Loison et al., 2026)
+  removed         PCE with the strangers' shared pattern projected out
+  removed+dspce   both
+
+Within one line-up, ΔsPCE shifts every candidate's score of a test photo by the same amount, so it never changes
+which phone ranks first. It changes verification, where one threshold applies to every test photo.
+
+Run: uv run --with pandas --with pyarrow paper/analysis/evaluate.py
+Writes paper/analysis/results/lineups.csv (numbers only).
+"""
+import numpy as np
+import pandas as pd
+
+from common import RESULTS, WORK
+
+LINEUP = 15
+DRAWS = 200
+SEED = 2027
+THRESHOLD = 60
+
+
+def tpr_at(same, diff, fpr):
+    t = np.quantile(diff, 1 - fpr)
+    return float((same > t).mean())
+
+
+def eer(same, diff):
+    ts = np.quantile(np.r_[same, diff], np.linspace(0, 1, 401))
+    gaps = [abs((diff > t).mean() - (same <= t).mean()) for t in ts]
+    t = ts[int(np.argmin(gaps))]
+    return float(((diff > t).mean() + (same <= t).mean()) / 2)
+
+
+def auc(same, diff):
+    ranks = pd.Series(np.r_[same, diff]).rank().to_numpy()
+    return float((ranks[:len(same)].sum() - len(same) * (len(same) + 1) / 2) / (len(same) * len(diff)))
+
+
+def evaluate(model: str, scores: pd.DataFrame, rng) -> dict:
+    n = scores.candidate.nunique()
+    true = scores.groupby('test').true.first().to_numpy()
+    mats = {v: scores.pivot(index='test', columns='candidate', values=v).to_numpy() for v in ('plain', 'removed')}
+    acc = {k: [] for k in ('plain1', 'removed1', 'plain5', 'removed5')}
+    ver = {k: ([], []) for k in ('plain', 'dspce', 'removed', 'removed+dspce')}
+    for _ in range(DRAWS):
+        lineup = rng.choice(n, size=min(LINEUP, n), replace=False)
+        tests = np.flatnonzero(np.isin(true, lineup))
+        where = {j: i for i, j in enumerate(lineup)}
+        t_idx = np.array([where[j] for j in true[tests]])
+        for v, m in mats.items():
+            sub = m[np.ix_(tests, lineup)]
+            acc[f'{v}1'].append((sub.argmax(1) == t_idx).mean())
+            # five test photos: the mean score of a phone's test photos against each candidate
+            per_phone = pd.DataFrame(sub).groupby(t_idx).mean()
+            acc[f'{v}5'].append((per_phone.to_numpy().argmax(1) == per_phone.index.to_numpy()).mean())
+            d = sub - (sub.sum(1, keepdims=True) - sub) / (sub.shape[1] - 1)
+            same = np.zeros(sub.shape, bool)
+            same[np.arange(len(tests)), t_idx] = True
+            for name, x in ((v, sub), (f'{v}+dspce' if v == 'removed' else 'dspce', d)):
+                ver[name][0].append(x[same])
+                ver[name][1].append(x[~same])
+    row = dict(model=model, phones=n, test_photos=len(true), chance=1 / min(LINEUP, n))
+    for k, vals in acc.items():
+        row[f'rank1_{k}'] = float(np.median(vals))
+        row[f'rank1_{k}_lo'], row[f'rank1_{k}_hi'] = np.quantile(vals, [0.025, 0.975])
+    for name, (same, diff) in ver.items():
+        same, diff = np.concatenate(same), np.concatenate(diff)
+        row[f'auc_{name}'] = auc(same, diff)
+        row[f'eer_{name}'] = eer(same, diff)
+        row[f'tpr1_{name}'] = tpr_at(same, diff, 0.01)
+        row[f'tpr5_{name}'] = tpr_at(same, diff, 0.05)
+        if name in ('plain', 'removed'):
+            row[f'far60_{name}'] = float((diff > THRESHOLD).mean())
+            row[f'tpr60_{name}'] = float((same > THRESHOLD).mean())
+    return row
+
+
+def main():
+    rng = np.random.default_rng(SEED)
+    rows = []
+    for path in sorted((WORK / 'lineups').glob('*/scores.csv')):
+        model = path.parent.name.replace('_', ' ')
+        rows.append(evaluate(model, pd.read_csv(path), rng))
+    out = pd.DataFrame(rows).round(4)
+    out.to_csv(RESULTS / 'lineups.csv', index=False)
+    cols = ['model', 'phones', 'test_photos', 'rank1_plain1', 'rank1_removed1', 'rank1_plain5', 'rank1_removed5',
+            'far60_plain', 'tpr5_plain', 'tpr5_dspce', 'tpr5_removed', 'tpr5_removed+dspce']
+    print(out[cols].to_string(index=False))
+
+
+if __name__ == '__main__':
+    main()
