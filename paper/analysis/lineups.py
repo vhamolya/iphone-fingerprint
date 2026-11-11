@@ -86,7 +86,10 @@ def _score(args):
     path, kdir, n = args
     ks = [np.load(kdir / f'k{j}.npy', mmap_mode='r') for j in range(n)]
     s = np.load(kdir / 's.npy')
-    photo = fp.load(DATA / path)
+    try:
+        photo = fp.load(DATA / path)
+    except Exception:  # absent on the server, truncated or unreadable
+        return None
     if photo.shape != ks[0].shape:
         return None
     w = fp.zero_mean(fp.noise(photo))

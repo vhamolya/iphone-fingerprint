@@ -40,6 +40,12 @@ def auc(same, diff):
 
 
 def evaluate(model: str, scores: pd.DataFrame, rng) -> dict:
+    # A phone none of whose fingerprint photos was usable has K̂ = 0 and NaN scores: drop it and its test photos.
+    empty = set(scores.candidate[scores.plain.isna() | scores.removed.isna()])
+    scores = scores[~scores.candidate.isin(empty) & ~scores.true.isin(empty)].copy()
+    keep = sorted(scores.candidate.unique())
+    scores['candidate'] = scores.candidate.map({j: i for i, j in enumerate(keep)})
+    scores['true'] = scores.true.map({j: i for i, j in enumerate(keep)})
     n = scores.candidate.nunique()
     true = scores.groupby('test').true.first().to_numpy()
     mats = {v: scores.pivot(index='test', columns='candidate', values=v).to_numpy() for v in ('plain', 'removed')}
