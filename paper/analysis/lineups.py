@@ -117,6 +117,8 @@ def run(model: str):
     if '--dry-run' in sys.argv:
         return
     fetch(paths, f'lineups_{kdir.name}')
+    if '--fetch-only' in sys.argv:
+        return
     with ProcessPoolExecutor(16) as pool:
         k_s, used = fingerprint(strangers, shape, pool)
         np.save(kdir / 's.npy', fp.clean_up(k_s))
