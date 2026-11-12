@@ -85,11 +85,11 @@ def evaluate(model: str, scores: pd.DataFrame, rng) -> dict:
 
 
 def main():
-    rng = np.random.default_rng(SEED)
     rows = []
     for path in sorted((WORK / 'lineups').glob('*/scores.csv')):
         model = path.parent.name.replace('_', ' ')
-        rows.append(evaluate(model, pd.read_csv(path), rng))
+        # one seed per model, so adding a model does not change the others' line-ups
+        rows.append(evaluate(model, pd.read_csv(path), np.random.default_rng([SEED, sum(map(ord, model))])))
     out = pd.DataFrame(rows).round(4)
     out.to_csv(RESULTS / 'lineups.csv', index=False)
     cols = ['model', 'phones', 'test_photos', 'rank1_plain1', 'rank1_removed1', 'rank1_plain5', 'rank1_removed5',
