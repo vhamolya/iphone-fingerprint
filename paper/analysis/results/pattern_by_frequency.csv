@@ -1,0 +1,19 @@
+pair,band,coherence,share_of_agreement,share_of_energy
+16 family vs 17 family,0.00-0.02,0.2026,0.0008,0.0007
+16 family vs 17 family,0.02-0.05,0.2205,0.0067,0.0052
+16 family vs 17 family,0.05-0.10,0.2049,0.0373,0.0313
+16 family vs 17 family,0.10-0.18,0.2358,0.1876,0.1383
+16 family vs 17 family,0.18-0.25,0.2532,0.313,0.2158
+16 family vs 17 family,0.25-0.35,0.1403,0.2738,0.3411
+16 family vs 17 family,0.35-0.50,0.108,0.1441,0.2289
+16 family vs 17 family,0.50-0.75,0.1609,0.0366,0.0387
+16 family vs 17 family,all,0.1733,1.0,1.0
+iPhone 15 vs 15 Pro,0.00-0.02,0.1232,0.0178,0.0009
+iPhone 15 vs 15 Pro,0.02-0.05,0.0004,0.0003,0.0054
+iPhone 15 vs 15 Pro,0.05-0.10,-0.0021,-0.0115,0.0323
+iPhone 15 vs 15 Pro,0.10-0.18,0.0029,0.062,0.1288
+iPhone 15 vs 15 Pro,0.18-0.25,0.0009,0.0274,0.1877
+iPhone 15 vs 15 Pro,0.25-0.35,0.0033,0.1849,0.3304
+iPhone 15 vs 15 Pro,0.35-0.50,0.011,0.4846,0.2635
+iPhone 15 vs 15 Pro,0.50-0.75,0.0273,0.2346,0.0511
+iPhone 15 vs 15 Pro,all,0.006,1.0,1.0
