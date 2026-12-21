@@ -10,6 +10,7 @@
 Run after lineups.py and authenticity.py:  uv run --with pandas --with pyarrow paper/analysis/pattern_structure.py
 """
 import itertools
+import sys
 
 import numpy as np
 import pandas as pd
@@ -20,6 +21,7 @@ from common import RESULTS, WORK
 from lineups import pce_fast
 
 OLD = ['iPhone 15', 'iPhone 15 Pro']
+LATER = ['iPhone 16 Plus', 'iPhone 18 Pro', 'iPhone 18 Pro Max']   # line-ups added later; not in the pooled pattern
 BANDS = [0, 0.02, 0.05, 0.10, 0.18, 0.25, 0.35, 0.50, 0.75]      # cycles per pixel; 0.18 is a 2048-pixel copy's limit
 
 
@@ -28,7 +30,7 @@ def s_of(model: str) -> np.ndarray:
 
 
 def across_models():
-    models = OLD + NEW
+    models = OLD + NEW + LATER
     s = {m: s_of(m) for m in models}
     table = pd.DataFrame(np.nan, index=models, columns=models)
     for a, b in itertools.combinations(models, 2):
@@ -61,4 +63,5 @@ def by_frequency():
 
 if __name__ == '__main__':
     across_models()
-    by_frequency()
+    if '--across-only' not in sys.argv:
+        by_frequency()

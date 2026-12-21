@@ -1,0 +1,133 @@
+model,megapixels,split,photographers,photos_a,photos_b,pce
+iPhone 6s Plus,12,0,80,35,34,16.1
+iPhone 6s Plus,12,1,80,34,35,12.6
+iPhone 6s Plus,12,2,80,32,37,8.4
+iPhone 6s,12,0,80,40,40,11.1
+iPhone 6s,12,1,80,40,40,6.0
+iPhone 6s,12,2,80,40,40,14.1
+iPhone SE,12,0,80,36,34,4.0
+iPhone SE,12,1,80,35,35,28.0
+iPhone SE,12,2,80,34,36,14.7
+iPhone 7 Plus,12,0,80,37,34,-0.3
+iPhone 7 Plus,12,1,80,35,36,0.7
+iPhone 7 Plus,12,2,80,38,33,0.5
+iPhone 7,12,0,80,40,40,6.1
+iPhone 7,12,1,80,40,40,4.5
+iPhone 7,12,2,80,40,40,0.7
+iPhone 8,12,0,80,40,40,2.0
+iPhone 8,12,1,80,40,40,3.0
+iPhone 8,12,2,80,40,40,-0.1
+iPhone 8 Plus,12,0,80,34,34,1.2
+iPhone 8 Plus,12,1,80,35,33,11.3
+iPhone 8 Plus,12,2,80,35,33,3.3
+iPhone X,12,0,80,40,40,12.7
+iPhone X,12,1,80,40,40,6.5
+iPhone X,12,2,80,40,40,8.5
+iPhone XS Max,12,0,80,32,34,26.6
+iPhone XS Max,12,1,80,36,30,21.0
+iPhone XS Max,12,2,80,34,32,19.2
+iPhone XS,12,0,80,40,40,17.3
+iPhone XS,12,1,80,40,40,34.2
+iPhone XS,12,2,80,40,40,9.0
+iPhone XR,12,0,80,40,40,10.6
+iPhone XR,12,1,80,40,40,16.3
+iPhone XR,12,2,80,40,40,17.2
+iPhone 11 Pro Max,12,0,80,34,33,0.8
+iPhone 11 Pro Max,12,1,80,34,33,0.6
+iPhone 11 Pro Max,12,2,80,36,31,2.4
+iPhone 11 Pro,12,0,80,40,40,4.2
+iPhone 11 Pro,12,1,80,40,40,6.8
+iPhone 11 Pro,12,2,80,40,40,16.8
+iPhone 11,12,0,80,40,40,27.5
+iPhone 11,12,1,80,40,40,47.0
+iPhone 11,12,2,80,40,40,40.1
+iPhone SE (2nd generation),12,0,80,40,40,38.9
+iPhone SE (2nd generation),12,1,80,40,40,46.5
+iPhone SE (2nd generation),12,2,80,40,40,54.5
+iPhone 12 Pro Max,12,0,80,31,35,50.1
+iPhone 12 Pro Max,12,1,80,29,37,33.9
+iPhone 12 Pro Max,12,2,80,33,33,28.0
+iPhone 12 Pro,12,0,80,40,40,24.2
+iPhone 12 Pro,12,1,80,40,40,22.9
+iPhone 12 Pro,12,2,80,40,40,31.8
+iPhone 12,12,0,80,40,40,51.4
+iPhone 12,12,1,80,40,40,37.8
+iPhone 12,12,2,80,40,40,64.9
+iPhone 12 mini,12,0,80,34,36,46.6
+iPhone 12 mini,12,1,80,34,36,31.7
+iPhone 12 mini,12,2,80,35,35,33.5
+iPhone 13 Pro,12,0,80,40,40,44.6
+iPhone 13 Pro,12,1,80,40,40,35.5
+iPhone 13 Pro,12,2,80,40,40,50.2
+iPhone 13,12,0,80,40,40,48.5
+iPhone 13,12,1,80,40,40,35.3
+iPhone 13,12,2,80,40,40,36.2
+iPhone 13 Pro Max,12,0,80,34,32,19.4
+iPhone 13 Pro Max,12,1,80,32,34,35.7
+iPhone 13 Pro Max,12,2,80,30,36,32.6
+iPhone 13 mini,12,0,80,38,35,52.6
+iPhone 13 mini,12,1,80,39,34,48.3
+iPhone 13 mini,12,2,80,35,38,36.8
+iPhone SE (3rd generation),12,0,80,34,35,7.7
+iPhone SE (3rd generation),12,1,80,34,35,22.3
+iPhone SE (3rd generation),12,2,80,36,33,25.2
+iPhone 14 Pro Max,12,0,80,32,31,13.8
+iPhone 14 Pro Max,12,1,80,35,28,4.0
+iPhone 14 Pro Max,12,2,80,31,32,10.5
+iPhone 14 Pro,12,0,80,40,40,42.0
+iPhone 14 Pro,12,1,80,40,40,46.4
+iPhone 14 Pro,12,2,80,40,40,50.7
+iPhone 14 Plus,12,0,80,36,33,57.3
+iPhone 14 Plus,12,1,80,32,37,74.5
+iPhone 14 Plus,12,2,80,33,36,60.0
+iPhone 14,12,0,80,40,40,75.4
+iPhone 14,12,1,80,40,40,59.7
+iPhone 14,12,2,80,40,40,63.6
+iPhone 15 Pro Max,24,0,80,40,40,64.5
+iPhone 15 Pro Max,24,1,80,40,40,66.2
+iPhone 15 Pro Max,24,2,80,40,40,59.0
+iPhone 15 Pro,24,0,80,39,40,131.3
+iPhone 15 Pro,24,1,80,39,40,81.8
+iPhone 15 Pro,24,2,80,39,40,104.2
+iPhone 15 Plus,24,0,80,40,40,76.4
+iPhone 15 Plus,24,1,80,40,40,63.2
+iPhone 15 Plus,24,2,80,40,40,94.4
+iPhone 15,24,0,80,40,40,151.7
+iPhone 15,24,1,80,40,40,137.1
+iPhone 15,24,2,80,40,40,137.9
+iPhone 16,24,0,80,40,40,4456.5
+iPhone 16,24,1,80,40,40,4276.0
+iPhone 16,24,2,80,40,40,4278.4
+iPhone 16 Pro Max,24,0,80,40,40,6101.9
+iPhone 16 Pro Max,24,1,80,40,40,5623.6
+iPhone 16 Pro Max,24,2,80,40,40,6039.6
+iPhone 16 Pro,24,0,80,40,40,8842.4
+iPhone 16 Pro,24,1,80,40,40,9542.8
+iPhone 16 Pro,24,2,80,40,40,9227.1
+iPhone 16 Plus,24,0,80,40,40,8417.0
+iPhone 16 Plus,24,1,80,40,40,8408.2
+iPhone 16 Plus,24,2,80,40,40,8437.0
+iPhone 16e,24,0,80,40,40,2554.4
+iPhone 16e,24,1,80,40,40,2427.5
+iPhone 16e,24,2,80,40,40,2798.5
+iPhone Air,24,0,80,40,40,17713.2
+iPhone Air,24,1,80,40,40,17835.6
+iPhone Air,24,2,80,40,40,19583.7
+iPhone 17,24,0,80,40,40,14914.1
+iPhone 17,24,1,80,40,40,15779.4
+iPhone 17,24,2,80,40,40,16037.7
+iPhone 17 Pro Max,24,0,80,40,40,13322.8
+iPhone 17 Pro Max,24,1,80,40,40,12266.9
+iPhone 17 Pro Max,24,2,80,40,40,12491.7
+iPhone 17 Pro,24,0,80,40,40,11518.7
+iPhone 17 Pro,24,1,80,40,40,11430.8
+iPhone 17 Pro,24,2,80,40,40,11774.0
+iPhone 17e,24,0,80,40,40,8643.6
+iPhone 17e,24,1,80,40,40,9510.5
+iPhone 17e,24,2,80,40,40,8283.8
+iPhone 18 Pro,24,0,80,40,40,8215.3
+iPhone 18 Pro,24,1,80,40,40,8778.7
+iPhone 18 Pro,24,2,80,40,40,8150.1
+iPhone 18 Pro Max,24,0,73,36,37,6409.7
+iPhone 18 Pro Max,24,1,73,36,37,6504.8
+iPhone 18 Pro Max,24,2,73,37,36,6492.9

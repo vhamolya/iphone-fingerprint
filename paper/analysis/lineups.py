@@ -116,7 +116,8 @@ def run(model: str):
           f'{len(strangers)} strangers, {len(paths)} photos, {size:.1f} GB', flush=True)
     if '--dry-run' in sys.argv:
         return
-    fetch(paths, f'lineups_{kdir.name}')
+    if '--offline' not in sys.argv:                 # use what is on disk; photos not there are skipped
+        fetch(paths, f'lineups_{kdir.name}')
     if '--fetch-only' in sys.argv:
         return
     with ProcessPoolExecutor(16) as pool:
