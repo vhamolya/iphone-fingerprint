@@ -1,0 +1,85 @@
+split,a,b,kind,pce
+0,H (iPhone 17 Pro Max),H (iPhone 17 Pro Max),same phone,148127.7
+0,H (iPhone 17 Pro Max),K (iPhone 17 Pro Max),"different phones, same model",146.8
+0,H (iPhone 17 Pro Max),K (iPhone 17 Pro Max),"different phones, same model",157.6
+0,H (iPhone 17 Pro Max),N (iPhone 16 Pro Max),different models,87.0
+0,H (iPhone 17 Pro Max),N (iPhone 16 Pro Max),different models,90.1
+0,H (iPhone 17 Pro Max),R (iPhone 17 Pro Max),"different phones, same model",466.9
+0,H (iPhone 17 Pro Max),R (iPhone 17 Pro Max),"different phones, same model",633.0
+0,H (iPhone 17 Pro Max),K (iPhone 17 Pro Max),"different phones, same model",288.4
+0,H (iPhone 17 Pro Max),K (iPhone 17 Pro Max),"different phones, same model",345.8
+0,H (iPhone 17 Pro Max),N (iPhone 16 Pro Max),different models,111.3
+0,H (iPhone 17 Pro Max),N (iPhone 16 Pro Max),different models,213.1
+0,H (iPhone 17 Pro Max),R (iPhone 17 Pro Max),"different phones, same model",736.4
+0,H (iPhone 17 Pro Max),R (iPhone 17 Pro Max),"different phones, same model",920.8
+0,K (iPhone 17 Pro Max),K (iPhone 17 Pro Max),same phone,89144.5
+0,K (iPhone 17 Pro Max),N (iPhone 16 Pro Max),different models,49.9
+0,K (iPhone 17 Pro Max),N (iPhone 16 Pro Max),different models,76.1
+0,K (iPhone 17 Pro Max),R (iPhone 17 Pro Max),"different phones, same model",263.0
+0,K (iPhone 17 Pro Max),R (iPhone 17 Pro Max),"different phones, same model",323.5
+0,K (iPhone 17 Pro Max),N (iPhone 16 Pro Max),different models,42.5
+0,K (iPhone 17 Pro Max),N (iPhone 16 Pro Max),different models,50.3
+0,K (iPhone 17 Pro Max),R (iPhone 17 Pro Max),"different phones, same model",303.7
+0,K (iPhone 17 Pro Max),R (iPhone 17 Pro Max),"different phones, same model",351.1
+0,N (iPhone 16 Pro Max),N (iPhone 16 Pro Max),same phone,113126.8
+0,N (iPhone 16 Pro Max),R (iPhone 17 Pro Max),different models,155.4
+0,N (iPhone 16 Pro Max),R (iPhone 17 Pro Max),different models,201.8
+0,N (iPhone 16 Pro Max),R (iPhone 17 Pro Max),different models,179.2
+0,N (iPhone 16 Pro Max),R (iPhone 17 Pro Max),different models,236.7
+0,R (iPhone 17 Pro Max),R (iPhone 17 Pro Max),same phone,572906.2
+1,H (iPhone 17 Pro Max),H (iPhone 17 Pro Max),same phone,78162.6
+1,H (iPhone 17 Pro Max),K (iPhone 17 Pro Max),"different phones, same model",128.8
+1,H (iPhone 17 Pro Max),K (iPhone 17 Pro Max),"different phones, same model",92.1
+1,H (iPhone 17 Pro Max),N (iPhone 16 Pro Max),different models,72.9
+1,H (iPhone 17 Pro Max),N (iPhone 16 Pro Max),different models,31.1
+1,H (iPhone 17 Pro Max),R (iPhone 17 Pro Max),"different phones, same model",361.4
+1,H (iPhone 17 Pro Max),R (iPhone 17 Pro Max),"different phones, same model",241.6
+1,H (iPhone 17 Pro Max),K (iPhone 17 Pro Max),"different phones, same model",276.1
+1,H (iPhone 17 Pro Max),K (iPhone 17 Pro Max),"different phones, same model",305.4
+1,H (iPhone 17 Pro Max),N (iPhone 16 Pro Max),different models,157.0
+1,H (iPhone 17 Pro Max),N (iPhone 16 Pro Max),different models,122.6
+1,H (iPhone 17 Pro Max),R (iPhone 17 Pro Max),"different phones, same model",696.0
+1,H (iPhone 17 Pro Max),R (iPhone 17 Pro Max),"different phones, same model",762.9
+1,K (iPhone 17 Pro Max),K (iPhone 17 Pro Max),same phone,88001.4
+1,K (iPhone 17 Pro Max),N (iPhone 16 Pro Max),different models,73.2
+1,K (iPhone 17 Pro Max),N (iPhone 16 Pro Max),different models,40.6
+1,K (iPhone 17 Pro Max),R (iPhone 17 Pro Max),"different phones, same model",278.6
+1,K (iPhone 17 Pro Max),R (iPhone 17 Pro Max),"different phones, same model",310.6
+1,K (iPhone 17 Pro Max),N (iPhone 16 Pro Max),different models,73.8
+1,K (iPhone 17 Pro Max),N (iPhone 16 Pro Max),different models,39.0
+1,K (iPhone 17 Pro Max),R (iPhone 17 Pro Max),"different phones, same model",307.5
+1,K (iPhone 17 Pro Max),R (iPhone 17 Pro Max),"different phones, same model",317.4
+1,N (iPhone 16 Pro Max),N (iPhone 16 Pro Max),same phone,109663.0
+1,N (iPhone 16 Pro Max),R (iPhone 17 Pro Max),different models,254.0
+1,N (iPhone 16 Pro Max),R (iPhone 17 Pro Max),different models,189.6
+1,N (iPhone 16 Pro Max),R (iPhone 17 Pro Max),different models,156.8
+1,N (iPhone 16 Pro Max),R (iPhone 17 Pro Max),different models,118.5
+1,R (iPhone 17 Pro Max),R (iPhone 17 Pro Max),same phone,478166.2
+2,H (iPhone 17 Pro Max),H (iPhone 17 Pro Max),same phone,72114.7
+2,H (iPhone 17 Pro Max),K (iPhone 17 Pro Max),"different phones, same model",64.1
+2,H (iPhone 17 Pro Max),K (iPhone 17 Pro Max),"different phones, same model",76.9
+2,H (iPhone 17 Pro Max),N (iPhone 16 Pro Max),different models,50.8
+2,H (iPhone 17 Pro Max),N (iPhone 16 Pro Max),different models,48.6
+2,H (iPhone 17 Pro Max),R (iPhone 17 Pro Max),"different phones, same model",259.8
+2,H (iPhone 17 Pro Max),R (iPhone 17 Pro Max),"different phones, same model",258.9
+2,H (iPhone 17 Pro Max),K (iPhone 17 Pro Max),"different phones, same model",252.5
+2,H (iPhone 17 Pro Max),K (iPhone 17 Pro Max),"different phones, same model",283.9
+2,H (iPhone 17 Pro Max),N (iPhone 16 Pro Max),different models,146.8
+2,H (iPhone 17 Pro Max),N (iPhone 16 Pro Max),different models,146.1
+2,H (iPhone 17 Pro Max),R (iPhone 17 Pro Max),"different phones, same model",707.2
+2,H (iPhone 17 Pro Max),R (iPhone 17 Pro Max),"different phones, same model",708.1
+2,K (iPhone 17 Pro Max),K (iPhone 17 Pro Max),same phone,91914.7
+2,K (iPhone 17 Pro Max),N (iPhone 16 Pro Max),different models,53.6
+2,K (iPhone 17 Pro Max),N (iPhone 16 Pro Max),different models,70.3
+2,K (iPhone 17 Pro Max),R (iPhone 17 Pro Max),"different phones, same model",238.0
+2,K (iPhone 17 Pro Max),R (iPhone 17 Pro Max),"different phones, same model",241.7
+2,K (iPhone 17 Pro Max),N (iPhone 16 Pro Max),different models,65.3
+2,K (iPhone 17 Pro Max),N (iPhone 16 Pro Max),different models,72.9
+2,K (iPhone 17 Pro Max),R (iPhone 17 Pro Max),"different phones, same model",243.8
+2,K (iPhone 17 Pro Max),R (iPhone 17 Pro Max),"different phones, same model",288.4
+2,N (iPhone 16 Pro Max),N (iPhone 16 Pro Max),same phone,121552.1
+2,N (iPhone 16 Pro Max),R (iPhone 17 Pro Max),different models,209.4
+2,N (iPhone 16 Pro Max),R (iPhone 17 Pro Max),different models,168.3
+2,N (iPhone 16 Pro Max),R (iPhone 17 Pro Max),different models,163.9
+2,N (iPhone 16 Pro Max),R (iPhone 17 Pro Max),different models,156.2
+2,R (iPhone 17 Pro Max),R (iPhone 17 Pro Max),same phone,475842.1
