@@ -1,12 +1,18 @@
-"""Metrics for the line-ups of lineups.py: rank-1 identification and verification, for four scores.
+"""Metrics for the line-ups of lineups.py: rank-1 identification and verification, for six scores.
 
-  plain           PCE after the clean-up (the post's method)
+  plain           PCE after the clean-up
   dspce           ΔsPCE: plain minus its mean over the other phones of the line-up (Loison et al., 2026)
   removed         PCE with the strangers' shared pattern projected out
   removed+dspce   both
+  znorm           plain, normalised per fingerprint: minus the mean and divided by the standard deviation of that
+                  fingerprint's scores for a cohort of photos from other phones of the model. The cohort is the test
+                  photos of the phones that are not in the line-up, so it never holds a photo of a candidate.
+  znorm+dspce     znorm, then the ΔsPCE step: normalised per fingerprint and per test photo
 
 Within one line-up, ΔsPCE shifts every candidate's score of a test photo by the same amount, so it never changes
-which phone ranks first. It changes verification, where one threshold applies to every test photo.
+which phone ranks first. It changes verification, where one threshold applies to every test photo. The
+per-fingerprint normalisation does change ranks: a fingerprint that carries more of the shared pattern scores high
+against every photo of the model, and the normalisation takes that out.
 
 Run: uv run --with pandas --with pyarrow paper/analysis/evaluate.py
 Writes paper/analysis/results/lineups.csv (numbers only).
@@ -49,8 +55,8 @@ def evaluate(model: str, scores: pd.DataFrame, rng) -> dict:
     n = scores.candidate.nunique()
     true = scores.groupby('test').true.first().to_numpy()
     mats = {v: scores.pivot(index='test', columns='candidate', values=v).to_numpy() for v in ('plain', 'removed')}
-    acc = {k: [] for k in ('plain1', 'removed1', 'plain5', 'removed5')}
-    ver = {k: ([], []) for k in ('plain', 'dspce', 'removed', 'removed+dspce')}
+    acc = {k: [] for k in ('plain1', 'removed1', 'plain5', 'removed5', 'znorm1', 'znorm5')}
+    ver = {k: ([], []) for k in ('plain', 'dspce', 'removed', 'removed+dspce', 'znorm', 'znorm+dspce')}
     for _ in range(DRAWS):
         lineup = rng.choice(n, size=min(LINEUP, n), replace=False)
         tests = np.flatnonzero(np.isin(true, lineup))
@@ -68,7 +74,21 @@ def evaluate(model: str, scores: pd.DataFrame, rng) -> dict:
             for name, x in ((v, sub), (f'{v}+dspce' if v == 'removed' else 'dspce', d)):
                 ver[name][0].append(x[same])
                 ver[name][1].append(x[~same])
-    row = dict(model=model, phones=n, test_photos=len(true), chance=1 / min(LINEUP, n))
+        # per-fingerprint normalisation, from the photos of phones outside the line-up
+        cohort = mats['plain'][np.ix_(np.flatnonzero(~np.isin(true, lineup)), lineup)]
+        if len(cohort) < 10:
+            continue
+        z = (mats['plain'][np.ix_(tests, lineup)] - cohort.mean(0)) / (cohort.std(0) + 1e-9)
+        acc['znorm1'].append((z.argmax(1) == t_idx).mean())
+        per_phone = pd.DataFrame(z).groupby(t_idx).mean()
+        acc['znorm5'].append((per_phone.to_numpy().argmax(1) == per_phone.index.to_numpy()).mean())
+        dz = z - (z.sum(1, keepdims=True) - z) / (z.shape[1] - 1)
+        for name, x in (('znorm', z), ('znorm+dspce', dz)):
+            ver[name][0].append(x[same])
+            ver[name][1].append(x[~same])
+    row = dict(model=model, phones=n, test_photos=len(true), chance=1 / min(LINEUP, n),
+               cohort_photos=int(np.median([(~np.isin(true, rng.choice(n, size=min(LINEUP, n), replace=False))).sum()
+                                            for _ in range(50)])))
     for k, vals in acc.items():
         row[f'rank1_{k}'] = float(np.median(vals))
         row[f'rank1_{k}_lo'], row[f'rank1_{k}_hi'] = np.quantile(vals, [0.025, 0.975])
@@ -93,7 +113,8 @@ def main():
     out = pd.DataFrame(rows).round(4)
     out.to_csv(RESULTS / 'lineups.csv', index=False)
     cols = ['model', 'phones', 'test_photos', 'rank1_plain1', 'rank1_removed1', 'rank1_plain5', 'rank1_removed5',
-            'far60_plain', 'tpr5_plain', 'tpr5_dspce', 'tpr5_removed', 'tpr5_removed+dspce']
+            'rank1_znorm1', 'rank1_znorm5', 'far60_plain', 'tpr5_plain', 'tpr5_dspce', 'tpr5_removed',
+            'tpr5_znorm', 'tpr5_znorm+dspce', 'auc_znorm+dspce']
     print(out[cols].to_string(index=False))
 
 

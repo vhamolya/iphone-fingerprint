@@ -1,0 +1,61 @@
+data,model,a,b,kind,pce
+ours,iPhone 16,iOS 18,iOS 18,same iOS version,3776.2
+ours,iPhone 16,iOS 18,iOS 26,different iOS versions,4481.9
+ours,iPhone 16,iOS 18,iOS 26,different iOS versions,3996.3
+ours,iPhone 16,iOS 18,iOS 26,different iOS versions,4631.5
+ours,iPhone 16,iOS 18,iOS 26,different iOS versions,4323.8
+ours,iPhone 16,iOS 26,iOS 26,same iOS version,5376.3
+ours,iPhone 16 Pro,iOS 18,iOS 18,same iOS version,6570.5
+ours,iPhone 16 Pro,iOS 18,iOS 26,different iOS versions,5288.2
+ours,iPhone 16 Pro,iOS 18,iOS 26,different iOS versions,6901.7
+ours,iPhone 16 Pro,iOS 18,iOS 26,different iOS versions,5866.1
+ours,iPhone 16 Pro,iOS 18,iOS 26,different iOS versions,6601.8
+ours,iPhone 16 Pro,iOS 26,iOS 26,same iOS version,6084.4
+ours,iPhone 16 Pro Max,iOS 18,iOS 18,same iOS version,6002.1
+ours,iPhone 16 Pro Max,iOS 18,iOS 26,different iOS versions,6449.1
+ours,iPhone 16 Pro Max,iOS 18,iOS 26,different iOS versions,4496.7
+ours,iPhone 16 Pro Max,iOS 18,iOS 26,different iOS versions,5760.3
+ours,iPhone 16 Pro Max,iOS 18,iOS 26,different iOS versions,4044.9
+ours,iPhone 16 Pro Max,iOS 26,iOS 26,same iOS version,5139.1
+ours,iPhone 16e,iOS 18,iOS 18,same iOS version,3497.1
+ours,iPhone 16e,iOS 18,iOS 26,different iOS versions,3778.3
+ours,iPhone 16e,iOS 18,iOS 26,different iOS versions,2903.1
+ours,iPhone 16e,iOS 18,iOS 26,different iOS versions,3464.6
+ours,iPhone 16e,iOS 18,iOS 26,different iOS versions,2558.3
+ours,iPhone 16e,iOS 26,iOS 26,same iOS version,2986.5
+loison,iPhone 17 Pro Max,iOS 26.0.1,iOS 26.1,different iOS versions,7794.5
+loison,iPhone 17 Pro Max,iOS 26.0.1,iOS 26.1,different iOS versions,6807.3
+loison,iPhone 17 Pro Max,iOS 26.0.1,iOS 26.1,different iOS versions,7895.4
+loison,iPhone 17 Pro Max,iOS 26.0.1,iOS 26.1,different iOS versions,8682.3
+loison,iPhone 17 Pro Max,iOS 26.0.1,iOS 26.2,different iOS versions,18400.8
+loison,iPhone 17 Pro Max,iOS 26.0.1,iOS 26.2,different iOS versions,10915.6
+loison,iPhone 17 Pro Max,iOS 26.0.1,iOS 26.2,different iOS versions,4855.3
+loison,iPhone 17 Pro Max,iOS 26.0.1,iOS 26.2,different iOS versions,7021.1
+loison,iPhone 17 Pro Max,iOS 26.1,iOS 26.1,same iOS version,5987.9
+loison,iPhone 17 Pro Max,iOS 26.1,iOS 26.1,same iOS version,6778.5
+loison,iPhone 17 Pro Max,iOS 26.1,iOS 26.1,same iOS version,7439.2
+loison,iPhone 17 Pro Max,iOS 26.1,iOS 26.2,different iOS versions,13724.1
+loison,iPhone 17 Pro Max,iOS 26.1,iOS 26.2,different iOS versions,7548.7
+loison,iPhone 17 Pro Max,iOS 26.1,iOS 26.2,different iOS versions,4788.5
+loison,iPhone 17 Pro Max,iOS 26.1,iOS 26.2,different iOS versions,5191.3
+loison,iPhone 17 Pro Max,iOS 26.1,iOS 26.1,same iOS version,7012.5
+loison,iPhone 17 Pro Max,iOS 26.1,iOS 26.1,same iOS version,6940.3
+loison,iPhone 17 Pro Max,iOS 26.1,iOS 26.2,different iOS versions,13650.5
+loison,iPhone 17 Pro Max,iOS 26.1,iOS 26.2,different iOS versions,6942.2
+loison,iPhone 17 Pro Max,iOS 26.1,iOS 26.2,different iOS versions,4646.9
+loison,iPhone 17 Pro Max,iOS 26.1,iOS 26.2,different iOS versions,5367.1
+loison,iPhone 17 Pro Max,iOS 26.1,iOS 26.1,same iOS version,7249.4
+loison,iPhone 17 Pro Max,iOS 26.1,iOS 26.2,different iOS versions,14675.3
+loison,iPhone 17 Pro Max,iOS 26.1,iOS 26.2,different iOS versions,7571.0
+loison,iPhone 17 Pro Max,iOS 26.1,iOS 26.2,different iOS versions,5562.5
+loison,iPhone 17 Pro Max,iOS 26.1,iOS 26.2,different iOS versions,5623.7
+loison,iPhone 17 Pro Max,iOS 26.1,iOS 26.2,different iOS versions,16116.6
+loison,iPhone 17 Pro Max,iOS 26.1,iOS 26.2,different iOS versions,8598.9
+loison,iPhone 17 Pro Max,iOS 26.1,iOS 26.2,different iOS versions,5369.4
+loison,iPhone 17 Pro Max,iOS 26.1,iOS 26.2,different iOS versions,5945.5
+loison,iPhone 17 Pro Max,iOS 26.2,iOS 26.2,same iOS version,19472.7
+loison,iPhone 17 Pro Max,iOS 26.2,iOS 26.2,same iOS version,9905.3
+loison,iPhone 17 Pro Max,iOS 26.2,iOS 26.2,same iOS version,12364.7
+loison,iPhone 17 Pro Max,iOS 26.2,iOS 26.2,same iOS version,5036.1
+loison,iPhone 17 Pro Max,iOS 26.2,iOS 26.2,same iOS version,6934.8
+loison,iPhone 17 Pro Max,iOS 26.2,iOS 26.2,same iOS version,4017.6
