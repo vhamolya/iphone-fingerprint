@@ -14,7 +14,7 @@ which phone ranks first. It changes verification, where one threshold applies to
 per-fingerprint normalisation does change ranks: a fingerprint that carries more of the shared pattern scores high
 against every photo of the model, and the normalisation takes that out.
 
-Run: uv run --with pandas --with pyarrow paper/analysis/evaluate.py
+Run: uv run --group paper paper/analysis/evaluate.py
 Writes paper/analysis/results/lineups.csv (numbers only).
 """
 import numpy as np
@@ -101,6 +101,9 @@ def evaluate(model: str, scores: pd.DataFrame, rng) -> dict:
         if name in ('plain', 'removed'):
             row[f'far60_{name}'] = float((diff > THRESHOLD).mean())
             row[f'tpr60_{name}'] = float((same > THRESHOLD).mean())
+    # How unequal are the fingerprints? Each fingerprint's mean score against the photos of all other phones.
+    other = np.array([mats['plain'][true != j, j].mean() for j in range(n)])
+    row['other_fp_min'], row['other_fp_median'], row['other_fp_max'] = other.min(), np.median(other), other.max()
     return row
 
 

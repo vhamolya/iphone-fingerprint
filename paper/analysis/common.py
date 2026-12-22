@@ -43,9 +43,13 @@ def strict_originals() -> pd.DataFrame:
 
 def fetch(paths, name: str):
     """Download the given manifest file_paths that are not on disk yet: one rsync per model folder, so that each
-    connection stays short. The server refuses connections after a burst of retries, so retries back off."""
+    connection stays short. The server refuses connections after a burst of retries, so retries back off.
+    The server is the ssh host `camera-look`. With --offline on the command line nothing is downloaded."""
     missing = [p for p in paths if not (DATA / p).exists()]
     if not missing:
+        return
+    if '--offline' in sys.argv:        # no server: use what is on disk; the analyses skip the rest
+        print(f'--offline: {len(missing)} of {len(paths)} photos are not on disk and are skipped.', flush=True)
         return
     folders = {}
     for p in missing:

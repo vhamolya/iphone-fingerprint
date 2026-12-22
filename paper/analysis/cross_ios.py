@@ -8,7 +8,7 @@
 
 If the pattern is one fixed pattern, pairs across versions score like pairs within a version.
 
-Run: uv run --with pandas --with pyarrow paper/analysis/cross_ios.py [ours] [loison]
+Run: uv run --group paper paper/analysis/cross_ios.py [ours] [loison]
 Writes paper/analysis/results/cross_ios.csv (numbers only).
 """
 import itertools

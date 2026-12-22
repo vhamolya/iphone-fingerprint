@@ -7,6 +7,15 @@
 
 ![A simulated phone photographs 32 real scenes. Its noise looks like static, but the average of the noise forms a ring after about ten photos.](docs/img/02_averaging.gif)
 
+## The paper
+
+The study continues in a paper, *When Camera Fingerprints Collide: A Study of PRNU-Based Device Identification on
+Modern iPhones*. It covers 44 iPhone models, the pattern that phones share from the iPhone 16 on, three ways to
+correct for it, and a check of whether a photo is a camera original. [`paper/`](paper/) holds its LaTeX source, the
+script behind every table and figure, and the aggregate results. [`paper/README.md`](paper/README.md) explains how to
+reproduce them: the numbers from the committed results, three tables from public data, and the rest from a
+collection of iPhone originals.
+
 ## In one minute
 
 | 01 · Hypothesis | 02 · Method | 03 · Result |
@@ -42,6 +51,7 @@ figure to `docs/img/`.
 | [`03_real_iphones.py`](experiments/03_real_iphones.py) | Real iPhone 11s: the same phone, other phones, and the clean-up | 199 MB |
 | [`04_your_photos.py`](experiments/04_your_photos.py) | A fingerprint from your own photos, and scores for new ones | your photos |
 | [`make_figures.py`](experiments/make_figures.py) | Rebuilds every figure and animation on this page | 199 MB |
+| [`paper/analysis/`](paper/analysis/) | The paper's experiments; see [`paper/README.md`](paper/README.md) | see there |
 
 <sub>PART 1 · THE IDEA</sub>
 

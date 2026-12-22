@@ -1,16 +1,16 @@
 """Line-ups, ΔsPCE and shared-pattern removal on one model at a time.
 
-For each model: up to PHONES phones (a photographer with at least 10 photos on at least 2 days). Each phone gets a
+For each model: up to PHONES phones (a photographer with at least 6 photos on at least 2 days). Each phone gets a
 fingerprint from FP photos and up to TEST test photos, taken on days the fingerprint does not use, so the scene of a
 test photo cannot match through its edges. A pool of strangers (other photographers of the model) gives the shared
 pattern S. Every test photo is scored against every phone's fingerprint twice:
 
-  plain     PCE(W, I·K̂)                      the post's method, after the clean-up
+  plain     PCE(W, I·K̂)                      the standard method, after the clean-up
   removed   PCE(W ⊥ I·S, I·(K̂ ⊥ S))          S projected out of the fingerprint and of the residual
 
 ΔsPCE (Loison et al., 2026) is computed afterwards from the same scores, so evaluate.py can compare all four.
 
-Run:  uv run --with pandas --with pyarrow paper/analysis/lineups.py "iPhone 16" ["iPhone 13" ...]
+Run:  uv run --group paper paper/analysis/lineups.py "iPhone 16" ["iPhone 13" ...] [--dry-run | --fetch-only | --offline]
 Writes WORK/lineups/<model>/scores.csv (private: phone indices only) and nothing to the repo.
 """
 import sys
@@ -116,8 +116,7 @@ def run(model: str):
           f'{len(strangers)} strangers, {len(paths)} photos, {size:.1f} GB', flush=True)
     if '--dry-run' in sys.argv:
         return
-    if '--offline' not in sys.argv:                 # use what is on disk; photos not there are skipped
-        fetch(paths, f'lineups_{kdir.name}')
+    fetch(paths, f'lineups_{kdir.name}')
     if '--fetch-only' in sys.argv:
         return
     with ProcessPoolExecutor(16) as pool:

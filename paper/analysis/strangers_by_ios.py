@@ -5,7 +5,7 @@ fingerprint per group from PER_GROUP photos, clean both up, and score them again
 pattern comes with an iOS release, older models should show it on that release too. If it comes with the
 iPhone 16 hardware, they should not.
 
-Run: uv run --with pandas --with pyarrow paper/analysis/strangers_by_ios.py [--dry-run | --offline]
+Run: uv run --group paper paper/analysis/strangers_by_ios.py [--dry-run | --offline]
 Writes paper/analysis/results/strangers_by_ios.csv (numbers only).
 """
 import sys

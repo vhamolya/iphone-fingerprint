@@ -7,7 +7,7 @@
                               16-family pattern against the pooled 17-family pattern, and for the iPhone 15 against
                               the 15 Pro as a control. Also each band's share of the pattern's energy.
 
-Run after lineups.py and authenticity.py:  uv run --with pandas --with pyarrow paper/analysis/pattern_structure.py
+Run after lineups.py and authenticity.py:  uv run --group paper paper/analysis/pattern_structure.py
 """
 import itertools
 import sys

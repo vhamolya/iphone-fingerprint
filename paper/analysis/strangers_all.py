@@ -4,16 +4,22 @@ For each model with at least MIN_OWNERS photographers at its default frame size:
 photographers as possible, split by photographer into two groups, one cleaned fingerprint per group, and the PCE
 between the two. The table reports the median of SPLITS random splits.
 
-Run: uv run --with pandas --with pyarrow paper/analysis/strangers_all.py [--dry-run | --fetch-only]
-Writes paper/analysis/results/strangers_all.csv (numbers only).
+With --portrait it instead counts the portrait-mode photos among the photos of the first split (EXIF CustomRendered
+= 8, read from the files), for the models from the iPhone 16 on and for the older ones.
+
+Run: uv run --group paper paper/analysis/strangers_all.py [--dry-run | --fetch-only | --offline | --portrait]
+Writes paper/analysis/results/strangers_all.csv, or portrait_share.csv with --portrait (numbers only).
 """
+import re
 import sys
 from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 import pandas as pd
 
-from common import RESULTS, SENSOR, fetch, fingerprint, fp, strict_originals, usable_on_disk
+from PIL import Image
+
+from common import DATA, RESULTS, SENSOR, fetch, fingerprint, fp, strict_originals, usable_on_disk
 from strangers_by_ios import MIN_OWNERS, SEED, SPLITS, halves, pool_of
 
 
@@ -36,16 +42,41 @@ def plan(s: pd.DataFrame):
     return cells
 
 
+def portrait(cells):
+    """Share of portrait-mode photos among the photos of the first split, by the EXIF CustomRendered tag."""
+    count = {}
+    for c in cells:
+        if c['split']:
+            continue
+        group = 'iPhone 16 and later' if re.search(r'iPhone (16|17|18|Air)', c['model']) else 'older models'
+        n = count.setdefault(group, dict(models=0, photos=0, portrait=0))
+        n['models'] += 1
+        for p in c['a'] + c['b']:
+            try:
+                tag = Image.open(DATA / p).getexif().get_ifd(0x8769).get(0xA401)
+            except Exception:
+                continue
+            n['photos'] += 1
+            n['portrait'] += tag == 8
+    out = pd.DataFrame(count).T.rename_axis('group')
+    out['share'] = (out.portrait / out.photos).round(4)
+    out.to_csv(RESULTS / 'portrait_share.csv')
+    print(out.to_string())
+
+
 def main():
     s = strict_originals()
     cells = plan(s)
     paths = sorted({p for c in cells for p in c['a'] + c['b']})
     size = s.set_index('file_path').loc[paths].file_bytes.sum() / 1e9
-    missing = [p for p in paths if p not in usable_on_disk(s[s.file_path.isin(paths)])]
+    ready = usable_on_disk(s[s.file_path.isin(paths)])
+    missing = [p for p in paths if p not in ready]
     print(f'{len({c["model"] for c in cells})} models, {len(paths)} photos, {size:.1f} GB, '
           f'{len(missing)} photos to download')
     if '--dry-run' in sys.argv:
         return
+    if '--portrait' in sys.argv:
+        return portrait(cells)
     fetch(paths, 'strangers_all')
     if '--fetch-only' in sys.argv:
         return

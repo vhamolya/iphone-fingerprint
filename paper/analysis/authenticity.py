@@ -7,7 +7,7 @@ pattern P stands for the whole generation. Each image is scored once, PCE(W, I·
   real-15      iPhone 15 family originals: the same frame size, from before the pattern
   flux-*       FLUX 3 Image Klein images from flux_make.py, one folder per set under WORK/flux/
 
-Run after lineups.py:  uv run --with pandas --with pyarrow paper/analysis/authenticity.py
+Run after lineups.py:  uv run --group paper paper/analysis/authenticity.py
 Writes paper/analysis/results/authenticity.csv (numbers only) and WORK/authenticity_scores.csv (private).
 """
 from concurrent.futures import ProcessPoolExecutor

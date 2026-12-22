@@ -15,7 +15,7 @@ Settings compared, each against the first:
   theirs-20  20 reference photos, green channel, zero-mean only, 5 × 5 window
 and for each, ΔsPCE with the cohort of the same iOS version or of all nine other phones.
 
-Run: uv run --with pandas --with pyarrow paper/analysis/loison.py
+Run: uv run --group paper paper/analysis/loison.py
 Writes paper/analysis/results/loison.csv (numbers only).
 """
 import os

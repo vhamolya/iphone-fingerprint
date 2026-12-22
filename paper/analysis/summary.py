@@ -1,0 +1,134 @@
+"""Every number the paper quotes, recomputed from the committed results (no photos needed).
+
+Each block names the place in the paper. The last block prints the rows of the line-up table as LaTeX.
+
+Run: uv run --group paper paper/analysis/summary.py
+"""
+import itertools
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+R = Path(__file__).resolve().parent / 'results'
+RECENT = r'iPhone (?:16|17|18|Air)'
+OLDER = ['6s', '7', '8', 'X', 'XR', 'XS', '11', '11 Pro', 'SE (2nd generation)', '12', '12 Pro', '13', '13 Pro', '14',
+         '14 Pro', '15', '15 Plus', '15 Pro', '15 Pro Max']
+LATER = ['16', '16 Plus', '16 Pro', '16 Pro Max', '16e', '17', '17 Pro', '17 Pro Max', 'Air', '17e', '18 Pro',
+         '18 Pro Max']
+pd.set_option('display.width', 250)
+
+
+def head(title):
+    print(f'\n=== {title} ===')
+
+
+def span(x):
+    return pd.Series(x).agg(['size', 'min', 'median', 'max']).round(1).to_dict()
+
+
+def collection():
+    head('Section 4: the collection')
+    print(pd.read_csv(R / 'collection.csv').to_string(index=False))
+
+
+def strangers():
+    head('Figure 1 and Section 5.2: strangers test, 44 models')
+    d = pd.read_csv(R / 'strangers_all.csv')
+    m = d.groupby('model', sort=False).pce.median()
+    recent = m.index.str.contains(RECENT)
+    print(m.round(1).to_string())
+    print('up to the iPhone 15 family:', span(m[~recent]), '\nfrom the iPhone 16 on:', span(m[recent]))
+    print('photos per group:', d[['photos_a', 'photos_b']].min().min(), 'to', d[['photos_a', 'photos_b']].max().max())
+    head('Table 2: strangers test by iOS version')
+    d = pd.read_csv(R / 'strangers_by_ios.csv')
+    t = d.groupby(['model', 'ios_major'], sort=False).pce.median().unstack()
+    print(t.round(0).to_string())
+    cells = t.stack()
+    recent = cells.index.get_level_values(0).str.contains(RECENT)
+    print('older cells:', span(cells[~recent]), '\nolder cells on iOS 18 and 26:',
+          span(cells[~recent & cells.index.get_level_values(1).isin([18, 26])]), '\nrecent cells:', span(cells[recent]))
+    if (R / 'portrait_share.csv').exists():
+        head('Section 4: portrait-mode photos in the strangers test')
+        print(pd.read_csv(R / 'portrait_share.csv').to_string(index=False))
+
+
+def pattern():
+    head('Section 5.2: one pattern across models')
+    t = pd.read_csv(R / 'pattern_across_models.csv', index_col=0)
+    fam = [m for m in t.index if any(k in m for k in ('16', '17', 'Air'))]
+    old, new = ['iPhone 15', 'iPhone 15 Pro'], ['iPhone 18 Pro', 'iPhone 18 Pro Max']
+    print('16 and 17 families, pairs of models:', span([t.loc[a, b] for a, b in itertools.combinations(fam, 2)]))
+    print('iPhone 15 and 15 Pro against them:', span(t.loc[old, fam].values.ravel()), '; each other:', t.loc[old[0], old[1]])
+    print('iPhone 18 Pro models against them:', span(t.loc[new, fam].values.ravel()), '; each other:', t.loc[new[0], new[1]])
+    head('Section 5.2: the same pattern on every iOS version')
+    c = pd.read_csv(R / 'cross_ios.csv')
+    print(c.groupby(['data', 'kind']).pce.agg(['size', 'min', 'median', 'max']).round(0).to_string())
+    head('Section 5.2: coherence by radial frequency')
+    print(pd.read_csv(R / 'pattern_by_frequency.csv').to_string(index=False))
+
+
+def proraw():
+    head('Table 3 and Section 5.3: Apple ProRAW')
+    print(pd.read_csv(R / 'iraw_halves.csv').groupby('kind').pce.agg(['size', 'min', 'median', 'max']).round(0).to_string())
+    print(pd.read_csv(R / 'iraw_scenes.csv').to_string(index=False))
+
+
+def lineups():
+    head('Table 4 and Sections 5.4-5.5: line-ups and mitigations')
+    d = pd.read_csv(R / 'lineups.csv').set_index('model')
+    old, new = ['iPhone ' + m for m in OLDER], ['iPhone ' + m for m in LATER]
+    assert set(d.index) == set(old + new), set(d.index) ^ set(old + new)
+    cols = ['phones', 'test_photos', 'cohort_photos', 'rank1_plain1', 'rank1_plain5', 'rank1_removed1',
+            'rank1_removed5', 'rank1_znorm1', 'rank1_znorm5', 'far60_plain', 'far60_removed', 'tpr60_plain',
+            'tpr5_plain', 'tpr5_dspce', 'tpr5_removed+dspce', 'tpr5_znorm', 'tpr5_znorm+dspce', 'auc_plain',
+            'auc_dspce', 'auc_znorm+dspce', 'other_fp_min', 'other_fp_median', 'other_fp_max']
+    for name, g in (('up to the iPhone 15 family', old), ('from the iPhone 16 on', new)):
+        print(name)
+        print(d.loc[g, cols].agg(['min', 'median', 'max']).T.round(3).to_string())
+    print('change, in points or AUC, as min / median / max:')
+    for a, b in (('rank1_removed1', 'rank1_plain1'), ('rank1_znorm1', 'rank1_plain1'), ('rank1_znorm5', 'rank1_plain5'),
+                 ('tpr5_dspce', 'tpr5_plain'), ('tpr5_removed+dspce', 'tpr5_dspce'), ('tpr5_znorm+dspce', 'tpr5_plain'),
+                 ('auc_dspce', 'auc_plain'), ('auc_znorm+dspce', 'auc_plain')):
+        print(f'  {a} - {b}:  recent', (d.loc[new, a] - d.loc[new, b]).agg(['min', 'median', 'max']).round(3).tolist(),
+              ' older', (d.loc[old, a] - d.loc[old, b]).agg(['min', 'median', 'max']).round(3).tolist())
+    print('\nLaTeX rows of Table 4:')
+    pct = lambda v: f'{100 * v:.0f}'
+    for g in (old, new):
+        for m in g:
+            r = d.loc[m]
+            name = m.replace('iPhone ', 'iPhone~').replace('(2nd generation)', '(2nd gen.)')
+            print(f"    {name:<22} & {int(r.phones)} & {int(r.test_photos)} & {pct(r.rank1_plain1)} & "
+                  f"{pct(r.rank1_plain5)} & {100 * r.far60_plain:.1f} & {pct(r.tpr5_plain)} & {r.auc_plain:.2f} & "
+                  f"{pct(r.tpr5_dspce)} & {r.auc_dspce:.2f} & {pct(r.rank1_znorm1)} & {pct(r.rank1_znorm5)} & "
+                  f"{pct(r['tpr5_znorm+dspce'])} & {r['auc_znorm+dspce']:.2f} \\\\")
+        print('    \\midrule')
+
+
+def loison():
+    head('Table 5: the photos of Loison et al. (median of three splits)')
+    cols = ['tpr5_spce_version', 'tpr5_dspce_version', 'tpr5_spce_all', 'tpr5_dspce_all', 'median_same',
+            'median_other_same_version']
+    print(pd.read_csv(R / 'loison.csv').groupby(['setting', 'ios'], sort=False)[cols].median().round(3).to_string())
+
+
+def copies():
+    head('Table 6: copies')
+    d = pd.read_csv(R / 'resave.csv')
+    for col in ('rank1_one', 'rank1_five'):
+        t = d.pivot(index='variant', columns='model', values=col).reindex(d.variant.unique())
+        t['median'] = t.median(axis=1)
+        print(col)
+        print((100 * t).round(1).to_string())
+
+
+def provenance():
+    head('Table 7 and Section 5.8: provenance check')
+    for name in ('authenticity', 'localization'):
+        print(pd.read_csv(R / f'{name}.csv').to_string(index=False))
+    print(pd.read_csv(R / 'forgery_strength.csv', header=None).to_string(index=False, header=False))
+
+
+if __name__ == '__main__':
+    for block in (collection, strangers, pattern, proraw, lineups, loison, copies, provenance):
+        block()

@@ -10,7 +10,7 @@ Every fingerprint photo and every test photo of a model goes through one variant
 All JPEGs use 4:2:0 chroma subsampling. Pixels stay in stored order. The phones, photos and line-ups are those of
 lineups.py (same seed), so 'original' repeats its plain score.
 
-Run: uv run --with pandas --with pyarrow paper/analysis/resave.py "iPhone 13" ["iPhone 14 Pro" ...]
+Run: uv run --group paper paper/analysis/resave.py "iPhone 13" ["iPhone 14 Pro" ...]
 Writes paper/analysis/results/resave.csv (numbers only); appends to it model by model.
 """
 import io

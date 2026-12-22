@@ -14,7 +14,7 @@ that the denoiser's noise level means what it means for a finished photo. Nothin
   scenes      Each scene ("Detailed") frame is scored against the four phones' fingerprints from all their
               flat-field frames: how often does the right phone rank first, and how do other phones score?
 
-Run: uv run --with pandas --with pyarrow --with rawpy --with exifread paper/analysis/iraw.py [halves] [scenes]
+Run: uv run --group paper paper/analysis/iraw.py [halves] [scenes]
 Writes paper/analysis/results/iraw_halves.csv and iraw_scenes.csv (numbers only).
 """
 import sys
