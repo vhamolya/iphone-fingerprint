@@ -55,8 +55,8 @@ all ten iPhone~16 and~17 models, and is weak in Apple ProRAW, so it is added whe
 Its effect on attribution is severe. In line-ups of 15 phones, 6--51\% of photos from another phone of the same
 model pass the usual threshold of 60, against at most 0.9\% for 19 earlier models, and one photo ranks the right
 phone first in a median of 40\% of tests, against 65\%. We evaluate three mitigations. Projecting out the estimated
-pattern gains at most 5 points. The cohort-normalised score $\Delta$sPCE reaches 98\% true positives at 5\% false
-positives under its authors' protocol, which we reproduce, and a median of 38\% in our line-ups. Normalising each
+pattern gains at most 5 points. The cohort-normalised score $\Delta$sPCE reaches 93--98\% true positives at 5\%
+false positives under its authors' protocol, which we reproduce, and a median of 38\% in our line-ups. Normalising each
 fingerprint's scores raises rank-1 identification from five photos from a median of 43\% to 69\%. Finally, the
 collision has a constructive use as a provenance check: a genuine photo scores a median PCE of \num{1132} against
 the public pattern, images generated or wholly edited by a diffusion model score near 0, and local edits can be
@@ -135,7 +135,8 @@ order of magnitude above the threshold that is taken as proof of a common source
   \item \textbf{Three mitigations, on real-world photos.} Projecting out the shared pattern, estimated from about
     100 strangers' photos, gains at most 5 points. The cohort-normalised score $\Delta$sPCE of concurrent work by
     Loison et al.~\cite{loison2026newhope} gains little in our line-ups; on their photos and protocol we reproduce
-    their result and show that the gain shrinks with fewer fingerprint photos and more candidates. A normalisation
+    their result, trace their low baseline to a fingerprint without clean-up, and show that the gain shrinks with
+    fewer fingerprint photos and more candidates. A normalisation
     of each fingerprint's scores, which we add, raises rank-1 identification from five photos from a median of
     43\% to 69\%. Recent models still stay below older ones (Sections~\ref{sec:recovery} and~\ref{sec:loison}).
   \item \textbf{A provenance check.} Because the pattern is the same for every phone of the iPhone~16 and 17
@@ -692,8 +693,11 @@ photos, each test photo scored as stored and turned by 180\textdegree{} with the
 and cohort restricted to the same iOS version. We cannot repeat their random split, so we draw three of our own and
 report the median. One of the two iOS~26.0.1 accounts no longer offers its originals, so that version has no cohort
 and we report iOS~26.1 and~26.2, each with four phones, 80 same-phone pairs and 240 different-phone pairs per split.
-We also run their settings in our code (green channel, zero-mean without spectral flattening, a $5\times5$ peak
-window), and our pipeline with the first 10 or 5 of the same reference photos (Table~\ref{tab:loison}).
+We run three settings (Table~\ref{tab:loison}). The first follows the order of operations of their published
+code: the green channel, the row and column means removed from each noise residual, no further clean-up of the
+fingerprint, and a $5\times5$ peak window. The second adds one step, the zero-mean of the four $2\times2$
+sub-lattices of the fingerprint and of the test residual. The third is our pipeline, with the first 20, 10 or 5 of
+the same reference photos.
 
 \begin{table}[t]
   \caption{The iPhone~17~Pro~Max photos of Loison et al.: true-positive rate at 5\% false positives (\%) for the
@@ -708,7 +712,8 @@ window), and our pipeline with the first 10 or 5 of the same reference photos (T
     Setting & PCE & $\Delta$ & PCE & $\Delta$ \\
     \midrule
     Published~\cite{loison2026newhope}      & 11 & 94 & 14 & 90 \\
-    Their settings, 20 photos               & 63 & 98 & 54 & 98 \\
+    Their code's order, 20 photos           & 11 & 93 & 18 & 95 \\
+    \quad with the $2\times2$ zero-mean     & 63 & 98 & 54 & 98 \\
     Our pipeline, 20 photos                 & 63 & 99 & 43 & 74 \\
     Our pipeline, 10 photos                 & 58 & 91 & 45 & 70 \\
     Our pipeline, 5 photos                  & 59 & 78 & 51 & 60 \\
@@ -717,15 +722,19 @@ window), and our pipeline with the first 10 or 5 of the same reference photos (T
   \end{tabular}
 \end{table}
 
-\paragraph{The gain reproduces.}
-Under their protocol and settings, $\Delta$sPCE reaches 98\% on both versions, in line with the published 94\% and
-90\%. With our clean-up it reaches 99\% and 74\%. Their result therefore holds on their data in an independent
-implementation, and our weaker result on the line-ups is not an error of our $\Delta$sPCE.
+\paragraph{The result reproduces.}
+With their order of operations we obtain 11\% and 18\% for the signed PCE and 93\% and 95\% for $\Delta$sPCE,
+against the published 11\% and 14\%, and 94\% and 90\%. Their result therefore holds on their data in an
+independent implementation, and our weaker result on the line-ups is not an error of our $\Delta$sPCE.
 
-\paragraph{The baseline differs.}
-Our signed PCE gives 43--63\% where they report 11--14\%. We did not find the reason. The split differs, and their
-implementation may differ from ours in details we did not replicate, so the gain of $\Delta$sPCE over the baseline
-is smaller in our runs than in theirs.
+\paragraph{The baseline depends on the clean-up of the fingerprint.}
+One added step changes the baseline. With the zero-mean of the $2\times2$ sub-lattices, on the same photos and
+splits, the signed PCE gives 63\% and 54\% instead of 11\% and 18\%, and $\Delta$sPCE 98\% on both versions. Our
+full pipeline gives a similar baseline (63\% and 43\%). Much of the low baseline that $\Delta$sPCE is measured
+against thus comes from a component of the uncleaned fingerprint that a standard clean-up removes, and not only from
+the pattern that survives the clean-up. $\Delta$sPCE compensates for the missing step, since it reaches 93--98\%
+either way; against a cleaned baseline its gain is 35--44 points, where the published gain is 76--83 points. The
+conclusion of both studies stands: even the cleaned baseline is far from usable.
 
 \paragraph{The gain depends on the fingerprint and on the cohort.}
 With 10 reference photos, $\Delta$sPCE reaches 91\% and 70\%, and with 5 photos 78\% and 60\%, while the baseline
@@ -901,8 +910,8 @@ The iPhone~15 family, which shares the frame size of later models, and the compa
 of these confounds, not all. \emph{Origin of the shared pattern.} That the rendering of the
 finished photo adds most of it rests on its identity across models with different sensors and on four phones in
 ProRAW. ProRAW is not sensor data, and we did not inspect the pipeline or test third-party camera apps.
-\emph{Comparison with Loison et al.} We could not repeat their split and did not find why our baseline is higher
-than theirs. We did not run the per-fingerprint normalisation on their data. \emph{Cohorts.} The cohorts of the
+\emph{Comparison with Loison et al.} We could not repeat their random split, and we read their order of operations
+from their published code. We did not run the per-fingerprint normalisation on their data. \emph{Cohorts.} The cohorts of the
 normalisation hold 15--43 photos from the same collection as the test photos. \emph{Weak fingerprints.} The verification line-ups use five in-the-wild photos per fingerprint, so their
 absolute rates are low for every model and would rise with more photos; the comparison between generations is the
 result. \emph{Coverage.} The line-ups cover 31 models and the strangers test 44; other brands remain to be

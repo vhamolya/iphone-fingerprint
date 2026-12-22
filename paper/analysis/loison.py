@@ -4,7 +4,8 @@ Their data: 10 Flickr users in three iOS versions (26.0.1: 2, 26.1: 4, 26.2: 4),
 github.com/Benjamin-Loison/PRNU_New_Hope (dataset/flickr.json) and downloaded to LOISON with their script.
 Their protocol: 20 reference photos per phone, stored in sensor order; the other 20 are test photos; ΔsPCE subtracts
 the mean score against the other phones of the same iOS version; a test photo is scored as stored and turned by
-180°, and the higher score counts; green channel, zero-mean fingerprint, 5 × 5 peak window.
+180°, and the higher score counts; green channel, 5 × 5 peak window. In their code (ipol.im/pub/pre/662) the row
+and column means are removed from each noise residual, and the fingerprint gets no further clean-up.
 
 One 26.0.1 user no longer offers originals, so we have 9 phones and that version has no cohort.
 We cannot repeat their random split (GNU shuf with a fixed source), so we draw our own, SPLITS times.
@@ -12,7 +13,9 @@ We cannot repeat their random split (GNU shuf with a fixed source), so we draw o
 Settings compared, each against the first:
   ours-20    20 reference photos, our luminance pipeline and clean-up, cohort = same iOS version
   ours-10, ours-5     the first 10 or 5 of the same reference photos
-  theirs-20  20 reference photos, green channel, zero-mean only, 5 × 5 window
+  theirs-20  20 reference photos and their code's order of operations (ipol.im/pub/pre/662): green channel, the row
+             and column means removed from each noise residual, no clean-up of the fingerprint, 5 × 5 window
+  theirs-20-zm   the same, with the fingerprint and the test residual zero-meaned on the four 2 × 2 sub-lattices
 and for each, ΔsPCE with the cohort of the same iOS version or of all nine other phones.
 
 Run: uv run --group paper paper/analysis/loison.py
@@ -41,7 +44,7 @@ OUT = WORK / 'loison'
 
 def grey(path, channel: str) -> np.ndarray:
     img = Image.open(path)
-    if channel == 'green':
+    if channel.startswith('green'):
         return np.asarray(img.convert('RGB'), np.float32)[..., 1]
     return np.asarray(img.convert('L'), np.float32)
 
@@ -57,7 +60,10 @@ def _fingerprints(args):
             top += fp.noise(photo) * photo
             bottom += photo * photo
             if i in SIZES and (channel == 'luma' or i == max(SIZES)):
-                np.save(OUT / f'{tag}_{channel}_{i}.npy', clean((top / (bottom + 1)).astype(np.float32)))
+                k = (top / (bottom + 1)).astype(np.float32)
+                np.save(OUT / f'{tag}_{channel}_{i}.npy', clean(k))
+                if channel == 'green':                 # as their code leaves it: no clean-up of the fingerprint
+                    np.save(OUT / f'{tag}_greenraw_{i}.npy', k)
     return tag
 
 
@@ -65,14 +71,17 @@ def _score(args):
     """One test photo against every phone's fingerprints: the higher of the scores as stored and turned by 180°."""
     path, tags = args
     rows = {}
-    for channel, window, sizes in (('luma', fp.PEAK, SIZES), ('green', 5, (max(SIZES),))):
-        photo = grey(path, channel)
+    for channel, window, sizes in (('luma', fp.PEAK, SIZES), ('green', 5, (max(SIZES),)),
+                                   ('greenraw', 5, (max(SIZES),))):
+        photo = grey(path, channel[:5])
         if photo.shape != SHAPE:                       # stored on its side: turn to the sensor's order
             photo = np.rot90(photo)
         best = {}
         for turned in (photo, photo[::-1, ::-1]):
             turned = np.ascontiguousarray(turned)
-            w = fp.zero_mean(fp.noise(turned))
+            w = fp.noise(turned)                       # row and column means removed
+            if channel != 'greenraw':
+                w = fp.zero_mean(w)
             fw = sfft.rfft2(w - w.mean(), workers=1)
             for n in sizes:
                 for tag in tags:
@@ -138,7 +147,8 @@ def main():
             list(pool.map(_fingerprints, [(ref[u], f's{split}_{u}') for u in phones]))
             tags = [f's{split}_{u}' for u in phones]
             got = list(pool.map(_score, [(p, tags) for p, _ in tests]))
-            for setting, channel, n in [(f'ours-{n}', 'luma', n) for n in SIZES] + [('theirs-20', 'green', max(SIZES))]:
+            for setting, channel, n in ([(f'ours-{n}', 'luma', n) for n in SIZES]
+                                       + [('theirs-20', 'greenraw', max(SIZES)), ('theirs-20-zm', 'green', max(SIZES))]):
                 scores = pd.DataFrame([dict(test=i, true=user, candidate=c, version=phones[c]['version'],
                                             pce=g[channel][n, f's{split}_{c}'])
                                        for i, ((_, user), g) in enumerate(zip(tests, got)) for c in phones])
