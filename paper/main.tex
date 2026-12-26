@@ -55,8 +55,9 @@ all ten iPhone~16 and~17 models, and is weak in Apple ProRAW, so it is added whe
 Its effect on attribution is severe. In line-ups of 15 phones, 6--51\% of photos from another phone of the same
 model pass the usual threshold of 60, against at most 0.9\% for 19 earlier models, and one photo ranks the right
 phone first in a median of 40\% of tests, against 65\%. We evaluate three mitigations. Projecting out the estimated
-pattern gains at most 5 points. The cohort-normalised score $\Delta$sPCE reaches 93--98\% true positives at 5\%
-false positives under its authors' protocol, which we reproduce, and a median of 38\% in our line-ups. Normalising each
+pattern gains at most 5 points with a pattern from 100 photos; with one from \num{2683} photos pooled across ten
+models, false matches above 60 fall from a median of 37\% to 4.5\% and rank-1 identification rises to 48\%. The cohort-normalised score $\Delta$sPCE reaches 93--98\% true positives at 5\%
+false positives under its authors' protocol, which we reproduce, and a median of 40\% in our line-ups. Normalising each
 fingerprint's scores raises rank-1 identification from five photos from a median of 43\% to 69\%. Finally, the
 collision has a constructive use as a provenance check: a genuine photo scores a median PCE of \num{1132} against
 the public pattern, images generated or wholly edited by a diffusion model score near 0, and local edits can be
@@ -132,8 +133,10 @@ order of magnitude above the threshold that is taken as proof of a common source
     6--51\% of photos from a different phone of the same model exceed the conventional threshold of 60 from the
     iPhone~16 on, against at most 0.9\% for the 19 earlier models, and one photo ranks the right phone first in a
     median of 40\% of tests, against 65\% (Section~\ref{sec:lineups}).
-  \item \textbf{Three mitigations, on real-world photos.} Projecting out the shared pattern, estimated from about
-    100 strangers' photos, gains at most 5 points. The cohort-normalised score $\Delta$sPCE of concurrent work by
+  \item \textbf{Three mitigations, on real-world photos.} Projecting out the shared pattern gains at most
+    5 points when the pattern is estimated from about 100 strangers' photos. Estimated from \num{2683} photos pooled
+    across ten models, it cuts the false matches above 60 from a median of 37\% to 4.5\% and raises rank-1
+    identification by 5--18 points. The cohort-normalised score $\Delta$sPCE of concurrent work by
     Loison et al.~\cite{loison2026newhope} gains little in our line-ups; on their photos and protocol we reproduce
     their result, trace their low baseline to a fingerprint without clean-up, and show that the gain shrinks with
     fewer fingerprint photos and more candidates. A normalisation
@@ -290,7 +293,9 @@ project $S$ out of every fingerprint and out of every test residual before scori
   \Khat_{\perp} = \Khat - \frac{\langle \Khat, S\rangle}{\langle S, S\rangle}\,S, \qquad
   W_{\perp} = W - \frac{\langle W, IS\rangle}{\langle IS, IS\rangle}\,IS ,
 \end{equation}
-and score $W_{\perp}$ against $I\Khat_{\perp}$.
+and score $W_{\perp}$ against $I\Khat_{\perp}$. For the ten models of the iPhone~16 and 17 families, which share one
+pattern, we also estimate $S$ from a larger pool that combines them: \num{2683} photos by \num{2559} photographers,
+none of whom is a candidate phone of any of the ten models.
 
 \paragraph{Cohort normalisation.}
 $\Delta$sPCE~\cite{loison2026newhope} is the PCE of a test photo against a candidate minus the mean of its PCE
@@ -497,6 +502,15 @@ cycles per pixel and 0.11--0.16 above. The pattern is thus spread over the whole
 periodic peaks, which is why the peak flattening of the clean-up leaves it in place. For the iPhone~15 against the
 15~Pro, the overall coherence is 0.006.
 
+\paragraph{Not a product of the denoiser.}
+We repeat the strangers test on all 44 models, on the same photos, with two other filters in place of the wavelet
+filter. The first is an adaptive Wiener filter on the pixels, with the local mean and variance taken in a
+$5\times5$ window and $\sigma = 5$; it uses no wavelets. The second is a plain high-pass: the photo minus its
+Gaussian blur of one pixel. With the Wiener filter the 32 earlier models score 0.5--35 and the 12 recent ones
+\num{4063}--\num{23038}, as high as with the wavelet filter. With the high-pass the earlier models score at most 19
+and the recent ones 23--151: every score is far lower, and the lowest recent model still lies above the highest
+earlier one. The shared pattern is therefore in the photos and is not made by one denoiser.
+
 \subsection{The pattern is weak in Apple ProRAW}
 \label{sec:proraw}
 
@@ -563,7 +577,7 @@ on, 6--51\% of different-phone pairs exceed 60 (median 37\%), although each fing
 the rank-1 rate falls to 19--65\% (median 40\%). The iPhone~17, 17~Pro~Max and Air are close to unusable: 19--27\%
 at rank 1, and five test photos do not help. The 16e is the mildest case (5.9\% above 60), in line with its weaker
 shared pattern. The two iPhone~18~Pro models, whose pattern differs from that of the 16 and 17 families, behave like
-those families (28--44\% above 60).
+those families (31--44\% above 60).
 
 Identification also declines among the older models, without false matches: one photo ranks the right phone first
 in 80--87\% of tests from the iPhone~6s to the XS, in 57--78\% from the iPhone~11 to the 14~Pro, and in 43--58\% for
@@ -573,6 +587,11 @@ not separate those causes. The iPhone~15 family shares the 24-megapixel frame wi
 
 The true-positive rates are modest even for older models (38--87\% at 5\% false positives, median 65\%) because
 five photos give a weak fingerprint; only 9--68\% of same-phone pairs exceed 60.
+
+The choice of denoiser does not change this picture. With the Wiener filter of Section~\ref{sec:shared} in place
+of the wavelet filter, one photo ranks the right phone first in 70\% and 59\% of tests on the iPhone~13 and 15
+(wavelet filter: 74\% and 58\%) and in 41\% and 40\% on the iPhone~16 and 17~Pro (44\% and 50\%). On the latter
+two, 14\% and 36\% of different-phone pairs exceed 60 (31\% and 43\%); on the former two, at most 0.1\%.
 
 \begin{table*}[t]
   \caption{Line-ups of 15 phones of one model on full-resolution originals, five fingerprint photos per phone.
@@ -621,7 +640,7 @@ five photos give a weak fingerprint; only 9--68\% of same-phone pairs exceed 60.
     iPhone~Air             & 24 & 88 & 19 & 20 & 50.7 & 14 & 0.67 & 20 & 0.73 & 40 & 53 & 36 & 0.81 \\
     iPhone~17e             & 25 & 98 & 65 & 73 & 35.6 & 41 & 0.81 & 61 & 0.87 & 69 & 80 & 71 & 0.92 \\
     iPhone~18 Pro          & 24 & 99 & 47 & 47 & 43.9 & 36 & 0.71 & 43 & 0.76 & 52 & 60 & 55 & 0.84 \\
-    iPhone~18 Pro Max      & 20 & 75 & 34 & 36 & 27.8 & 33 & 0.72 & 36 & 0.84 & 55 & 57 & 63 & 0.87 \\
+    iPhone~18 Pro Max      & 22 & 82 & 37 & 40 & 30.9 & 36 & 0.72 & 41 & 0.84 & 56 & 57 & 63 & 0.88 \\
     \bottomrule
   \end{tabular}
 \end{table*}
@@ -634,7 +653,7 @@ strangers' photos, $\Delta$sPCE, and the per-fingerprint normalisation (Section~
 attacks the pattern itself; the other two leave it in place and correct the scores.
 
 \paragraph{Projecting out the shared pattern.}
-On the 12 models from the iPhone~16 on, the projection raises rank-1 identification from one photo by 0 to 4.9
+With a pattern estimated from about 100 strangers of the model, the projection does little. On the 12 models from the iPhone~16 on, the projection raises rank-1 identification from one photo by 0 to 4.9
 points (median rate 40\% before and after) and from five photos from a median of 43\% to 45\%. The share of
 different-phone pairs above 60 falls by about a tenth, from a median of 37\% to 33\%. On the 19 older models it
 changes rank-1 identification by at most 1.4 points, as it should.
@@ -643,20 +662,52 @@ The reason is the quality of the estimate. The two pooled patterns of Section~\r
 photos, have a coherence of 0.17, so even such a pooled pattern is roughly one sixth shared pattern and five sixths
 noise in energy. If the noise averages down in proportion to the number of photos, an estimate from 85 photos is
 about 5\% pattern. Projecting it out removes about that share of the shared pattern from a fingerprint or a
-residual, and the rest stays. On the same scaling, removing half of the pattern needs a pool of about two thousand
-photos. Because the pattern is common to the 16 and 17 families, such a pool can combine models; we leave that test
-to future work.
+residual, and the rest stays. On the same scaling, an estimate that is half pattern needs about two thousand
+photos.
+
+Because the pattern is common to the iPhone~16 and 17 families, a pool can combine their ten models. We repeat the
+line-ups of those models with the pattern estimated from the first 299, the first 999 and all \num{2683} photos of
+the combined pool (Table~\ref{tab:pool}). The gain grows with the pool. With the whole pool, the share of
+different-phone pairs above 60 falls from a median of 37\% to 4.5\% (range 1.2--16\%), and rank-1 identification
+rises on all ten models: from one photo by 5--18 points (median 40\% to 48\%) and from five photos from a median of
+43\% to 60\%. The true-positive rate at 5\% false positives rises from 30\% to 44\%, and to 50\% with
+$\Delta$sPCE on top. The projection also lowers the scores of the right phone, which held the shared pattern
+too: the share of same-phone pairs above 60 falls from 67\% to 41\%. The gain has not levelled off at
+\num{2683} photos, so a larger pool should remove more.
+
+\begin{table}[t]
+  \caption{Projecting out the shared pattern, by the size of the pool it is estimated from: medians over the ten
+  models of the iPhone~16 and 17 families. $>$60: different-phone pairs above 60 (\%); R1, R5: rank-1
+  identification from one and five photos (\%); TPR: at 5\% false positives (\%). The last two columns add the
+  per-fingerprint normalisation.}
+  \label{tab:pool}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lrrrrrrr}
+    \toprule
+    & & & & & & \multicolumn{2}{c}{Norm.} \\
+    \cmidrule(l){7-8}
+    Pool & $>$60 & R1 & R5 & TPR & AUC & R1 & R5 \\
+    \midrule
+    No projection               & 37.1 & 40 & 43 & 30 & 0.71 & 50 & 74 \\
+    100 photos of the model     & 32.8 & 40 & 43 & 32 & 0.71 & -- & -- \\
+    299 photos, ten models      & 29.6 & 42 & 43 & 33 & 0.72 & 50 & 75 \\
+    999 photos, ten models      & 15.6 & 45 & 50 & 38 & 0.75 & 51 & 76 \\
+    \num{2683} photos, ten models & 4.5 & 48 & 60 & 44 & 0.79 & 52 & 77 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 \paragraph{Cohort normalisation.}
 $\Delta$sPCE does not change ranks, but it raises the AUC on all 31 models (Table~\ref{tab:verif}). From the
-iPhone~16 on, the AUC rises by 0.05--0.11 (median 0.71 to 0.78) and the true-positive rate at 5\% false positives
-by up to 21 points (median 32\% to 38\%); on the 17~Pro~Max it does not improve. Combining it with the projection
+iPhone~16 on, the AUC rises by 0.05--0.12 (median 0.71 to 0.78) and the true-positive rate at 5\% false positives
+by up to 21 points (median 34\% to 40\%); on the 17~Pro~Max it does not improve. Combining it with the projection
 adds at most 3 points. It also helps the older models (AUC 0.87 to 0.92 in the median), so part of its gain is not
 specific to the shared pattern. Section~\ref{sec:loison} compares this with the much larger gain that its authors
 report.
 
 \paragraph{Per-fingerprint normalisation.}
-The normalisation of Section~\ref{sec:method} uses 18--41 cohort photos per line-up on the recent models. It raises
+The normalisation of Section~\ref{sec:method} uses 25--41 cohort photos per line-up on the recent models. It raises
 rank-1 identification on all 12 of them: from one photo by 4--21 points (median 40\% to 52\%), and from five photos
 by 7--33 points (median 43\% to 69\%, range 47--97\%). On the 19 older models it changes the rate from one photo by
 $-5$ to $+3$ points (median 65\% before and after) and from five photos by $-7$ to $+9$ points (median 80\% to
@@ -668,14 +719,20 @@ model: from 1--19 for the lowest fingerprint to 50--370 for the highest, and two
 \num{6721}. A fingerprint that holds more of the shared pattern scores high against every photo of the model and
 wins line-ups it should lose; the normalisation removes that advantage.
 
-For verification, the normalisation alone does little (true-positive rate 32\% to 35\% in the median), because it
+For verification, the normalisation alone does little (true-positive rate 34\% to 35\% in the median), because it
 does not correct the test photo. Combined with $\Delta$sPCE it raises the true-positive rate at 5\% false positives
-from a median of 32\% to 55\% (range 36--79\%) and the AUC from 0.71 to 0.86 (range 0.81--0.96). On the older models
+from a median of 34\% to 55\% (range 36--79\%) and the AUC from 0.71 to 0.86 (range 0.81--0.96). On the older models
 the combination performs like $\Delta$sPCE alone (median AUC 0.92).
 
+The normalisation and the large-pool projection correct largely the same error. On the ten models of
+Table~\ref{tab:pool}, the normalisation alone gives a median of 50\% at rank 1 from one photo and 74\% from five;
+applied after the projection with the whole pool it gives 52\% and 77\%.
+
 \paragraph{What remains.}
-After the best correction, the recent models reach a median of 52\% at rank 1 from one photo and 69\% from five,
-against 65\% and 80\% for the older models without any correction. The normalisation needs photos from other
+After the per-fingerprint normalisation, the 12 recent models reach a median of 52\% at rank 1 from one photo and
+69\% from five, against 65\% and 80\% for the older models without any correction; the large-pool projection adds
+a few points on the ten models it covers. Only the projection lowers the false matches at the fixed threshold, to a
+median of 4.5\%, which is still above the 0.9\% that no older model exceeds. The normalisation needs photos from other
 phones of the same model, which an investigator can collect from public sources, as we did. Our cohorts are small
 and come from the same collection as the test photos; a larger, independent cohort remains to be tested.
 
@@ -701,23 +758,24 @@ the same reference photos.
 
 \begin{table}[t]
   \caption{The iPhone~17~Pro~Max photos of Loison et al.: true-positive rate at 5\% false positives (\%) for the
-  signed PCE and for $\Delta$sPCE. Our rows are medians of three random splits.}
+  signed PCE, for $\Delta$sPCE and for $\Delta$sPCE after the per-fingerprint normalisation (N+$\Delta$). Our rows
+  are medians of three random splits.}
   \label{tab:loison}
   \small
   \setlength{\tabcolsep}{4pt}
-  \begin{tabular}{lrrrr}
+  \begin{tabular}{lrrrrrr}
     \toprule
-    & \multicolumn{2}{c}{iOS 26.1} & \multicolumn{2}{c}{iOS 26.2} \\
-    \cmidrule(lr){2-3}\cmidrule(l){4-5}
-    Setting & PCE & $\Delta$ & PCE & $\Delta$ \\
+    & \multicolumn{3}{c}{iOS 26.1} & \multicolumn{3}{c}{iOS 26.2} \\
+    \cmidrule(lr){2-4}\cmidrule(l){5-7}
+    Setting & PCE & $\Delta$ & N+$\Delta$ & PCE & $\Delta$ & N+$\Delta$ \\
     \midrule
-    Published~\cite{loison2026newhope}      & 11 & 94 & 14 & 90 \\
-    Their code's order, 20 photos           & 11 & 93 & 18 & 95 \\
-    \quad with the $2\times2$ zero-mean     & 63 & 98 & 54 & 98 \\
-    Our pipeline, 20 photos                 & 63 & 99 & 43 & 74 \\
-    Our pipeline, 10 photos                 & 58 & 91 & 45 & 70 \\
-    Our pipeline, 5 photos                  & 59 & 78 & 51 & 60 \\
-    Our pipeline, 20 photos, nine candidates & 36 & 46 & 45 & 78 \\
+    Published~\cite{loison2026newhope}  & 11 & 94 & --  & 14 & 90 & -- \\
+    Their code's order, 20 photos       & 11 & 93 & 91  & 18 & 95 & 78 \\
+    \quad with the $2\times2$ zero-mean & 63 & 98 & 94  & 54 & 98 & 85 \\
+    Our pipeline, 20 photos             & 63 & 99 & 100 & 43 & 74 & 99 \\
+    Our pipeline, 10 photos             & 58 & 91 & 96  & 45 & 70 & 96 \\
+    Our pipeline, 5 photos              & 59 & 78 & 90  & 51 & 60 & 94 \\
+    Same, 20 photos, nine candidates    & 36 & 46 & --  & 45 & 78 & -- \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -744,6 +802,14 @@ not a mismatch of patterns; a larger and more varied set of candidates is simply
 harder again: five photos per fingerprint, 15 candidates, and test photos from other days. This accounts for the
 direction of the difference between the two studies. We did not vary the day separation, so we cannot say how much
 of the rest it explains.
+
+\paragraph{The per-fingerprint normalisation helps here too.}
+We normalise each fingerprint's scores on the test photos of the phones on the other two iOS versions, which are
+never among its candidates, and then apply $\Delta$sPCE. With our pipeline the true-positive rate rises to
+99--100\% from 20 reference photos, 96\% from 10 and 90--94\% from 5, where $\Delta$sPCE alone gives 74--99\%,
+70--91\% and 60--78\%. The gain is largest where $\Delta$sPCE alone was weakest: on iOS~26.2 and with few reference
+photos. With the fingerprint of their code the normalisation does not help (91\% and 78\%, against 93\% and 95\%).
+The cohort has 100 photos of five phones, so these rates are indicative.
 
 \subsection{Copies: resizing and recompression}
 \label{sec:copies}
@@ -873,8 +939,9 @@ and not only against a fixed threshold: normalise each fingerprint's scores on p
 test photo's score on other candidates, as $\Delta$sPCE does~\cite{loison2026newhope}. Together the two raised the
 AUC from 0.71 to 0.86 in our line-ups. Second, use as many fingerprint photos as the case allows, since the gain of
 $\Delta$sPCE fell from 99\% to 78\% true positives when the fingerprint shrank from 20 photos to 5
-(Table~\ref{tab:loison}). Third, treat removal of the shared pattern as unproven until it is estimated from
-thousands of photos, since an estimate from about a hundred photos removes little of it. Where none of this is
+(Table~\ref{tab:loison}). Third, estimate the shared pattern from thousands of photos before removing it: an estimate from about a hundred
+photos removes little, while one from \num{2683} photos pooled across ten models cut the false matches above 60
+from 37\% to 4.5\%. Where none of this is
 possible, images affected by non-unique artifacts can at least be flagged and set
 aside~\cite{bhat2022investigating}. Because iOS updates neither add the pattern to older phones
 (Table~\ref{tab:ios}) nor change it on recent ones, the calibration depends on the hardware generation and need not
@@ -911,7 +978,9 @@ of these confounds, not all. \emph{Origin of the shared pattern.} That the rende
 finished photo adds most of it rests on its identity across models with different sensors and on four phones in
 ProRAW. ProRAW is not sensor data, and we did not inspect the pipeline or test third-party camera apps.
 \emph{Comparison with Loison et al.} We could not repeat their random split, and we read their order of operations
-from their published code. We did not run the per-fingerprint normalisation on their data. \emph{Cohorts.} The cohorts of the
+from their published code. \emph{Large pool.} The pool of \num{2683} photos comes from the same collection
+as the line-ups and does not cover the iPhone~18~Pro models. \emph{Denoisers.} We tested the wavelet filter and two
+classical filters, and no learned denoiser. \emph{Cohorts.} The cohorts of the
 normalisation hold 15--43 photos from the same collection as the test photos. \emph{Weak fingerprints.} The verification line-ups use five in-the-wild photos per fingerprint, so their
 absolute rates are low for every model and would rise with more photos; the comparison between generations is the
 result. \emph{Coverage.} The line-ups cover 31 models and the strangers test 44; other brands remain to be
@@ -946,14 +1015,14 @@ from other phones even against five-photo fingerprints. The pattern is weak in P
 finished photo is rendered, and it changed again with the iPhone~18~Pro. Up to the iPhone~15, classical PRNU still
 names the individual phone in the wild, with almost no false matches at that threshold. The collision does not
 erase the device fingerprint: one photo still ranks the right phone first far above chance. Of the three
-corrections we tested, projecting out a pattern estimated from about 100 strangers' photos does little, cohort
+corrections we tested, projecting out the pattern does little when it is estimated from about 100 strangers' photos and removes most
+false matches at the threshold when it is estimated from \num{2683} photos pooled across models, cohort
 normalisation helps most with large fingerprints and small sets of candidates, and normalising each fingerprint's
 scores recovers the most in the wild, without restoring the reliability of older models. The same pattern has a
 constructive use: it separates camera originals of the iPhone~16 and 17 families from generated and edited images in a
 single-image test that needs no device, as long as the forger does not add it. Forensic use of PRNU on recent
 iPhones therefore needs calibration for each hardware generation, and users should not assume that heavy processing
-makes their photos anonymous. Future work should estimate the shared pattern from thousands of photos pooled across
-models and test whether removal then works, test the per-fingerprint normalisation with larger and independent
+makes their photos anonymous. Future work should enlarge the pool behind the shared pattern further, test the per-fingerprint normalisation with larger and independent
 cohorts, locate the pattern within the rendering pipeline, extend the study to other brands, and test the
 provenance check against more generators and editing tools.
 

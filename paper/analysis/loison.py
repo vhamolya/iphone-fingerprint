@@ -16,12 +16,15 @@ Settings compared, each against the first:
   theirs-20  20 reference photos and their code's order of operations (ipol.im/pub/pre/662): green channel, the row
              and column means removed from each noise residual, no clean-up of the fingerprint, 5 × 5 window
   theirs-20-zm   the same, with the fingerprint and the test residual zero-meaned on the four 2 × 2 sub-lattices
-and for each, ΔsPCE with the cohort of the same iOS version or of all nine other phones.
+and for each, ΔsPCE with the cohort of the same iOS version or of all nine other phones, and the per-fingerprint
+normalisation of evaluate.py, alone and followed by the ΔsPCE step (cohort of the same version).
 
-Run: uv run --group paper paper/analysis/loison.py
+Run: uv run --group paper paper/analysis/loison.py [--metrics-only]
+  --metrics-only recomputes the table from the scores of an earlier run (WORK/loison/scores_*.csv).
 Writes paper/analysis/results/loison.csv (numbers only).
 """
 import os
+import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -92,12 +95,40 @@ def _score(args):
     return rows
 
 
-def metrics(scores: pd.DataFrame) -> dict:
-    """TPR at 5% FPR and AUC for sPCE and for ΔsPCE with two cohorts. scores: test, true, candidate, version, pce."""
+def normalised(full: pd.DataFrame) -> pd.DataFrame:
+    """Per-fingerprint normalisation (evaluate.py) on these phones: each score minus the mean, over the standard
+    deviation, of that fingerprint's scores for the test photos of phones on other iOS versions. Those phones are
+    never candidates of the test photo, since ΔsPCE compares phones of one version."""
+    m = full.pivot(index='test', columns='candidate', values='pce')
+    true = full.groupby('test').true.first().reindex(m.index)
+    version = full.groupby('candidate').version.first()
+    z = m.copy()
+    for c in m.columns:
+        cohort = m.loc[(true.map(version) != version[c]).to_numpy(), c]
+        z[c] = (m[c] - cohort.mean()) / (cohort.std() + 1e-9)
+    return z
+
+
+def metrics(scores: pd.DataFrame, full: pd.DataFrame = None) -> dict:
+    """TPR at 5% FPR and AUC for sPCE and for ΔsPCE with two cohorts, and for the normalised scores with the cohort
+    of the same version. scores: test, true, candidate, version, pce; full: the scores of every test photo."""
     m = scores.pivot(index='test', columns='candidate', values='pce')
     true = scores.groupby('test').true.first().reindex(m.index)
     version = scores.groupby('candidate').version.first()
     out = {}
+    if full is not None:
+        z = normalised(full).loc[m.index]
+        same, diff, dsame, ddiff = [], [], [], []
+        for t, row in z.iterrows():
+            group = [c for c in z.columns if version[c] == version[true[t]]]
+            for c in group if len(group) > 1 else []:
+                others = [o for o in group if o != c]
+                (same if c == true[t] else diff).append(row[c])
+                (dsame if c == true[t] else ddiff).append(row[c] - row[others].mean())
+        if same:
+            same, diff, dsame, ddiff = map(np.array, (same, diff, dsame, ddiff))
+            out.update(tpr5_znorm_version=tpr_at(same, diff, 0.05), tpr5_znorm_dspce_version=tpr_at(dsame, ddiff, 0.05),
+                       auc_znorm_version=auc(same, diff), auc_znorm_dspce_version=auc(dsame, ddiff))
     for cohort in ('version', 'all'):
         same, diff, dsame, ddiff = [], [], [], []
         for t, row in m.iterrows():
@@ -123,8 +154,35 @@ def metrics(scores: pd.DataFrame) -> dict:
     return out
 
 
+SETTINGS = [f'ours-{n}' for n in SIZES] + ['theirs-20', 'theirs-20-zm']
+
+
+def table(rows):
+    out = pd.DataFrame(rows)
+    out.round(4).to_csv(RESULTS / 'loison.csv', index=False)
+    print(out.groupby(['setting', 'ios'], sort=False)[['tpr5_spce_version', 'tpr5_dspce_version', 'tpr5_znorm_version',
+                                                       'tpr5_znorm_dspce_version', 'tpr5_spce_all', 'tpr5_dspce_all',
+                                                       'auc_spce_version', 'auc_dspce_version',
+                                                       'auc_znorm_dspce_version']].median().round(3).to_string())
+
+
+def metrics_only():
+    """Recompute the table from the scores saved by an earlier run."""
+    rows = []
+    for split in range(SPLITS):
+        for setting in SETTINGS:
+            scores = pd.read_csv(OUT / f'scores_s{split}_{setting}.csv', dtype={'version': str})
+            of = scores.groupby('candidate').version.first()
+            for version in ['all'] + sorted(of.unique()):
+                sub = scores if version == 'all' else scores[scores.true.map(of) == version]
+                rows.append(dict(split=split, setting=setting, ios=version, **metrics(sub, scores)))
+    table(rows)
+
+
 def main():
     OUT.mkdir(exist_ok=True)
+    if '--metrics-only' in sys.argv:
+        return metrics_only()
     phones = {}
     for folder in sorted(LOISON.glob('*/*')):
         if folder.is_dir():
@@ -156,7 +214,7 @@ def main():
                 for version in ['all'] + sorted({p['version'] for p in phones.values()}):
                     sub = scores if version == 'all' else scores[
                         scores.true.map(lambda u: phones[u]['version']) == version]
-                    rows.append(dict(split=split, setting=setting, ios=version, **metrics(sub)))
+                    rows.append(dict(split=split, setting=setting, ios=version, **metrics(sub, scores)))
                     r = rows[-1]
                     print(f"split {split} {setting:<10} iOS {version:<7} sPCE {r.get('tpr5_spce_version', np.nan):.3f} → "
                           f"ΔsPCE {r.get('tpr5_dspce_version', np.nan):.3f} (same version), "
@@ -164,10 +222,7 @@ def main():
             for f in OUT.glob(f's{split}_*.npy'):
                 f.unlink()
             pd.DataFrame(rows).round(4).to_csv(RESULTS / 'loison.csv', index=False)
-    out = pd.DataFrame(rows)
-    print(out.groupby(['setting', 'ios'], sort=False)[['tpr5_spce_version', 'tpr5_dspce_version', 'tpr5_spce_all',
-                                                       'tpr5_dspce_all', 'auc_spce_version', 'auc_dspce_version']]
-          .median().round(3).to_string())
+    table(rows)
 
 
 if __name__ == '__main__':

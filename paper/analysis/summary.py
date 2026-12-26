@@ -106,14 +106,44 @@ def lineups():
 
 
 def loison():
-    head('Table 5: the photos of Loison et al. (median of three splits)')
-    cols = ['tpr5_spce_version', 'tpr5_dspce_version', 'tpr5_spce_all', 'tpr5_dspce_all', 'median_same',
+    head('Table 6: the photos of Loison et al. (median of three splits)')
+    cols = ['tpr5_spce_version', 'tpr5_dspce_version', 'tpr5_znorm_version', 'tpr5_znorm_dspce_version',
+            'auc_dspce_version', 'auc_znorm_dspce_version', 'tpr5_spce_all', 'tpr5_dspce_all', 'median_same',
             'median_other_same_version']
     print(pd.read_csv(R / 'loison.csv').groupby(['setting', 'ios'], sort=False)[cols].median().round(3).to_string())
 
 
+def denoisers():
+    head('Section 5.2: the strangers test with three noise filters (median of three splits)')
+    d = pd.read_csv(R / 'denoisers_strangers.csv')
+    filters = ['wavelet', 'wiener', 'gaussian']
+    m = d.groupby('model', sort=False)[filters].median()
+    recent = m.index.str.contains(RECENT)
+    print(m.round(1).to_string())
+    for f in filters:
+        print(f'{f}: up to the iPhone 15 family', span(m.loc[~recent, f]), '; from the iPhone 16 on', span(m.loc[recent, f]))
+    head('Section 5.4: line-ups with three noise filters')
+    print(pd.read_csv(R / 'denoisers_lineups.csv').round(3).to_string(index=False))
+
+
+def big_pool():
+    head('Table 5 and Section 5.5: projecting out a pattern from a larger, cross-model pool (ten models of the 16 and 17 families)')
+    d = pd.read_csv(R / 'big_pool.csv')
+    cols = ['rank11', 'rank15', 'far60', 'tpr60', 'tpr5', 'tpr5_dspce', 'auc', 'auc_dspce', 'rank1_znorm1',
+            'rank1_znorm5', 'tpr5_znorm+dspce', 'auc_znorm+dspce', 'other_median']
+    print(d.groupby('pool_photos')[cols].agg(['min', 'median', 'max']).round(3).T.to_string())
+    base = pd.read_csv(R / 'lineups.csv').set_index('model').loc[d.model.unique()]
+    print('same line-ups, no projection:', base[['rank1_plain1', 'rank1_plain5', 'far60_plain', 'tpr60_plain',
+                                                 'tpr5_plain', 'tpr5_dspce', 'auc_plain', 'rank1_znorm1',
+                                                 'rank1_znorm5']].median().round(3).to_dict())
+    print('same line-ups, 100 strangers of the model:', base[['rank1_removed1', 'rank1_removed5', 'far60_removed',
+                                                              'tpr5_removed', 'auc_removed']].median().round(3).to_dict())
+    big = d[d.pool_photos == d.pool_photos.max()].set_index('model')
+    print('rank-1 change with the whole pool, points:', (100 * (big.rank11 - base.rank1_plain1)).round(1).to_dict())
+
+
 def copies():
-    head('Table 6: copies')
+    head('Table 7: copies')
     d = pd.read_csv(R / 'resave.csv')
     for col in ('rank1_one', 'rank1_five'):
         t = d.pivot(index='variant', columns='model', values=col).reindex(d.variant.unique())
@@ -123,12 +153,12 @@ def copies():
 
 
 def provenance():
-    head('Table 7 and Section 5.8: provenance check')
+    head('Table 8 and Section 5.8: provenance check')
     for name in ('authenticity', 'localization'):
         print(pd.read_csv(R / f'{name}.csv').to_string(index=False))
     print(pd.read_csv(R / 'forgery_strength.csv', header=None).to_string(index=False, header=False))
 
 
 if __name__ == '__main__':
-    for block in (collection, strangers, pattern, proraw, lineups, loison, copies, provenance):
+    for block in (collection, strangers, pattern, denoisers, proraw, lineups, big_pool, loison, copies, provenance):
         block()
