@@ -148,6 +148,21 @@ def metrics(scores: pd.DataFrame, full: pd.DataFrame = None) -> dict:
         out[f'auc_spce_{cohort}'] = auc(same, diff)
         out[f'auc_dspce_{cohort}'] = auc(dsame, ddiff)
         out[f'pairs_{cohort}'] = f'{len(same)}+{len(diff)}'
+    # How unequal are the fingerprints of one version? Scores of different-phone pairs within a version: the ratio
+    # of the highest to the lowest fingerprint's mean, and the spread between test photos over that between
+    # fingerprints. The per-fingerprint normalisation can only help where the fingerprints differ.
+    ratios, spreads = [], []
+    for v in sorted(set(version[true])):
+        group = [c for c in m.columns if version[c] == v]
+        other = m.loc[(true.map(version) == v).to_numpy(), group].copy()
+        if len(group) < 2 or other.empty:
+            continue
+        for c in group:
+            other.loc[(true.reindex(other.index) == c).to_numpy(), c] = np.nan
+        ratios.append(other.mean(axis=0).max() / other.mean(axis=0).min())
+        spreads.append(other.mean(axis=1).std() / other.mean(axis=0).std())
+    if ratios:
+        out['fingerprint_mean_ratio'], out['photo_over_fingerprint_spread'] = float(np.mean(ratios)), float(np.mean(spreads))
     out['median_same'] = float(np.median([m.loc[t, true[t]] for t in m.index]))
     sv = [m.loc[t, c] for t in m.index for c in m.columns if c != true[t] and version[c] == version[true[t]]]
     out['median_other_same_version'] = float(np.median(sv)) if sv else float('nan')
@@ -163,7 +178,8 @@ def table(rows):
     print(out.groupby(['setting', 'ios'], sort=False)[['tpr5_spce_version', 'tpr5_dspce_version', 'tpr5_znorm_version',
                                                        'tpr5_znorm_dspce_version', 'tpr5_spce_all', 'tpr5_dspce_all',
                                                        'auc_spce_version', 'auc_dspce_version',
-                                                       'auc_znorm_dspce_version']].median().round(3).to_string())
+                                                       'auc_znorm_dspce_version', 'fingerprint_mean_ratio',
+                                                       'photo_over_fingerprint_spread']].median().round(3).to_string())
 
 
 def metrics_only():

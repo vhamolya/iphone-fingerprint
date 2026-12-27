@@ -115,8 +115,10 @@ def run(model: str, pool, rows):
         ok = [i for i, g in enumerate(got) if g is not None]
         scores, true = np.array([got[i] for i in ok]), true[ok]
         one, five = rank1(scores, true, np.random.default_rng([SEED, sum(map(ord, model))]))
+        other = scores[true[:, None] != np.arange(scores.shape[1])[None, :]]      # pairs of different phones
         rows.append(dict(model=model, megapixels=mp, variant=variant, phones=len(keep), test_photos=len(ok),
-                         rank1_one=round(one, 4), rank1_five=round(five, 4)))
+                         rank1_one=round(one, 4), rank1_five=round(five, 4),
+                         far60=round(float((other > 60).mean()), 4), other_median=round(float(np.nanmedian(other)), 2)))
         print(f'{model:<16} {variant:<10} {len(keep)} phones, {len(ok)} tests: {one:.1%} one photo, {five:.1%} five',
               flush=True)
         for f in files:

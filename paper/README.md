@@ -127,7 +127,7 @@ $R/big_pool.py                                    # results/big_pool.csv
 $R/denoisers.py                                   # results/denoisers_strangers.csv, denoisers_lineups.csv
 
 # Table 7: copies (nine variants of the line-ups of four models)
-$R/resave.py "iPhone 11" "iPhone 13" "iPhone 14 Pro" "iPhone 15"      # results/resave.csv
+$R/resave.py "iPhone 11" "iPhone 13" "iPhone 14 Pro" "iPhone 15" "iPhone 16" "iPhone 16 Pro" "iPhone 17" "iPhone 17 Pro"   # results/resave.csv
 
 # Section 5.2: the same pattern on every iOS version (also needs the photos of Loison et al.)
 $R/cross_ios.py                                   # results/cross_ios.csv
@@ -165,6 +165,9 @@ after photos have left the server, gives different phones and therefore somewhat
 | Table 3, Apple ProRAW | `analysis/iraw.py` | `iraw_halves.csv`, `iraw_scenes.csv` |
 | Table 4, line-ups and mitigations | `analysis/lineups.py`, `analysis/evaluate.py` | `lineups.csv` |
 | Table 6, comparison with Loison et al. | `analysis/loison.py` | `loison.csv` |
+| Section 5.6, independent test on their phones | `analysis/loison_pool.py` (after `big_pool.py`) | `loison_pool.csv` |
+| Section 5.2, learned denoiser | `analysis/denoiser_drunet.py` (own environment with PyTorch; see its docstring) | `denoiser_drunet.csv` |
+| Section 5.8, provenance check with the large pool | `analysis/authenticity_pool.py` (after `big_pool.py` and `authenticity.py`) | `authenticity_pool.csv`, `localization_pool.csv` |
 | Table 7, copies | `analysis/resave.py` | `resave.csv` |
 | Table 8, provenance check | `analysis/flux_make.py`, `analysis/authenticity.py` | `authenticity.csv`, `localization.csv`, `forgery_strength.csv` |
 | Every number in the text | `analysis/summary.py` | reads all of the above |

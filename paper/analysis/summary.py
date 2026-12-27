@@ -110,7 +110,15 @@ def loison():
     cols = ['tpr5_spce_version', 'tpr5_dspce_version', 'tpr5_znorm_version', 'tpr5_znorm_dspce_version',
             'auc_dspce_version', 'auc_znorm_dspce_version', 'tpr5_spce_all', 'tpr5_dspce_all', 'median_same',
             'median_other_same_version']
-    print(pd.read_csv(R / 'loison.csv').groupby(['setting', 'ios'], sort=False)[cols].median().round(3).to_string())
+    d = pd.read_csv(R / 'loison.csv')
+    print(d.groupby(['setting', 'ios'], sort=False)[cols].median().round(3).to_string())
+    print('why the normalisation helps or not: spread of the fingerprints, and of the photos relative to it')
+    print(d.groupby(['setting', 'ios'], sort=False)[['fingerprint_mean_ratio', 'photo_over_fingerprint_spread']]
+          .median().round(2).to_string())
+    head('Section 5.6: independent test, pattern and cohort from our collection on the phones of Loison et al.')
+    d = pd.read_csv(R / 'loison_pool.csv')
+    print(d.groupby(['photos', 'candidates', 'score'], sort=False).median(numeric_only=True).drop(columns='split')
+          .round(3).T.to_string())
 
 
 def denoisers():
@@ -124,6 +132,13 @@ def denoisers():
         print(f'{f}: up to the iPhone 15 family', span(m.loc[~recent, f]), '; from the iPhone 16 on', span(m.loc[recent, f]))
     head('Section 5.4: line-ups with three noise filters')
     print(pd.read_csv(R / 'denoisers_lineups.csv').round(3).to_string(index=False))
+    head('Section 5.2: the strangers test with DRUNet, central 2048 x 2048 pixels (median of three splits)')
+    m = pd.read_csv(R / 'denoiser_drunet.csv').groupby('model', sort=False)[['wavelet', 'drunet']].median()
+    recent = m.index.str.contains(RECENT)
+    print(m.round(1).to_string())
+    for f in m:
+        print(f'{f}: up to the iPhone 15 family', span(m.loc[~recent, f]), '; from the iPhone 16 on', span(m.loc[recent, f]))
+    print('DRUNet over wavelet, recent models:', span(m.drunet[recent] / m.wavelet[recent]))
 
 
 def big_pool():
@@ -150,6 +165,9 @@ def copies():
         t['median'] = t.median(axis=1)
         print(col)
         print((100 * t).round(1).to_string())
+    new = d[d.far60.notna()]
+    print('models with the shared pattern (' + ', '.join(new.model.unique()) + '), medians:')
+    print((100 * new.groupby('variant', sort=False)[['rank1_one', 'rank1_five', 'far60']].median()).round(1).to_string())
 
 
 def provenance():
@@ -157,6 +175,9 @@ def provenance():
     for name in ('authenticity', 'localization'):
         print(pd.read_csv(R / f'{name}.csv').to_string(index=False))
     print(pd.read_csv(R / 'forgery_strength.csv', header=None).to_string(index=False, header=False))
+    head('Section 5.8: the same check with the pattern of the large pool')
+    for name in ('authenticity_pool', 'localization_pool'):
+        print(pd.read_csv(R / f'{name}.csv').to_string(index=False))
 
 
 if __name__ == '__main__':

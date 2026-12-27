@@ -1,0 +1,3 @@
+set,images,median_auc,rho_inside,rho_outside
+edit-local,40,0.8607,0.001,0.0265
+resave,40,0.567,0.0221,0.0265

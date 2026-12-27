@@ -2,8 +2,9 @@
 
 lineups.py estimates the shared pattern S of a model from 100 strangers of that model. The ten models of the
 iPhone 16 and 17 families carry one pattern (pattern_structure.py), so here one pool combines them: the photos of
-those models that an earlier run downloaded, plus one photo each of further photographers up to POOL photos, less
-the photos of every photographer who is a phone in any of the ten line-ups. S is estimated from the first 300, the first 1,000 and all photos of the pool in one random order, and the
+those models that an earlier run downloaded, plus up to three photos each of further photographers up to POOL
+photos, less
+the photos of every photographer who is a phone in any of the ten line-ups. S is estimated from the first 300, 1,000 and 2,700 and from all photos of the pool in one random order, and the
 test photos of each line-up are scored again with that S projected out of the residual and of the fingerprint.
 Phones, fingerprints and test photos are those of lineups.py; the metrics are those of evaluate.py.
 
@@ -25,8 +26,9 @@ from lineups import SEED, pce_fast, plan, project_out  # noqa: E402
 
 MODELS = ['iPhone 16', 'iPhone 16 Plus', 'iPhone 16 Pro', 'iPhone 16 Pro Max', 'iPhone 16e', 'iPhone 17',
           'iPhone 17 Pro', 'iPhone 17 Pro Max', 'iPhone Air', 'iPhone 17e']
-POOL = 3000                            # photos in the pool
-SIZES = (300, 1000, None)              # None: the whole pool
+POOL = 6000                            # photos in the pool
+PER_OWNER = 3                          # photos of one photographer in it, at most
+SIZES = (300, 1000, 2700, None)        # None: the whole pool
 SHAPE = SENSOR[24]
 OUT = WORK / 'big_pool'
 
@@ -51,9 +53,9 @@ def _score(args):
     return out
 
 
-def main():
-    OUT.mkdir(exist_ok=True)
-    s = strict_originals()
+def pool_photos(s: pd.DataFrame):
+    """The line-up plans of the ten models and the pool: usable photos of those models on disk whose photographer is
+    not a phone in any of the ten line-ups, in one random order. Downloads up to POOL photos unless --offline."""
     owner = s.set_index('file_path').owner
     plans = {}
     for model in MODELS:
@@ -63,14 +65,22 @@ def main():
     in_lineups = {owner[ph['fp'][0]] for phones in plans.values() for ph in phones}
     t = s[s.phone.isin(MODELS) & (s.mp == 24) & ~s.owner.isin(in_lineups)]
     have = t[t.file_path.isin(usable_on_disk(t))]
-    more = t[~t.owner.isin(have.owner)].groupby('owner').sample(1, random_state=SEED)
-    more = more.sample(min(len(more), max(POOL - len(have), 0)), random_state=SEED)
+    # further photos: first one each of new photographers, then second and third photos, up to PER_OWNER each
+    rest = t[~t.file_path.isin(have.file_path)].sample(frac=1, random_state=SEED)
+    rest = rest.assign(nth=rest.groupby('owner').cumcount() + rest.owner.map(have.owner.value_counts()).fillna(0))
+    more = rest[rest.nth < PER_OWNER].sort_values('nth', kind='stable').head(max(POOL - len(have), 0))
     print(f'{len(have)} photos on disk, {len(more)} to download, {more.file_bytes.sum() / 1e9:.1f} GB', flush=True)
     if '--dry-run' not in sys.argv:
         fetch(list(more.file_path), 'big_pool')
+    t = t[t.file_path.isin(usable_on_disk(pd.concat([have, more])))].sample(frac=1, random_state=SEED)
+    return plans, t
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    plans, t = pool_photos(strict_originals())
     if '--fetch-only' in sys.argv:
         return
-    t = t[t.file_path.isin(usable_on_disk(pd.concat([have, more])))].sample(frac=1, random_state=SEED)
     sizes = [n or len(t) for n in SIZES]
     print(f'pool: {len(t)} photos by {t.owner.nunique()} photographers; per model:', flush=True)
     print(t.groupby('phone').agg(photos=('id', 'size'), photographers=('owner', 'nunique')).to_string(), flush=True)
