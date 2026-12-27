@@ -27,7 +27,11 @@ from strangers_all import plan  # noqa: E402
 
 CROP = 2048
 TILE, MARGIN = 1024, 32
-SHA256 = 'e27fb29456732c604c8ee3ac3e92ecadd2a7a4e36a8be675e92ebbf93a240de4'      # of drunet_gray.pth
+SHA256 = {                             # of the files this script was run with; anything else is refused
+    'models/network_unet.py': '8043b6350f1589d5f08892e3be0b4d12c5a502058014285107b7360696d12bf5',
+    'models/basicblock.py': '48406db8867394ac5ae233ebeec7711ac10acfc3a6bbf0072c33aa77d659b6fd',
+    'drunet_gray.pth': 'e27fb29456732c604c8ee3ac3e92ecadd2a7a4e36a8be675e92ebbf93a240de4',
+}
 KAIR = WORK / 'models' / 'kair'
 SOURCES = {
     'models/network_unet.py': 'https://raw.githubusercontent.com/cszn/KAIR/master/models/network_unet.py',
@@ -42,6 +46,8 @@ def drunet():
         if not (KAIR / name).exists():
             (KAIR / name).parent.mkdir(parents=True, exist_ok=True)
             urllib.request.urlretrieve(url, KAIR / name)
+        # checked before anything is imported or unpickled: the code and the weights must be the files we read
+        assert hashlib.sha256((KAIR / name).read_bytes()).hexdigest() == SHA256[name], f'{name} is not the inspected file'
     sys.path.insert(0, str(KAIR))
     from models.network_unet import UNetRes
     net = UNetRes(in_nc=2, out_nc=1, nc=[64, 128, 256, 512], nb=4, act_mode='R', downsample_mode='strideconv',
@@ -49,7 +55,6 @@ def drunet():
     # The weights are a pickle in PyTorch's old format, which the safe loader cannot read. This exact file was
     # inspected without running it: it builds an OrderedDict of float tensors and imports nothing else.
     weights = KAIR / 'drunet_gray.pth'
-    assert hashlib.sha256(weights.read_bytes()).hexdigest() == SHA256, 'drunet_gray.pth is not the inspected file'
     net.load_state_dict(torch.load(weights, map_location='cpu', weights_only=False))
     device = 'mps' if torch.backends.mps.is_available() else 'cuda' if torch.cuda.is_available() else 'cpu'
     net = net.eval().to(device)
