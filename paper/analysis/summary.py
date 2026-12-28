@@ -157,6 +157,13 @@ def big_pool():
     print('rank-1 change with the whole pool, points:', (100 * (big.rank11 - base.rank1_plain1)).round(1).to_dict())
 
 
+def checks():
+    head('Section 5.4: accounts against devices of known identity (line-ups of ten)')
+    print(pd.read_csv(R / 'groundtruth.csv').to_string(index=False))
+    head('Section 5.2: the pattern in HEIC files, at 12 megapixels')
+    print(pd.read_csv(R / 'heic_check.csv').to_string(index=False))
+
+
 def norm_ablation():
     head('Section 5.5: ablation of the per-fingerprint normalisation (median over models, %)')
     d = pd.read_csv(R / 'norm_ablation.csv')
@@ -191,5 +198,5 @@ def provenance():
 
 
 if __name__ == '__main__':
-    for block in (collection, strangers, pattern, denoisers, proraw, lineups, big_pool, norm_ablation, loison, copies, provenance):
+    for block in (collection, strangers, pattern, denoisers, proraw, lineups, checks, big_pool, norm_ablation, loison, copies, provenance):
         block()

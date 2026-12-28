@@ -1,0 +1,10 @@
+model,phones_are,phones,test_photos,rank1,same_above60,other_above60,other_max
+iPhone 11 Pro,known devices,8,37.0,0.8378,0.3243,0.0,23.0259
+iPhone 11 Pro,accounts,25,71.0,0.6207,0.2083,0.0,22.0589
+iPhone 11 Pro,known device against account,23,37.0,,,0.0,30.2873
+iPhone 12 Pro,known devices,10,54.0,0.9444,0.7778,0.0,17.9765
+iPhone 12 Pro,accounts,25,89.0,0.6761,0.1143,0.0,21.1848
+iPhone 12 Pro,known device against account,24,54.0,,,0.0,23.8899
+iPhone 14 Pro,known devices,10,55.0,0.9091,0.6182,0.0,22.5168
+iPhone 14 Pro,accounts,25,93.0,0.6389,0.2386,0.0,24.6282
+iPhone 14 Pro,known device against account,24,55.0,,,0.0,32.442

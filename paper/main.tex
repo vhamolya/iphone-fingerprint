@@ -337,8 +337,8 @@ rear camera without digital zoom, it has a native size for its model, and its ti
 editing app. From these we use only full 4:3 frames at the model's default size, 12 megapixels up to the iPhone~14
 family and 24 megapixels from the iPhone~15 on, since a 16:9 photo is a crop at an unknown offset and its pixels do
 not line up with a fingerprint. That leaves \num{121052} photos of 44 models by \num{32079} photographers.
-Nearly all files (99.6\%) are JPEGs, although iPhones save HEIF by default: a JPEG with intact iOS metadata was
-either captured as one or converted by the phone when it was shared, and we cannot tell which.
+Nearly all files (99.6\%) are JPEGs, although iPhones save HEIF by default: such a JPEG was captured as one or
+converted by the phone when it was shared.
 Portrait-mode photos, which carry synthetic noise~\cite{vazquez2026apple}, are not excluded; by their EXIF tag they
 are 2.7\% of the photos in the strangers test of Section~\ref{sec:shared} for the models from the iPhone~16 on and
 1.3\% for older models. The collection cannot be redistributed; we report only aggregate numbers from it.
@@ -427,10 +427,9 @@ The 32 models from the iPhone~6s to the iPhone~15 family score between 0.5 and 1
 iPhone~16 to the 18~Pro~Max score between \num{2554} and \num{17836}, at least 18 times the highest earlier value.
 The clean-up of Section~\ref{sec:method}, which removes periodic components, does not remove the pattern.
 
-Older models are not perfectly clean, and the residue grows over the years: every model up to the
-iPhone~11~Pro~Max scores at most 21, except the iPhone~11 at 40; the models from the iPhone~SE (2nd generation) to
-the 14~Pro score 11--51; the iPhone~14 and 14~Plus reach 60--64 and the iPhone~15 family 65--138. A faint shared
-component thus predates the iPhone~16; from the iPhone~16 on it is more than an order of magnitude stronger.
+Older models are not perfectly clean, and the residue grows over the years: at most 21 up to the
+iPhone~11~Pro~Max (the iPhone~11: 40), 11--51 from the iPhone~SE (2nd generation) to the 14~Pro, 60--64 for the
+iPhone~14 and 14~Plus and 65--138 for the iPhone~15 family. A faint shared component thus predates the iPhone~16.
 
 \paragraph{The hardware generation, not iOS.}
 The iPhone~16 shipped with iOS~18, so the onset could belong to either the phone or the software.
@@ -516,6 +515,13 @@ level 5), on the central $2048\times2048$ pixels of each photo. On that crop the
 the earlier models and 323--\num{3069} on the recent ones; DRUNet gives at most 60 and 638--\num{6741}, about twice
 as high on every recent model. The shared pattern is therefore in the photos and is not made by one denoiser.
 
+\paragraph{Not a product of the JPEG file.}
+Our photos are JPEGs, while the camera writes HEIF by default. One iPhone~16 of a forensic set has 20 photos
+stored as HEIF, at 12 megapixels. Against a pattern from 200 JPEG strangers of the iPhone~16 family at that size,
+all 20 exceed 60, with a median PCE of \num{3041}; 40 held-out JPEG strangers score a median of 362 and 40
+iPhone~14 photos a median of 5. The pattern is thus in the HEIF files too and at the 12-megapixel setting, where
+two halves of the strangers match at \num{10893}.
+
 \subsection{The pattern is weak in Apple ProRAW}
 \label{sec:proraw}
 
@@ -555,20 +561,17 @@ different 17~Pro~Max fingerprints exceed 60, so a weak shared component is alrea
 \paragraph{Scene frames.}
 We score each of the 266 scene frames against the four phones' fingerprints, each built from all flat-field frames
 of the phone. The right phone ranks first for all 266. For the three iPhone~17~Pro~Max phones, a frame scores a
-median of \num{10025}--\num{12032} against its own phone, and the best other phone scores a median of 7--57. The
-best other phone exceeds 60 for 29 frames, all from one phone, and never exceeds 158. The same quantities for
-finished photos of iPhone~17~Pro~Max phones, with fingerprints from 20 photos (Section~\ref{sec:loison}), are a
-median of \num{1169} against the own phone and 478 against another phone on the same iOS version. A finished photo
-thus scores about 2.4 times higher against its own phone than against another, and a ProRAW frame more than 200
-times higher.
+median of \num{10025}--\num{12032} against its own phone and 7--57 against the best other phone. A finished photo
+of an iPhone~17~Pro~Max, with fingerprints from 20 photos (Section~\ref{sec:loison}), scores a median of
+\num{1169} against its own phone and 478 against another: about 2.4 times higher, where a ProRAW frame scores more
+than 200 times higher.
 
 \paragraph{What this shows.}
-The strong shared pattern of finished photos is added after the ProRAW stage, by the rendering of the finished
-photo. This supports the inference from the pattern's identity across models, and it bounds where the pattern
-enters: fusion and demosaicing contribute at most the weak component seen in ProRAW. Three limits apply. ProRAW is
-not sensor data, so we cannot say whether that weak component comes from the sensors or from fusion. The test has
-four phones and one frame size. And the ProRAW fingerprints come from flat-field frames, which give stronger
-fingerprints than photos in the wild, so part of the difference between the two ratios is fingerprint quality.
+The strong shared pattern of finished photos is added after the ProRAW stage, which supports the inference from
+its identity across models; fusion and demosaicing contribute at most the weak component seen in ProRAW. Three
+limits apply. ProRAW is not sensor data. The test has four phones and one frame size. And flat-field frames give
+stronger fingerprints than photos in the wild, so part of the difference between the two ratios is fingerprint
+quality.
 
 \subsection{Effect on attribution: line-ups on 31 models}
 \label{sec:lineups}
@@ -594,10 +597,19 @@ not separate those causes. The iPhone~15 family shares the 24-megapixel frame wi
 The true-positive rates are modest even for older models (38--87\% at 5\% false positives, median 65\%) because
 five photos give a weak fingerprint; only 9--68\% of same-phone pairs exceed 60.
 
-The choice of denoiser does not change this picture. With the Wiener filter of Section~\ref{sec:shared} in place
-of the wavelet filter, one photo ranks the right phone first in 70\% and 59\% of tests on the iPhone~13 and 15
-(wavelet filter: 74\% and 58\%) and in 41\% and 40\% on the iPhone~16 and 17~Pro (44\% and 50\%). On the latter
-two, 14\% and 36\% of different-phone pairs exceed 60 (31\% and 43\%); on the former two, at most 0.1\%.
+The choice of denoiser does not change this picture. With the Wiener filter of Section~\ref{sec:shared}, one
+photo ranks the right phone first in 70\% and 59\% of tests on the iPhone~13 and 15 (wavelet filter: 74\% and
+58\%) and in 41\% and 40\% on the iPhone~16 and 17~Pro (44\% and 50\%), where 14\% and 36\% of different-phone
+pairs exceed 60 (31\% and 43\%).
+
+\paragraph{Accounts against known devices.}
+A phone in these line-ups is an account. For three older models, a forensic set in the collection holds ten
+devices each whose identity is certain, with 5--12 photos of natural scenes. In line-ups of these devices, with the
+same five-photo fingerprints, no pair of different phones exceeds 60, and none does when their photos are scored
+against the account fingerprints of the same model (highest score 32). The near-absence of false matches on older
+models therefore does not depend on the account labels. Rank-1 identification is 84--94\% on the known devices
+and 62--68\% on the accounts in line-ups of the same size. The laboratory photos come from one or two sessions,
+so the gap mixes easier photos with accounts that hold more than one phone; it bounds what the labels can cost.
 
 \begin{table*}[t]
   \caption{Line-ups of 15 phones of one model on full-resolution originals, five fingerprint photos per phone.
@@ -728,14 +740,13 @@ model: from 1--19 for the lowest fingerprint to 50--370 for the highest, and two
 \num{6721}. A fingerprint that holds more of the shared pattern scores high against every photo of the model and
 wins line-ups it should lose; the normalisation removes that advantage.
 
-Two ablations on the same scores show what the normalisation needs. First, the cohort can be small. With 20, 10
-and 5 cohort photos drawn at random, the median rank-1 rate of the recent models from one photo is 53\%, 50\% and
-44\%, against 39\% without the normalisation in these draws, so ten photos of other phones give most of the gain.
-Second, either statistic does most of the work alone on one photo: subtracting the cohort mean gives 52\% and
-dividing by the cohort's standard deviation 52\%. From five test photos the mean alone reaches 59\%, and the
-division 67\%, close to the 69\% of the two together. On the older models, subtracting the mean never costs
-anything (65\% with any cohort size, against 66\% without it), while the full normalisation with five cohort
-photos loses 9 points. With a very small cohort, subtracting the mean alone is the safer choice.
+Two ablations on the same scores show what the normalisation needs. The cohort can be small: with 20, 10 and 5
+cohort photos the median rank-1 rate of the recent models from one photo is 53\%, 50\% and 44\%, against 39\%
+without the normalisation in these draws. Either statistic does most of the work alone on one photo (52\% each);
+from five test photos subtracting the mean gives 59\% and dividing by the standard deviation 67\%, close to the
+69\% of the two together. On the older models, subtracting the mean never costs anything, while the full
+normalisation with five cohort photos loses 9 points, so the mean alone is the safer choice for a very small
+cohort.
 
 For verification, the normalisation alone does little (true-positive rate 34\% to 35\% in the median), because it
 does not correct the test photo. Combined with $\Delta$sPCE it raises the true-positive rate at 5\% false positives
@@ -1020,9 +1031,9 @@ figures assume that the linker also has only copies of the known photos.
 
 \paragraph{Limitations.}
 \emph{Phones are accounts.} Our unit is a photographer's account. Some people use two phones of one model and some
-accounts are shared. Both errors mostly lower the measured rates.
-\emph{File format.} The photos are JPEGs, and we could not test HEIF files, which the camera writes by default;
-the iPhone~15 family, collected the same way, shows no strong pattern.
+accounts are shared; both errors lower the measured rates, and we have no phones of known identity from the
+iPhone~16 on.
+\emph{File format.} The photos are JPEGs; the HEIF check rests on one phone at 12 megapixels.
 \emph{Confounded trends.} Models differ at once in sensor size, photo resolution, age and source of their photos.
 The iPhone~15 family, which shares the frame size of later models, and the comparison across iOS versions remove two
 of these confounds, not all. \emph{Origin of the shared pattern.} That the rendering of the

@@ -164,6 +164,8 @@ after photos have left the server, gives different phones and therefore somewhat
 | Table 5, projection with a large pool | `analysis/big_pool.py` | `big_pool.csv` |
 | Table 3, Apple ProRAW | `analysis/iraw.py` | `iraw_halves.csv`, `iraw_scenes.csv` |
 | Table 4, line-ups and mitigations | `analysis/lineups.py`, `analysis/evaluate.py` | `lineups.csv` |
+| Section 5.4, accounts against known devices | `analysis/groundtruth.py` (after `lineups.py`) | `groundtruth.csv` |
+| Section 5.2, the pattern in HEIC files | `analysis/heic_check.py` (run with `--with pillow-heif`) | `heic_check.csv` |
 | Section 5.5, ablation of the normalisation | `analysis/norm_ablation.py` (after `lineups.py`; reads saved scores only) | `norm_ablation.csv` |
 | Table 6, comparison with Loison et al. | `analysis/loison.py` | `loison.csv` |
 | Section 5.6, independent test on their phones | `analysis/loison_pool.py` (after `big_pool.py`) | `loison_pool.csv` |
