@@ -166,6 +166,13 @@ def intervals():
 def checks():
     head('Section 5.4: accounts against devices of known identity (line-ups of ten)')
     print(pd.read_csv(R / 'groundtruth.csv').to_string(index=False))
+    head('Section 5.4: if every account held two phones')
+    d = pd.read_csv(R / 'label_noise.csv')
+    print(d.round(3).to_string(index=False))
+    recent = d.model.str.contains(RECENT)
+    for label, g in (('from the iPhone 16 on', d[recent]), ('up to the iPhone 15 family', d[~recent])):
+        print(label, g.drop(columns=['model', 'accounts', 'test_photos']).median().round(3).to_dict(),
+              'median fall in rank 1:', round(float((g.rank1_one_phone - g.rank1_two_phones).median()), 3))
     head('Section 5.2: the pattern in HEIC files, at 12 megapixels')
     print(pd.read_csv(R / 'heic_check.csv').to_string(index=False))
 
@@ -191,6 +198,12 @@ def copies():
     new = d[d.far60.notna()]
     print('models with the shared pattern (' + ', '.join(new.model.unique()) + '), medians:')
     print((100 * new.groupby('variant', sort=False)[['rank1_one', 'rank1_five', 'far60']].median()).round(1).to_string())
+    head('Section 5.7: copies of the test photo only, fingerprints from originals')
+    one = pd.read_csv(R / 'copies_one_sided.csv')
+    for col in ('rank1_one', 'far60'):
+        print(col)
+        print((100 * one.pivot(index='variant', columns='model', values=col).reindex(one.variant.unique())).round(1)
+              .to_string())
     head('Section 5.7: the strangers test on resized photos')
     print(pd.read_csv(R / 'resize_pattern.csv').to_string(index=False))
 

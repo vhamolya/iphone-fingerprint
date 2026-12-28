@@ -166,6 +166,8 @@ after photos have left the server, gives different phones and therefore somewhat
 | Table 4, line-ups and mitigations | `analysis/lineups.py`, `analysis/evaluate.py` | `lineups.csv` |
 | Figure 2, bootstrap intervals of the line-ups | `analysis/intervals.py` (after `lineups.py`; saved scores only), then `analysis/figures.py` | `intervals.csv`, `intervals_groups.csv` |
 | Section 5.7, strangers test on resized photos | `analysis/resize_pattern.py` | `resize_pattern.csv` |
+| Section 5.4, accounts with two phones (simulation) | `analysis/label_noise.py` (after `lineups.py`) | `label_noise.csv` |
+| Section 5.7, copies of the test photo only | `analysis/copies_one_sided.py` (after `lineups.py`) | `copies_one_sided.csv` |
 | Section 5.4, accounts against known devices | `analysis/groundtruth.py` (after `lineups.py`) | `groundtruth.csv` |
 | Section 5.2, the pattern in HEIC files | `analysis/heic_check.py` (run with `--with pillow-heif`) | `heic_check.csv` |
 | Section 5.5, ablation of the normalisation | `analysis/norm_ablation.py` (after `lineups.py`; reads saved scores only) | `norm_ablation.csv` |

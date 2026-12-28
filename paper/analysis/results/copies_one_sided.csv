@@ -1,0 +1,21 @@
+model,variant,phones,test_photos,rank1_one,rank1_five,far60
+iPhone 13,original,24,90,0.7414,0.8,0.0014
+iPhone 13,resize-70,24,90,0.688,0.7857,0.0005
+iPhone 13,resize-50,24,90,0.6809,0.8,0.0
+iPhone 13,jpeg-70,24,90,0.7054,0.7333,0.001
+iPhone 13,messenger,24,90,0.3271,0.5333,0.0
+iPhone 15,original,25,94,0.5849,0.7333,0.0009
+iPhone 15,resize-70,25,94,0.5942,0.8,0.0
+iPhone 15,resize-50,25,94,0.5491,0.7333,0.0
+iPhone 15,jpeg-70,25,94,0.5517,0.6667,0.0
+iPhone 15,messenger,25,94,0.2883,0.4,0.0
+iPhone 16,original,25,91,0.4375,0.5333,0.3109
+iPhone 16,resize-70,25,91,0.4561,0.6667,0.011
+iPhone 16,resize-50,25,91,0.4727,0.8,0.0005
+iPhone 16,jpeg-70,25,91,0.3928,0.6,0.0458
+iPhone 16,messenger,25,91,0.1552,0.2667,0.0
+iPhone 17 Pro,original,25,78,0.5,0.5,0.4407
+iPhone 17 Pro,resize-70,25,78,0.4743,0.3636,0.1549
+iPhone 17 Pro,resize-50,25,78,0.5106,0.5,0.0053
+iPhone 17 Pro,jpeg-70,25,78,0.5,0.5385,0.2003
+iPhone 17 Pro,messenger,25,78,0.1569,0.1667,0.0
