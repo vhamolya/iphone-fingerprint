@@ -54,8 +54,8 @@ unedited public originals of 44 iPhone models, from the iPhone~6s to the iPhone~
 it fails: all phones share a strong pattern that the standard clean-up does not remove, and fingerprints built from
 two disjoint groups of strangers match at a PCE of \num{2554}--\num{17836}, against 0.5--138 for the 32 earlier
 models. The pattern arrives with the hardware and not with an iOS update, is common to all ten iPhone~16 and~17
-models, appears with four denoisers, and is weak in Apple ProRAW, so it is added when the finished photo is
-rendered. In line-ups of 15 phones, 6--51\% of photos from another phone of the same model pass the threshold,
+models, appears with four denoisers, and is weak in Apple ProRAW, which points to the rendering of the finished photo
+as its source. In line-ups of 15 phones, 6--51\% of photos from another phone of the same model pass the threshold,
 against at most 0.9\% for 19 earlier models, and one photo ranks the right phone first in a median of 40\% of
 tests, against 65\%. We evaluate three mitigations. Projecting out the pattern works only when it is estimated
 from thousands of photos: with \num{5037} photos pooled across ten models, false matches fall from a median of
@@ -63,9 +63,9 @@ from thousands of photos: with \num{5037} photos pooled across ten models, false
 under its authors' protocol, which we reproduce, and 40\% in our harder line-ups. Normalising each fingerprint's
 scores on a few dozen photos of other phones raises rank-1 identification from five photos from 43\% to 69\%.
 Both corrections carry over to phones from an independent data set, and neither restores the reliability of older
-models. The collision also has a constructive use: the public pattern separates camera originals from images
-generated or edited by a diffusion model in a single-image test, although a forger who adds the pattern at 0.27\%
-of brightness passes.
+models. The collision also has a constructive use: in a single-image test the public pattern tells originals of these
+models from images generated or edited by a diffusion model, although a forger who adds the pattern at 0.27\% of
+brightness passes.
 \end{abstract}
 
 \begin{CCSXML}
@@ -133,42 +133,30 @@ what the collision is good for. We make four contributions.
 \end{figure*}
 
 \begin{enumerate}
-  \item \textbf{A shared processing fingerprint, and where it comes from.} For 44 models we compare fingerprints of
-    disjoint groups of strangers. The 32 models up to the iPhone~15 family score 0.5--138 and the 12 models from
-    the iPhone~16 on score \num{2554}--\num{17836}, after the standard clean-up. The pattern comes with the
-    hardware and not with an iOS update, and it appears with four different denoisers. One pattern spans the ten models of the iPhone~16 and 17 families, on
-    every iOS version and at all spatial frequencies; the iPhone~18~Pro models share a different one. In Apple
-    ProRAW the pattern is weak, so it is added when the finished photo is rendered (Sections~\ref{sec:shared}
-    and~\ref{sec:proraw}).
-  \item \textbf{Its effect on attribution.} In line-ups of 15 phones on full-resolution originals of 31 models,
-    6--51\% of photos from a different phone of the same model exceed the conventional threshold of 60 from the
-    iPhone~16 on, against at most 0.9\% for the 19 earlier models, and one photo ranks the right phone first in a
-    median of 40\% of tests, against 65\% (Section~\ref{sec:lineups}).
-  \item \textbf{Three mitigations, on real-world photos.} Projecting out the shared pattern gains at most
-    5 points when the pattern is estimated from about 100 strangers' photos. Estimated from \num{5037} photos pooled
-    across ten models, it cuts the false matches above 60 from a median of 37\% to 1.8\% and raises rank-1
-    identification by 6--23 points. The cohort-normalised score $\Delta$sPCE of concurrent work by
-    Loison et al.~\cite{loison2026newhope} gains little in our line-ups; on their photos and protocol we reproduce
-    their result, trace their low baseline to a fingerprint without clean-up, and show that the gain shrinks with
-    fewer fingerprint photos and more candidates. A normalisation of each fingerprint's scores, which we add,
-    raises rank-1 identification from five photos from a median of 43\% to 69\%, and ten cohort photos give most
-    of that gain. Both corrections carry over to phones from an independent data set. Recent models still stay below older ones (Sections~\ref{sec:recovery} and~\ref{sec:loison}).
-  \item \textbf{A provenance check.} Because the pattern is the same for every phone of the iPhone~16 and 17
-    families, it can be estimated from public photos and tested in a single image without the device. A genuine
-    photo scores a median PCE of \num{1132} against the pooled pattern, images generated or wholly edited by a
-    diffusion model score near 0 (AUC 0.99), and a block map locates local edits. The check is one-sided: a forger
-    who adds the pattern at 0.27\% of brightness passes it (Section~\ref{sec:provenance}).
+  \item \textbf{A shared processing fingerprint.} Fingerprints of disjoint groups of strangers score 0.5--138 on
+    the 32 models up to the iPhone~15 family and \num{2554}--\num{17836} on the 12 models from the iPhone~16 on,
+    after the standard clean-up and with four denoisers. The pattern comes with the hardware and not with iOS, is
+    one pattern for the ten models of the iPhone~16 and 17 families and another for the iPhone~18~Pro, and is weak
+    in Apple ProRAW (Sections~\ref{sec:shared} and~\ref{sec:proraw}).
+  \item \textbf{Its effect on attribution.} In line-ups of 15 phones on originals of 31 models, 6--51\% of photos
+    from a different phone of the same model exceed 60 from the iPhone~16 on, against at most 0.9\% before, and
+    one photo ranks the right phone first in a median of 40\% of tests, against 65\% (Section~\ref{sec:lineups}).
+  \item \textbf{Three mitigations, on real-world photos.} Projecting out the pattern needs thousands of photos:
+    estimated from \num{5037} photos pooled across ten models, it cuts false matches from a median of 37\% to
+    1.8\%. $\Delta$sPCE, from concurrent work by Loison et al.~\cite{loison2026newhope}, gains little in our
+    line-ups; we reproduce its published gain on their photos and trace their low baseline to a fingerprint
+    without clean-up. Normalising each fingerprint's scores raises rank-1 identification from five photos from
+    43\% to 69\%. The corrections carry over to an independent data set and do not restore the reliability of
+    older models (Sections~\ref{sec:recovery} and~\ref{sec:loison}).
+  \item \textbf{A provenance check.} The pattern can be estimated from public photos and tested in one image
+    without the device. Genuine photos score a median PCE of \num{1132}, generated or wholly edited images near 0
+    (AUC 0.99), and a block map locates local edits; a forger who adds the pattern passes
+    (Section~\ref{sec:provenance}).
 \end{enumerate}
 
 \noindent We also measure what copies cost (Section~\ref{sec:copies}), and we release a reference implementation
 of the pipeline, with an experiment that runs on openly licensed photos and the scripts behind every table and
 figure\anon[ (link withheld for review)]{~\cite{hamolia2026code}}.
-
-For forensic practice, the results mean that a PCE above 60 is not evidence of a common source for photos from
-recent iPhones, and that the lost reliability can be recovered in part. For privacy, they mean that five photos a
-person has posted are often enough to link a new, anonymous photo to the same phone. For provenance, they mean
-that the pattern that confuses phones also separates camera originals from generated images, as long as the
-forger does not know about it.
 
 %% ---------------------------------------------------------------------------------------------------------------
 \section{Background and Related Work}
@@ -179,14 +167,15 @@ Luk{\'a}{\v{s}} et al.~\cite{lukas2006digital} introduced camera identification 
 denoising filter separates each photo's noise residual from its content, the residuals of many photos are averaged
 into a reference pattern, and a new photo's residual is correlated with it. Chen et al.~\cite{chen2008determining}
 gave the maximum-likelihood fingerprint estimate and the zero-mean and Wiener-filtering steps that suppress
-non-unique artifacts such as colour-filter-array and JPEG periodicities. Goljan et al.~\cite{goljan2009large}
+non-unique artifacts such as colour-filter-array and JPEG periodicities; Gloe et al.~\cite{gloe2012unexpected}
+found further artifacts shared by cameras of a model that survive these steps. Goljan et al.~\cite{goljan2009large}
 tested the method with the PCE statistic on over a million Flickr photos from about \num{6900} cameras and set the
 threshold of 60 used in much later work. Fridrich~\cite{fridrich2009digital} surveys the method. Lin and
 Li~\cite{lin2016preprocessing} suppress periodic artifacts by equalising peaks in the spectrum of the reference
 pattern, a step we also use. Model-level traces, by contrast, are the target of camera-model fingerprints such as
 Noiseprint~\cite{cozzolino2020noiseprint}; the shared pattern we report is a trace of this kind that leaks into the
-device-level fingerprint. Learned device fingerprints, such as that of Manisha et al.~\cite{manisha2022beyond}, are an
-alternative to PRNU. We stay with the classical pipeline because its statistic has a known null distribution and a
+device-level fingerprint. Learned residual extractors~\cite{kirchner2019spn} and learned device fingerprints~\cite{manisha2022beyond}
+are alternatives to the classical filter. We stay with the classical pipeline because its statistic has a known null distribution and a
 calibrated threshold, and because the failure we report is a failure of exactly that calibration.
 
 \paragraph{PRNU on modern smartphones.}
@@ -195,7 +184,8 @@ found high false-alarm rates between different devices of several recent models,
 which they attribute to non-unique artifacts of in-camera processing. Albisani et al.~\cite{albisani2021checking}
 confirmed the effect on a controlled set of 22 smartphones of five brands. Joshi et al.~\cite{joshi2020empirical}
 showed that the PRNU estimated from one imaging pipeline may not match photos from another pipeline of the same
-device. Baracchi et al.~\cite{baracchi2021facing} studied source attribution on the iPhone~X, and V{\'a}zquez-Pad{\'i}n
+device, and Al~Shaya et al.~\cite{alshaya2018hdr} that multi-frame HDR photos are harder to attribute than
+single-exposure ones. Baracchi et al.~\cite{baracchi2021facing} studied source attribution on the iPhone~X, and V{\'a}zquez-Pad{\'i}n
 et al.~\cite{vazquez2026apple} found a synthetic noise pattern in the defocused regions of iPhone portrait-mode
 photos that causes false PRNU matches. Nisar Bhat and Bianchi~\cite{bhat2022investigating} model how
 computational photography produces non-unique artifacts and propose two detectors that flag affected images, so that
@@ -210,20 +200,24 @@ inflates the signed PCE, and propose $\Delta$sPCE: the signed PCE against the ca
 against the other candidates of the same model and software version, in the spirit of T-norm score
 normalisation~\cite{auckenthaler2000score}.
 For the iPhone~17~Pro~Max, $\Delta$sPCE raises the true-positive rate at 5\% false positives from 11.2\% to 93.8\%
-(iOS~26.1). We differ in scope and in method: we cover 44 iPhone models from the iPhone~6s to the 18~Pro~Max and
-date the onset of the shared pattern to the iPhone~16 hardware, separately from the iOS version; we show that one
-pattern spans the iPhone~16 and 17 families and that it is weak in ProRAW; we test its removal from the fingerprints
-and residuals using disjoint pools of strangers of up to \num{5037} photos, a step Loison et al.\ leave as an open
-question; we compare that
-removal with $\Delta$sPCE on 31 models; we add a normalisation per fingerprint; and we use the pattern as a
-provenance signal. We also run our pipeline on their iPhone photos under their protocol, where we reproduce their
-gain, and vary the fingerprint size and the cohort (Section~\ref{sec:loison}).
+(iOS~26.1). We differ in scope and in method. We cover 44 iPhone models and date the onset of the shared pattern
+to the iPhone~16 hardware, separately from the iOS version. We remove the pattern from fingerprints and residuals
+with pools of strangers of up to \num{5037} photos, a step they leave as an open question, and compare the
+removal with $\Delta$sPCE on 31 models. We add a normalisation per fingerprint and use the pattern as a
+provenance signal. We also run our pipeline on their iPhone photos under their protocol
+(Section~\ref{sec:loison}).
+
+\paragraph{Privacy.}
+The same test links accounts: Bertini et al.~\cite{bertini2015profile} match user profiles across social networks
+by the camera fingerprint of their photos. Our line-ups measure how well such linking works on current iPhones,
+from five public photos per person.
 
 \paragraph{Provenance and forgery.}
 Chen et al.~\cite{chen2008determining} already use the device fingerprint to detect forged regions, where the
 fingerprint is locally absent. That test needs the camera or its photos. A model-level trace such as
 Noiseprint~\cite{cozzolino2020noiseprint} does not, and the shared pattern we report gives a model-level test inside
-the classical PRNU pipeline. The fingerprint-copy attack, in which a forger estimates a fingerprint from public
+the classical PRNU pipeline. Detectors of diffusion-generated images learn the traces of the
+generator~\cite{corvi2023detection}; our check instead tests for the trace of the camera. The fingerprint-copy attack, in which a forger estimates a fingerprint from public
 photos and adds it to another image, is countered by the triangle test of Goljan et al.~\cite{goljan2011defending}.
 For a single forged image, that test needs some of the forger's source photos to be among candidate photos that the
 defender holds. A pattern shared by all phones of several
@@ -247,9 +241,7 @@ orientation is ignored).
 
 \paragraph{Model.}
 A photo $I$ is the noiseless scene $I^{(0)}$ seen through the pixel gains $K$, plus fresh noise $\Theta$:
-\begin{equation}
-  I = I^{(0)} + I^{(0)} K + \Theta .
-\end{equation}
+$I = I^{(0)} + I^{(0)} K + \Theta$.
 
 \paragraph{Noise residual.}
 A denoiser $F$ produces a cleaned copy of the photo, and the noise residual is what it removes:
@@ -345,6 +337,8 @@ rear camera without digital zoom, it has a native size for its model, and its ti
 editing app. From these we use only full 4:3 frames at the model's default size, 12 megapixels up to the iPhone~14
 family and 24 megapixels from the iPhone~15 on, since a 16:9 photo is a crop at an unknown offset and its pixels do
 not line up with a fingerprint. That leaves \num{121052} photos of 44 models by \num{32079} photographers.
+Nearly all files (99.6\%) are JPEGs, although iPhones save HEIF by default: a JPEG with intact iOS metadata was
+either captured as one or converted by the phone when it was shared, and we cannot tell which.
 Portrait-mode photos, which carry synthetic noise~\cite{vazquez2026apple}, are not excluded; by their EXIF tag they
 are 2.7\% of the photos in the strangers test of Section~\ref{sec:shared} for the models from the iPhone~16 on and
 1.3\% for older models. The collection cannot be redistributed; we report only aggregate numbers from it.
@@ -361,7 +355,9 @@ scene it shares with the fingerprint. After dropping phones without a usable fin
 15 phones. A test asks which of the 15 fingerprints gives the highest score; we report the median share of tests in
 which it is the right phone (rank-1 identification rate). Chance is $1/15 \approx 6.7\%$. For verification we pool
 all pairs of test photo and candidate within the line-ups and report the share of different-phone pairs above 60,
-the area under the ROC curve (AUC) and the true-positive rate at 5\% false positives. The pool of strangers for the
+the area under the ROC curve (AUC) and the true-positive rate at 5\% false positives. A model's rates rest on 54--107 test photos, so a single rate has a standard error of about five points, and
+the central 95\% of the 200 line-ups spans about $\pm 12$ points; we therefore draw conclusions from the 12 recent and
+19 older models as groups and report how many models move in each direction. The pool of strangers for the
 shared pattern holds photographers who are not candidate phones. The cohort of the per-fingerprint normalisation
 holds the test photos of the phones that a line-up leaves out, 15--43 photos depending on the model.
 
@@ -583,7 +579,8 @@ attribution directly: Table~\ref{tab:verif} gives the line-up results for 31 mod
 For the 19 models up to the iPhone~15 family, almost no photo of a different phone exceeds 60 (0--0.9\% of pairs),
 and one photo ranks the right phone first in 43--87\% of tests (median 65\%). For the 12 models from the iPhone~16
 on, 6--51\% of different-phone pairs exceed 60 (median 37\%), although each fingerprint holds only five photos, and
-the rank-1 rate falls to 19--65\% (median 40\%). The iPhone~17, 17~Pro~Max and Air are close to unusable: 19--27\%
+the rank-1 rate falls to 19--65\% (median 40\%). The two groups differ in both measures beyond chance
+(Mann--Whitney $U$ test, $p < 0.001$), and the share above 60 does not overlap between them. The iPhone~17, 17~Pro~Max and Air are close to unusable: 19--27\%
 at rank 1, and five test photos do not help. The 16e is the mildest case (5.9\% above 60), in line with its weaker
 shared pattern. The two iPhone~18~Pro models, whose pattern differs from that of the 16 and 17 families, behave like
 those families (31--44\% above 60).
@@ -720,7 +717,7 @@ report.
 
 \paragraph{Per-fingerprint normalisation.}
 The normalisation of Section~\ref{sec:method} uses 25--41 cohort photos per line-up on the recent models. It raises
-rank-1 identification on all 12 of them: from one photo by 4--21 points (median 40\% to 52\%), and from five photos
+rank-1 identification on all 12 of them (sign test, $p < 0.001$): from one photo by 4--21 points (median 40\% to 52\%), and from five photos
 by 7--33 points (median 43\% to 69\%, range 47--97\%). On the 19 older models it changes the rate from one photo by
 $-5$ to $+3$ points (median 65\% before and after) and from five photos by $-7$ to $+9$ points (median 80\% to
 86\%). The gain is therefore specific to the models with a strong shared pattern.
@@ -928,7 +925,8 @@ Table~\ref{tab:auth} gives the scores. A genuine photo of the iPhone~16 or 17 fa
 component they share with later models puts 60\% of them above the conventional threshold of 60, so the check needs
 its own threshold. At 200 it accepts 89\% of genuine photos and 1\% of iPhone~15 photos. Generated and wholly edited
 images score between $-19$ and 11: none of the 80 exceeds 60, and the AUC against genuine photos is 0.99. The
-remaining errors are genuine photos with a weak pattern; 5\% of them score below 60.
+remaining errors are genuine photos with a weak pattern; 5\% of them score below 60. The check is a test for
+the camera's trace and not a detector of generation: any image from another source scores low.
 
 The check gains little from a better pattern. With the pattern of \num{2683} pooled photos (an earlier state of the pool of Section~\ref{sec:recovery}) in
 place of $P$, again without the photo's own model, the genuine photos score a median of \num{1434}, about a
@@ -996,27 +994,23 @@ $\Delta$sPCE fell from 99\% to 78\% true positives when the fingerprint shrank f
 (Table~\ref{tab:loison}). Third, estimate the shared pattern from thousands of photos before removing it: an
 estimate from about a hundred photos removes little, while one from \num{5037} photos pooled across ten models cut
 the false matches above 60 from 37\% to 1.8\%. Where none of this is possible, images affected by non-unique artifacts can at least be flagged and set
-aside~\cite{bhat2022investigating}. Because iOS updates neither add the pattern to older phones
-(Table~\ref{tab:ios}) nor change it on recent ones, the calibration depends on the hardware generation and need not
-be repeated for each iOS release. It does have to be repeated for new hardware: the iPhone~18~Pro models carry a
-different pattern from the 16 and 17 families. The same safeguards apply wherever processing adds non-unique
+aside~\cite{bhat2022investigating}. The calibration depends on the hardware generation and not on the iOS release (Table~\ref{tab:ios}), and it has
+to be repeated for new hardware: the iPhone~18~Pro models carry a different pattern. The same safeguards apply wherever processing adds non-unique
 artifacts, as reported for other brands~\cite{iuliani2021leak,albisani2021checking,montibeller2024shedding}.
 
 \paragraph{For provenance.}
-The shared pattern is a liability for attribution and an asset for provenance. Its presence at the expected
-strength, across the whole frame, is evidence that an image is an unmodified original of the iPhone~16 or 17
-families, and it can be checked by anyone without the device. Its absence proves little: resizing, cropping and
-editing remove it, photos from earlier iPhones never had it, and the iPhone~18~Pro models carry another pattern,
-which would need its own reference. Its presence proves nothing against an informed forger, who can add it
-invisibly. The check is therefore useful for screening images whose makers do not know about it, and for mapping
-edits in photos that otherwise pass, and it is not a substitute for cryptographic provenance.
+The shared pattern is a liability for attribution and an asset for provenance: its presence at the expected
+strength across the whole frame is evidence of an unmodified original of the iPhone~16 or 17 families, and anyone
+can check it without the device. Its absence proves little, since resizing and editing remove it and other
+cameras never had it, and its presence proves nothing against an informed forger. The check screens images whose
+makers do not know about it and maps edits in photos that otherwise pass; it is not a substitute for cryptographic
+provenance.
 
 \paragraph{For privacy.}
 The test in our line-ups uses only public photos and only pixels: no metadata enters the score. Five photos that a
 person has posted are often enough to link a sixth, posted anonymously, to the same phone: one photo ranks the right
 phone first among 15 in 43--87\% of tests up to the iPhone~15 family. On the iPhone~16 and later the rate is lower
-and uneven, from 19\% to 65\%, and the per-fingerprint normalisation brings it back to 36--73\%. Whether the shared
-pattern is a privacy measure, a look, or a side effect of processing is not documented. It lowers the linking rate
+and uneven, from 19\% to 65\%, and the per-fingerprint normalisation brings it back to 36--73\%. The shared pattern lowers the linking rate
 without bringing it to chance, and a linker who normalises the scores or removes the pattern recovers part of the
 loss. Sharing a copy
 helps more than the pattern does: on four older models, a messenger-sized copy leaves 17\% from one photo, against
@@ -1027,6 +1021,8 @@ figures assume that the linker also has only copies of the known photos.
 \paragraph{Limitations.}
 \emph{Phones are accounts.} Our unit is a photographer's account. Some people use two phones of one model and some
 accounts are shared. Both errors mostly lower the measured rates.
+\emph{File format.} The photos are JPEGs, and we could not test HEIF files, which the camera writes by default;
+the iPhone~15 family, collected the same way, shows no strong pattern.
 \emph{Confounded trends.} Models differ at once in sensor size, photo resolution, age and source of their photos.
 The iPhone~15 family, which shares the frame size of later models, and the comparison across iOS versions remove two
 of these confounds, not all. \emph{Origin of the shared pattern.} That the rendering of the
@@ -1036,10 +1032,8 @@ ProRAW. ProRAW is not sensor data, and we did not inspect the pipeline or test t
 as the line-ups and does not cover the iPhone~18~Pro models; the independent test of the projection covers one
 model. \emph{Denoisers.} We ran the line-ups with the wavelet and Wiener filters
 only; the learned denoiser was used in the strangers test alone. \emph{Cohorts.} The cohorts of the
-normalisation hold 15--43 photos from the same collection as the test photos. \emph{Weak fingerprints.} The
-verification line-ups use five in-the-wild photos per fingerprint, so their
-absolute rates are low for every model and would rise with more photos; the comparison between generations is the
-result. \emph{Coverage.} The line-ups cover 31 models and the strangers test 44; other brands remain to be
+normalisation hold 15--43 photos from the same collection as the test photos. \emph{Weak fingerprints.} Five in-the-wild photos per fingerprint keep the absolute rates low for every model;
+the comparison between generations is the result. \emph{Coverage.} The line-ups cover 31 models and the strangers test 44; other brands remain to be
 tested. The copies were tested on eight models, and the iPhone~18~Pro pattern rests on two models with
 small pools. \emph{Provenance check.} We tested one
 generator, 40 images per set, at one output size, with ellipses standing in for inpainting, and against 103 photos
@@ -1053,7 +1047,7 @@ not the line-ups. The scripts behind every table and figure are in the repositor
 \paragraph{Ethics.}
 All photos were public at the time of collection. We use them only to compute aggregate statistics, publish no image,
 fingerprint or identity derived from them, and make no attempt to identify any photographer. The same holds for the
-photos of Loison et al.\ and for iRAW, which we use for analysis only. Our code includes none of the collection's photos; its public experiment runs on
+photos of Loison et al.\ and for iRAW, which we use for analysis only. The linking test we measure has been public for twenty years, and our code adds no capability to it; it includes none of the collection's photos, and its public experiment runs on
 openly licensed Commons photos. For the provenance check we edited only photos in which the edit model's captioner described no
 person, 40 of 87 candidates, because the model re-renders the whole frame and would otherwise produce a synthetic
 copy of a real person's image. The generated and edited images stay on our computers and are not released; we used
@@ -1064,22 +1058,19 @@ institutions have no ethics review board, so the study had no formal review.
 %% ---------------------------------------------------------------------------------------------------------------
 \section{Conclusion}
 
-Camera fingerprints of modern iPhones collide. From the iPhone~16 on, phones share a pattern across
-models and iOS versions, strong enough that fingerprints of strangers match each other at
-PCE values in the thousands and that the conventional threshold of 60 accepts a quarter to a half of the photos
-from other phones even against five-photo fingerprints. The pattern is weak in ProRAW, so it is added when the
-finished photo is rendered, and it changed again with the iPhone~18~Pro. Up to the iPhone~15, classical PRNU still
-names the individual phone in the wild, with almost no false matches at that threshold. The collision does not
-erase the device fingerprint: one photo still ranks the right phone first far above chance. We tested three
-corrections. Projecting out the pattern does little when it is estimated from about 100 strangers' photos, and it
-removes most false matches at the threshold when it is estimated from \num{5037} photos pooled across models.
-Cohort normalisation helps most with large fingerprints and small sets of candidates. Normalising each
-fingerprint's scores recovers as much identification without any pool, from a few dozen photos of other phones. None of them restores the reliability of older models. The same pattern has a
-constructive use: it separates camera originals of the iPhone~16 and 17 families from generated and edited images in a
-single-image test that needs no device, as long as the forger does not add it. Forensic use of PRNU on recent
-iPhones therefore needs calibration for each hardware generation, and users should not assume that heavy processing
-makes their photos anonymous. Future work should locate the pattern within the rendering pipeline, extend the study to other brands, and test
-the provenance check against more generators and editing tools.
+Camera fingerprints of modern iPhones collide. From the iPhone~16 on, phones share a pattern across models and
+iOS versions, strong enough that fingerprints of strangers match at PCE values in the thousands and that the
+threshold of 60 accepts a quarter to a half of the photos from other phones. The pattern is weak in ProRAW, which
+points to the rendering of the finished photo, and it changed again with the iPhone~18~Pro. Up to the iPhone~15,
+classical PRNU still names the individual phone in the wild, with almost no false matches. The collision does not
+erase the device fingerprint. Projecting out the pattern removes most false matches once it is estimated from
+thousands of photos pooled across models, and normalising each fingerprint's scores recovers as much
+identification from a few dozen photos of other phones; neither restores the reliability of older models. The
+same pattern separates camera originals of the iPhone~16 and 17 families from generated and edited images, as long
+as the forger does not add it. Forensic use of PRNU on recent iPhones therefore needs calibration for each
+hardware generation, and users should not assume that heavy processing makes their photos anonymous. Future work
+should locate the pattern within the rendering pipeline, extend the study to other brands, and test the
+provenance check against more generators and editing tools.
 
 \begin{acks}
 We thank the photographers who publish their originals under open licences, in particular
