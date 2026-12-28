@@ -1,6 +1,7 @@
-"""The paper's figure, drawn from the committed results (no photos needed).
+"""The paper's figures, drawn from the committed results (no photos needed).
 
   figures/strangers.pdf   Figure 1: the strangers test of strangers_all.py for every model, in order of release.
+  figures/lineups.pdf     Figure 2: the line-ups of lineups.py with the bootstrap intervals of intervals.py.
 
 Run: uv run --group paper paper/analysis/figures.py
 """
@@ -61,5 +62,49 @@ def strangers():
     print(f'wrote {FIGURES / "strangers.pdf"}')
 
 
+def lineups():
+    d = pd.read_csv(RESULTS / 'intervals.csv')
+    d['name'] = d.model.str.replace('iPhone ', '', regex=False)
+    order = [n for n in ORDER if n in set(d.name)]
+    t = d.set_index('name').reindex(order)
+    split = order.index(FIRST_SHARED)
+    x = pd.Series(range(len(t)), index=t.index)
+    plt.rcParams.update({'font.size': 7, 'font.family': 'serif', 'pdf.fonttype': 42})
+    fig, (top, bottom) = plt.subplots(2, 1, figsize=(7.0, 2.6), sharex=True, height_ratios=(1.25, 1),
+                                      gridspec_kw=dict(hspace=0.12))
+    for part, colour, marker in ((slice(0, split), OLDER, 'o'), (slice(split, None), RECENT, 's')):
+        xs, g = x[part].to_numpy(), t[part]
+        top.vlines(xs - 0.14, 100 * g.plain_lo, 100 * g.plain_hi, color=colour, lw=1)
+        top.plot(xs - 0.14, 100 * g.plain, marker, color=colour, ms=3.5, mec='white', mew=0.4)
+        top.vlines(xs + 0.14, 100 * g.norm_lo, 100 * g.norm_hi, color=colour, lw=0.6, alpha=0.6)
+        top.plot(xs + 0.14, 100 * g.norm, marker, color='white', ms=3.2, mec=colour, mew=0.8)
+        bottom.vlines(xs, 100 * g.far60_lo, 100 * g.far60_hi, color=colour, lw=1)
+        bottom.plot(xs, 100 * g.far60, marker, color=colour, ms=3.5, mec='white', mew=0.4)
+    top.plot([], [], 'o', color=INK, ms=3.5, mec='white', mew=0.4, label='PCE')
+    top.plot([], [], 'o', color='white', ms=3.2, mec=INK, mew=0.8, label='normalised per fingerprint')
+    top.legend(loc='lower left', bbox_to_anchor=(0, 0.08), frameon=False, ncols=2, handletextpad=0.2, columnspacing=1.2, borderaxespad=0.1)
+    top.axhline(100 / 15, color=MUTED, lw=0.6, ls=(0, (4, 3)))
+    top.text(len(t) - 0.6, 100 / 15 + 2, 'chance', color=MUTED, va='bottom', ha='right')
+    top.set_ylim(0, 100)
+    top.set_ylabel('Right phone ranked\nfirst (%)')
+    bottom.set_ylim(-3, 62)
+    bottom.set_ylabel('Other phones\nabove 60 (%)')
+    bottom.set_xlim(-1, len(t))
+    bottom.set_xticks(range(len(t)))
+    bottom.set_xticklabels([n.replace(' generation', ' gen.') for n in t.index], rotation=60, ha='right',
+                           rotation_mode='anchor')
+    for ax in (top, bottom):
+        ax.axvline(split - 0.5, color=MUTED, lw=0.6)
+        ax.grid(axis='y', color='#dddddd', lw=0.4)
+        ax.set_axisbelow(True)
+        for side in ('top', 'right'):
+            ax.spines[side].set_visible(False)
+        ax.tick_params(length=2, colors=INK)
+    fig.align_ylabels((top, bottom))
+    fig.savefig(FIGURES / 'lineups.pdf', bbox_inches='tight', pad_inches=0.02)
+    print(f'wrote {FIGURES / "lineups.pdf"}')
+
+
 if __name__ == '__main__':
     strangers()
+    lineups()

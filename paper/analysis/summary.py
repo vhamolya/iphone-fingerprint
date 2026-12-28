@@ -157,6 +157,12 @@ def big_pool():
     print('rank-1 change with the whole pool, points:', (100 * (big.rank11 - base.rank1_plain1)).round(1).to_dict())
 
 
+def intervals():
+    head('Figure 2 and Section 5.4: bootstrap intervals over phones')
+    print(pd.read_csv(R / 'intervals.csv').round(3).to_string(index=False))
+    print(pd.read_csv(R / 'intervals_groups.csv').T.to_string(header=False))
+
+
 def checks():
     head('Section 5.4: accounts against devices of known identity (line-ups of ten)')
     print(pd.read_csv(R / 'groundtruth.csv').to_string(index=False))
@@ -185,10 +191,12 @@ def copies():
     new = d[d.far60.notna()]
     print('models with the shared pattern (' + ', '.join(new.model.unique()) + '), medians:')
     print((100 * new.groupby('variant', sort=False)[['rank1_one', 'rank1_five', 'far60']].median()).round(1).to_string())
+    head('Section 5.7: the strangers test on resized photos')
+    print(pd.read_csv(R / 'resize_pattern.csv').to_string(index=False))
 
 
 def provenance():
-    head('Table 8 and Section 5.8: provenance check')
+    head('Section 5.8: provenance signal')
     for name in ('authenticity', 'localization'):
         print(pd.read_csv(R / f'{name}.csv').to_string(index=False))
     print(pd.read_csv(R / 'forgery_strength.csv', header=None).to_string(index=False, header=False))
@@ -198,5 +206,5 @@ def provenance():
 
 
 if __name__ == '__main__':
-    for block in (collection, strangers, pattern, denoisers, proraw, lineups, checks, big_pool, norm_ablation, loison, copies, provenance):
+    for block in (collection, strangers, pattern, denoisers, proraw, lineups, intervals, checks, big_pool, norm_ablation, loison, copies, provenance):
         block()

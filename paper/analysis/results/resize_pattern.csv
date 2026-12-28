@@ -1,0 +1,9 @@
+model,variant,photos_a,photos_b,resized_first,resized_after
+iPhone 16,original,40,40,4230.7,
+iPhone 16,resize-70,40,40,2006.5,5168.9
+iPhone 16,resize-50,40,40,603.9,3912.4
+iPhone 16,resize-30,40,40,40.5,1500.5
+iPhone 17 Pro,original,40,40,7860.9,
+iPhone 17 Pro,resize-70,40,40,3111.6,9385.8
+iPhone 17 Pro,resize-50,40,40,765.8,6477.9
+iPhone 17 Pro,resize-30,40,40,44.6,1860.0

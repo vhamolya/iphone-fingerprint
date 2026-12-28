@@ -1,0 +1,3 @@
+models,n,plain,plain_lo,plain_hi,norm,norm_lo,norm_hi,far60,far60_lo,far60_hi,gain,gain_lo,gain_hi
+from the iPhone 16 on,12,0.3864,0.3316,0.4718,0.5152,0.4671,0.5736,0.3676,0.3143,0.3966,0.1105,0.0678,0.1667
+up to the iPhone 15 family,19,0.656,0.6206,0.7273,0.6315,0.6138,0.7251,0.0,0.0,0.0,-0.0039,-0.0144,0.0045

@@ -7,10 +7,10 @@
 #   make anon       anonymous.pdf: the double-blind review version (no authors, code link or acknowledgements)
 #
 # The analyses that fill analysis/results/ need the photos. README.md lists them in order.
-main.pdf: main.tex references.bib figures/strangers.pdf
+main.pdf: main.tex references.bib figures/strangers.pdf figures/lineups.pdf
 	latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 
-figures figures/strangers.pdf: analysis/figures.py analysis/results/strangers_all.csv
+figures figures/strangers.pdf figures/lineups.pdf: analysis/figures.py analysis/results/strangers_all.csv analysis/results/intervals.csv
 	uv run --group paper analysis/figures.py
 
 summary:
@@ -18,9 +18,9 @@ summary:
 
 arxiv: main.pdf
 	rm -f arxiv.tar.gz
-	tar czf arxiv.tar.gz main.tex main.bbl references.bib figures/strangers.pdf
+	tar czf arxiv.tar.gz main.tex main.bbl references.bib figures/strangers.pdf figures/lineups.pdf
 
-anon: main.tex references.bib figures/strangers.pdf
+anon: main.tex references.bib figures/strangers.pdf figures/lineups.pdf
 	sed 's/\\documentclass\[sigconf,nonacm\]{acmart}/\\documentclass[sigconf,review,anonymous]{acmart}/' main.tex > anonymous.tex
 	latexmk -pdf -interaction=nonstopmode -halt-on-error anonymous.tex
 	rm -f anonymous.tex
