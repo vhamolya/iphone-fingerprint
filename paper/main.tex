@@ -27,20 +27,23 @@
 
 \title{When Camera Fingerprints Collide: A Study of PRNU-Based Device Identification on Modern iPhones}
 
-%% TODO: confirm the author list, order, affiliations and e-mails.
+%% TODO: add Vladyslav Hamolia's e-mail address.
 \author{Vladyslav Hamolia}
 \affiliation{%
-  \institution{TODO affiliation}
-  \city{TODO city}
-  \country{TODO country}}
-\email{todo@example.com}
+  \institution{MacPaw}
+  \city{Kyiv}
+  \country{Ukraine}}
 
 \author{Maksym Shamrai}
 \affiliation{%
-  \institution{TODO affiliation}
-  \city{TODO city}
-  \country{TODO country}}
-\email{todo@example.com}
+  \institution{MacPaw}
+  \city{Kyiv}
+  \country{Ukraine}}
+\affiliation{%
+  \institution{Institute of Mathematics of the National Academy of Sciences of Ukraine}
+  \city{Kyiv}
+  \country{Ukraine}}
+\email{mshamrai@macpaw.com}
 
 \renewcommand{\shortauthors}{Hamolia and Shamrai}
 
@@ -331,9 +334,8 @@ When a test uses five new photos of one phone, the score against a candidate is 
 Public forensic data sets hold few recent iPhones, so we use a collection of public photos gathered for this
 research: \num{183869} unedited main-camera originals of 53 iPhone models, with at most 20 photos per photographer.
 Of these, 47\% come from Wikimedia Commons, 44\% from LAION-Mobile~\cite{vonstryk2026laionmobile}, 8\% from Flickr
-and 0.8\% from seven public forensic data sets, among them VISION~\cite{shullani2017vision} and the Forchheim
-database~\cite{hadwiger2021forchheim}. \todo{Cite the other five: CSAFE, SDNP, FloreView, SCMI30 and the set named
-prnu\_modern in the manifest.} A photo is kept if its EXIF Software tag is an iOS version, it comes from the main
+and 0.8\% from seven public forensic data sets, among them VISION~\cite{shullani2017vision}, the Forchheim
+database~\cite{hadwiger2021forchheim} and FloreView~\cite{baracchi2023floreview}. A photo is kept if its EXIF Software tag is an iOS version, it comes from the main
 rear camera without digital zoom, it has a native size for its model, and its title, tags and description name no
 editing app. From these we use only full 4:3 frames at the model's default size, 12 megapixels up to the iPhone~14
 family and 24 megapixels from the iPhone~15 on, since a 16:9 photo is a crop at an unknown offset and its pixels do
@@ -1046,8 +1048,8 @@ openly licensed Commons photos. For the provenance check we edited only photos i
 person, 40 of 87 candidates, because the model re-renders the whole frame and would otherwise produce a synthetic
 copy of a real person's image. The generated and edited images stay on our computers and are not released; we used
 the image model under its non-commercial research licence.
-\todo{Mention ethics review or exemption if your institution requires one, and the terms of use of Wikimedia
-Commons, LAION-Mobile and Flickr for the collection.}
+The study involves no interaction with people and no data beyond photos that their authors published, and we did
+not seek an ethics review for it.
 
 %% ---------------------------------------------------------------------------------------------------------------
 \section{Conclusion}
@@ -1071,7 +1073,7 @@ per-fingerprint normalisation with larger cohorts, locate the pattern within the
 provenance check against more generators and editing tools.
 
 \begin{acks}
-\todo{Acknowledgements.} We thank the photographers who publish their originals under open licences, in particular
+We thank the photographers who publish their originals under open licences, in particular
 the Wikimedia Commons user -wuppertaler, whose photos make the public reproduction possible.
 \end{acks}
 
