@@ -157,6 +157,16 @@ def big_pool():
     print('rank-1 change with the whole pool, points:', (100 * (big.rank11 - base.rank1_plain1)).round(1).to_dict())
 
 
+def norm_ablation():
+    head('Section 5.5: ablation of the per-fingerprint normalisation (median over models, %)')
+    d = pd.read_csv(R / 'norm_ablation.csv')
+    recent = d.model.str.contains(RECENT)
+    for label, part in (('from the iPhone 16 on', d[recent]), ('up to the iPhone 15 family', d[~recent])):
+        print(label)
+        print((100 * part.groupby(['variant', 'cohort'], sort=False)[['rank1_one', 'rank1_five']].median()).round(1)
+              .to_string())
+
+
 def copies():
     head('Table 7: copies')
     d = pd.read_csv(R / 'resave.csv')
@@ -181,5 +191,5 @@ def provenance():
 
 
 if __name__ == '__main__':
-    for block in (collection, strangers, pattern, denoisers, proraw, lineups, big_pool, loison, copies, provenance):
+    for block in (collection, strangers, pattern, denoisers, proraw, lineups, big_pool, norm_ablation, loison, copies, provenance):
         block()

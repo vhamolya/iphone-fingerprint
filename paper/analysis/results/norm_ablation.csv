@@ -1,0 +1,528 @@
+model,variant,cohort,rank1_one,rank1_five
+iPhone 11,mean+std,5,0.551,0.6667
+iPhone 11,mean,5,0.6071,0.7857
+iPhone 11,std,5,0.55,0.6667
+iPhone 11,ratio,5,0.2063,0.2
+iPhone 11,mean+std,10,0.5795,0.7333
+iPhone 11,mean,10,0.6087,0.7857
+iPhone 11,std,10,0.5858,0.7333
+iPhone 11,ratio,10,0.2187,0.1714
+iPhone 11,mean+std,20,0.5957,0.7333
+iPhone 11,mean,20,0.6111,0.7857
+iPhone 11,std,20,0.6,0.7333
+iPhone 11,ratio,20,0.2971,0.2667
+iPhone 11,none,all,0.6075,0.7857
+iPhone 11,mean+std,all,0.6,0.7333
+iPhone 11,mean,all,0.6111,0.7857
+iPhone 11,std,all,0.6,0.7333
+iPhone 11,ratio,all,0.3873,0.4
+iPhone 11 Pro,mean+std,5,0.5109,0.6
+iPhone 11 Pro,mean,5,0.5714,0.7143
+iPhone 11 Pro,std,5,0.5128,0.6
+iPhone 11 Pro,ratio,5,0.2,0.2143
+iPhone 11 Pro,mean+std,10,0.5518,0.6667
+iPhone 11 Pro,mean,10,0.5784,0.7333
+iPhone 11 Pro,std,10,0.5476,0.6429
+iPhone 11 Pro,ratio,10,0.2045,0.2667
+iPhone 11 Pro,mean+std,20,0.5682,0.7143
+iPhone 11 Pro,mean,20,0.5854,0.7333
+iPhone 11 Pro,std,20,0.5641,0.7143
+iPhone 11 Pro,ratio,20,0.2381,0.2857
+iPhone 11 Pro,none,all,0.5633,0.7143
+iPhone 11 Pro,mean+std,all,0.5778,0.7143
+iPhone 11 Pro,mean,all,0.5854,0.7238
+iPhone 11 Pro,std,all,0.5714,0.7143
+iPhone 11 Pro,ratio,all,0.2553,0.2857
+iPhone 12,mean+std,5,0.5673,0.7143
+iPhone 12,mean,5,0.6458,0.8571
+iPhone 12,std,5,0.5728,0.7333
+iPhone 12,ratio,5,0.1764,0.2143
+iPhone 12,mean+std,10,0.6154,0.7857
+iPhone 12,mean,10,0.6446,0.8571
+iPhone 12,std,10,0.6203,0.8
+iPhone 12,ratio,10,0.2521,0.2667
+iPhone 12,mean+std,20,0.6306,0.8571
+iPhone 12,mean,20,0.6481,0.8571
+iPhone 12,std,20,0.6355,0.8571
+iPhone 12,ratio,20,0.3598,0.4286
+iPhone 12,none,all,0.6833,0.8
+iPhone 12,mean+std,all,0.6327,0.8571
+iPhone 12,mean,all,0.6515,0.8571
+iPhone 12,std,all,0.634,0.8571
+iPhone 12,ratio,all,0.3896,0.4667
+iPhone 12 Pro,mean+std,5,0.537,0.6667
+iPhone 12 Pro,mean,5,0.6364,0.8667
+iPhone 12 Pro,std,5,0.5326,0.6667
+iPhone 12 Pro,ratio,5,0.2115,0.2667
+iPhone 12 Pro,mean+std,10,0.5849,0.8
+iPhone 12 Pro,mean,10,0.6383,0.9333
+iPhone 12 Pro,std,10,0.5926,0.8
+iPhone 12 Pro,ratio,10,0.2245,0.2
+iPhone 12 Pro,mean+std,20,0.62,0.8
+iPhone 12 Pro,mean,20,0.6388,0.9333
+iPhone 12 Pro,std,20,0.6203,0.8667
+iPhone 12 Pro,ratio,20,0.2264,0.2667
+iPhone 12 Pro,none,all,0.6271,0.9333
+iPhone 12 Pro,mean+std,all,0.63,0.8667
+iPhone 12 Pro,mean,all,0.6429,0.9333
+iPhone 12 Pro,std,all,0.633,0.8667
+iPhone 12 Pro,ratio,all,0.27,0.2667
+iPhone 13,mean+std,5,0.6909,0.7857
+iPhone 13,mean,5,0.7358,0.8
+iPhone 13,std,5,0.6833,0.7857
+iPhone 13,ratio,5,0.2407,0.2143
+iPhone 13,mean+std,10,0.7143,0.8
+iPhone 13,mean,10,0.7414,0.8
+iPhone 13,std,10,0.7119,0.8
+iPhone 13,ratio,10,0.3333,0.3333
+iPhone 13,mean+std,20,0.7193,0.8
+iPhone 13,mean,20,0.7455,0.8
+iPhone 13,std,20,0.7119,0.8
+iPhone 13,ratio,20,0.4467,0.4286
+iPhone 13,none,all,0.7345,0.7857
+iPhone 13,mean+std,all,0.7181,0.8
+iPhone 13,mean,all,0.7458,0.8
+iPhone 13,std,all,0.7168,0.8
+iPhone 13,ratio,all,0.4825,0.4667
+iPhone 13 Pro,mean+std,5,0.625,0.8
+iPhone 13 Pro,mean,5,0.6694,0.8667
+iPhone 13 Pro,std,5,0.6284,0.8
+iPhone 13 Pro,ratio,5,0.2087,0.2
+iPhone 13 Pro,mean+std,10,0.6717,0.8667
+iPhone 13 Pro,mean,10,0.6612,0.8667
+iPhone 13 Pro,std,10,0.6715,0.8667
+iPhone 13 Pro,ratio,10,0.2869,0.2667
+iPhone 13 Pro,mean+std,20,0.678,0.8667
+iPhone 13 Pro,mean,20,0.6667,0.8667
+iPhone 13 Pro,std,20,0.6777,0.8667
+iPhone 13 Pro,ratio,20,0.3387,0.4
+iPhone 13 Pro,none,all,0.6557,0.8333
+iPhone 13 Pro,mean+std,all,0.687,0.8667
+iPhone 13 Pro,mean,all,0.6667,0.8667
+iPhone 13 Pro,std,all,0.6864,0.8667
+iPhone 13 Pro,ratio,all,0.3833,0.4667
+iPhone 14,mean+std,5,0.552,0.6667
+iPhone 14,mean,5,0.6364,0.8
+iPhone 14,std,5,0.5478,0.6667
+iPhone 14,ratio,5,0.2583,0.3333
+iPhone 14,mean+std,10,0.5968,0.7333
+iPhone 14,mean,10,0.6379,0.8
+iPhone 14,std,10,0.5893,0.7333
+iPhone 14,ratio,10,0.4828,0.6
+iPhone 14,mean+std,20,0.6111,0.8
+iPhone 14,mean,20,0.6356,0.8
+iPhone 14,std,20,0.6052,0.8
+iPhone 14,ratio,20,0.5656,0.7333
+iPhone 14,none,all,0.6399,0.8
+iPhone 14,mean+std,all,0.6034,0.8
+iPhone 14,mean,all,0.6281,0.8
+iPhone 14,std,all,0.6034,0.8
+iPhone 14,ratio,all,0.576,0.7333
+iPhone 14 Pro,mean+std,5,0.5702,0.6667
+iPhone 14 Pro,mean,5,0.6261,0.8
+iPhone 14 Pro,std,5,0.5663,0.7333
+iPhone 14 Pro,ratio,5,0.1818,0.2
+iPhone 14 Pro,mean+std,10,0.6075,0.7333
+iPhone 14 Pro,mean,10,0.6296,0.8
+iPhone 14 Pro,std,10,0.6071,0.8
+iPhone 14 Pro,ratio,10,0.2095,0.2667
+iPhone 14 Pro,mean+std,20,0.625,0.8
+iPhone 14 Pro,mean,20,0.6273,0.8
+iPhone 14 Pro,std,20,0.6261,0.8
+iPhone 14 Pro,ratio,20,0.2883,0.4
+iPhone 14 Pro,none,all,0.6174,0.8667
+iPhone 14 Pro,mean+std,all,0.6296,0.8
+iPhone 14 Pro,mean,all,0.6356,0.8
+iPhone 14 Pro,std,all,0.6321,0.8
+iPhone 14 Pro,ratio,all,0.3519,0.4667
+iPhone 15,mean+std,5,0.5091,0.6
+iPhone 15,mean,5,0.6,0.7333
+iPhone 15,std,5,0.5,0.6
+iPhone 15,ratio,5,0.3565,0.4667
+iPhone 15,mean+std,10,0.5447,0.6667
+iPhone 15,mean,10,0.614,0.8
+iPhone 15,std,10,0.5484,0.6667
+iPhone 15,ratio,10,0.4,0.4667
+iPhone 15,mean+std,20,0.5648,0.6667
+iPhone 15,mean,20,0.6226,0.8
+iPhone 15,std,20,0.5714,0.7333
+iPhone 15,ratio,20,0.4415,0.5333
+iPhone 15,none,all,0.5893,0.8
+iPhone 15,mean+std,all,0.5818,0.7333
+iPhone 15,mean,all,0.6219,0.8
+iPhone 15,std,all,0.5901,0.7333
+iPhone 15,ratio,all,0.4312,0.5333
+iPhone 15 Plus,mean+std,5,0.3853,0.5385
+iPhone 15 Plus,mean,5,0.4555,0.6667
+iPhone 15 Plus,std,5,0.3895,0.5385
+iPhone 15 Plus,ratio,5,0.153,0.1667
+iPhone 15 Plus,mean+std,10,0.4186,0.6154
+iPhone 15 Plus,mean,10,0.4456,0.6923
+iPhone 15 Plus,std,10,0.4167,0.6154
+iPhone 15 Plus,ratio,10,0.1735,0.2143
+iPhone 15 Plus,mean+std,20,0.4421,0.6667
+iPhone 15 Plus,mean,20,0.4537,0.6923
+iPhone 15 Plus,std,20,0.4444,0.6667
+iPhone 15 Plus,ratio,20,0.2,0.2857
+iPhone 15 Plus,none,all,0.4423,0.5833
+iPhone 15 Plus,mean+std,all,0.4545,0.6923
+iPhone 15 Plus,mean,all,0.4583,0.6923
+iPhone 15 Plus,std,all,0.4456,0.6923
+iPhone 15 Plus,ratio,all,0.2,0.3077
+iPhone 15 Pro,mean+std,5,0.4727,0.6
+iPhone 15 Pro,mean,5,0.6083,0.8667
+iPhone 15 Pro,std,5,0.4528,0.6
+iPhone 15 Pro,ratio,5,0.3465,0.4667
+iPhone 15 Pro,mean+std,10,0.5429,0.7333
+iPhone 15 Pro,mean,10,0.6217,0.8667
+iPhone 15 Pro,std,10,0.5218,0.7333
+iPhone 15 Pro,ratio,10,0.4159,0.5333
+iPhone 15 Pro,mean+std,20,0.5556,0.8
+iPhone 15 Pro,mean,20,0.6346,0.8667
+iPhone 15 Pro,std,20,0.5556,0.8
+iPhone 15 Pro,ratio,20,0.4298,0.6
+iPhone 15 Pro,none,all,0.5686,0.7333
+iPhone 15 Pro,mean+std,all,0.5686,0.8
+iPhone 15 Pro,mean,all,0.6415,0.8667
+iPhone 15 Pro,std,all,0.562,0.8
+iPhone 15 Pro,ratio,all,0.4298,0.6
+iPhone 15 Pro Max,mean+std,5,0.3925,0.4667
+iPhone 15 Pro Max,mean,5,0.4746,0.6
+iPhone 15 Pro Max,std,5,0.3906,0.4667
+iPhone 15 Pro Max,ratio,5,0.3596,0.4
+iPhone 15 Pro Max,mean+std,10,0.4182,0.5333
+iPhone 15 Pro Max,mean,10,0.4821,0.6667
+iPhone 15 Pro Max,std,10,0.4138,0.5333
+iPhone 15 Pro Max,ratio,10,0.3739,0.4667
+iPhone 15 Pro Max,mean+std,20,0.434,0.6
+iPhone 15 Pro Max,mean,20,0.483,0.6667
+iPhone 15 Pro Max,std,20,0.4333,0.5333
+iPhone 15 Pro Max,ratio,20,0.3983,0.5333
+iPhone 15 Pro Max,none,all,0.4918,0.6667
+iPhone 15 Pro Max,mean+std,all,0.4464,0.6
+iPhone 15 Pro Max,mean,all,0.4791,0.6667
+iPhone 15 Pro Max,std,all,0.4352,0.6
+iPhone 15 Pro Max,ratio,all,0.4,0.5333
+iPhone 16,mean+std,5,0.4107,0.6
+iPhone 16,mean,5,0.5096,0.7333
+iPhone 16,std,5,0.3554,0.4667
+iPhone 16,ratio,5,0.4327,0.6667
+iPhone 16,mean+std,10,0.4741,0.7333
+iPhone 16,mean,10,0.532,0.7333
+iPhone 16,std,10,0.4553,0.6667
+iPhone 16,ratio,10,0.4746,0.7333
+iPhone 16,mean+std,20,0.5096,0.8
+iPhone 16,mean,20,0.5298,0.8
+iPhone 16,std,20,0.4906,0.7333
+iPhone 16,ratio,20,0.4914,0.8
+iPhone 16,none,all,0.4393,0.5333
+iPhone 16,mean+std,all,0.5179,0.8
+iPhone 16,mean,all,0.5462,0.8
+iPhone 16,std,all,0.5144,0.8
+iPhone 16,ratio,all,0.5,0.8
+iPhone 16 Plus,mean+std,5,0.4068,0.5333
+iPhone 16 Plus,mean,5,0.4785,0.5714
+iPhone 16 Plus,std,5,0.3592,0.4286
+iPhone 16 Plus,ratio,5,0.3874,0.5
+iPhone 16 Plus,mean+std,10,0.4491,0.6
+iPhone 16 Plus,mean,10,0.4906,0.6
+iPhone 16 Plus,std,10,0.4425,0.5714
+iPhone 16 Plus,ratio,10,0.4221,0.5714
+iPhone 16 Plus,mean+std,20,0.4811,0.6429
+iPhone 16 Plus,mean,20,0.4919,0.6
+iPhone 16 Plus,std,20,0.4666,0.6429
+iPhone 16 Plus,ratio,20,0.4385,0.6
+iPhone 16 Plus,none,all,0.3477,0.3571
+iPhone 16 Plus,mean+std,all,0.4911,0.6429
+iPhone 16 Plus,mean,all,0.5,0.5857
+iPhone 16 Plus,std,all,0.4959,0.6667
+iPhone 16 Plus,ratio,all,0.4545,0.6
+iPhone 16 Pro,mean+std,5,0.4912,0.6667
+iPhone 16 Pro,mean,5,0.4836,0.6667
+iPhone 16 Pro,std,5,0.4347,0.5333
+iPhone 16 Pro,ratio,5,0.5081,0.6667
+iPhone 16 Pro,mean+std,10,0.55,0.7333
+iPhone 16 Pro,mean,10,0.496,0.6667
+iPhone 16 Pro,std,10,0.517,0.6667
+iPhone 16 Pro,ratio,10,0.544,0.7333
+iPhone 16 Pro,mean+std,20,0.5681,0.8
+iPhone 16 Pro,mean,20,0.5,0.6667
+iPhone 16 Pro,std,20,0.5556,0.7333
+iPhone 16 Pro,ratio,20,0.5669,0.7333
+iPhone 16 Pro,none,all,0.4049,0.4667
+iPhone 16 Pro,mean+std,all,0.5818,0.8
+iPhone 16 Pro,mean,all,0.5089,0.6667
+iPhone 16 Pro,std,all,0.5664,0.8
+iPhone 16 Pro,ratio,all,0.576,0.8
+iPhone 16 Pro Max,mean+std,5,0.4068,0.5333
+iPhone 16 Pro Max,mean,5,0.4717,0.6
+iPhone 16 Pro Max,std,5,0.3865,0.4667
+iPhone 16 Pro Max,ratio,5,0.4068,0.5333
+iPhone 16 Pro Max,mean+std,10,0.4359,0.6
+iPhone 16 Pro Max,mean,10,0.4667,0.6
+iPhone 16 Pro Max,std,10,0.4262,0.5333
+iPhone 16 Pro Max,ratio,10,0.4297,0.6
+iPhone 16 Pro Max,mean+std,20,0.4516,0.6667
+iPhone 16 Pro Max,mean,20,0.4616,0.6
+iPhone 16 Pro Max,std,20,0.4491,0.6667
+iPhone 16 Pro Max,ratio,20,0.4375,0.6
+iPhone 16 Pro Max,none,all,0.375,0.4
+iPhone 16 Pro Max,mean+std,all,0.4672,0.7333
+iPhone 16 Pro Max,mean,all,0.4516,0.6
+iPhone 16 Pro Max,std,all,0.4649,0.6667
+iPhone 16 Pro Max,ratio,all,0.4426,0.6667
+iPhone 16e,mean+std,5,0.6187,0.7857
+iPhone 16e,mean,5,0.7302,0.9286
+iPhone 16e,std,5,0.6033,0.7857
+iPhone 16e,ratio,5,0.5868,0.7238
+iPhone 16e,mean+std,10,0.6829,0.8667
+iPhone 16e,mean,10,0.7385,0.9333
+iPhone 16e,std,10,0.6667,0.8667
+iPhone 16e,ratio,10,0.6452,0.8571
+iPhone 16e,mean+std,20,0.7143,0.931
+iPhone 16e,mean,20,0.7388,0.9333
+iPhone 16e,std,20,0.6891,0.9333
+iPhone 16e,ratio,20,0.6774,0.9286
+iPhone 16e,none,all,0.5846,0.8571
+iPhone 16e,mean+std,all,0.7356,1.0
+iPhone 16e,mean,all,0.7399,1.0
+iPhone 16e,std,all,0.7143,1.0
+iPhone 16e,ratio,all,0.6967,0.9286
+iPhone 17,mean+std,5,0.304,0.4
+iPhone 17,mean,5,0.4286,0.5333
+iPhone 17,std,5,0.2917,0.3571
+iPhone 17,ratio,5,0.3027,0.4
+iPhone 17,mean+std,10,0.3431,0.5
+iPhone 17,mean,10,0.4423,0.5333
+iPhone 17,std,10,0.3396,0.4286
+iPhone 17,ratio,10,0.3435,0.4667
+iPhone 17,mean+std,20,0.3519,0.5333
+iPhone 17,mean,20,0.4423,0.5333
+iPhone 17,std,20,0.3592,0.5
+iPhone 17,ratio,20,0.3542,0.5
+iPhone 17,none,all,0.2766,0.2667
+iPhone 17,mean+std,all,0.36,0.5333
+iPhone 17,mean,all,0.4423,0.5333
+iPhone 17,std,all,0.3627,0.5
+iPhone 17,ratio,all,0.3592,0.5333
+iPhone 17 Pro,mean+std,5,0.4787,0.6364
+iPhone 17 Pro,mean,5,0.5789,0.6923
+iPhone 17 Pro,std,5,0.4623,0.5833
+iPhone 17 Pro,ratio,5,0.4528,0.6154
+iPhone 17 Pro,mean+std,10,0.5333,0.7273
+iPhone 17 Pro,mean,10,0.5851,0.7143
+iPhone 17 Pro,std,10,0.5455,0.7143
+iPhone 17 Pro,ratio,10,0.5,0.6923
+iPhone 17 Pro,mean+std,20,0.5556,0.75
+iPhone 17 Pro,mean,20,0.5851,0.7273
+iPhone 17 Pro,std,20,0.5856,0.75
+iPhone 17 Pro,ratio,20,0.5366,0.75
+iPhone 17 Pro,none,all,0.5196,0.5
+iPhone 17 Pro,mean+std,all,0.5647,0.7596
+iPhone 17 Pro,mean,all,0.5909,0.7273
+iPhone 17 Pro,std,all,0.6,0.7692
+iPhone 17 Pro,ratio,all,0.5518,0.75
+iPhone 17 Pro Max,mean+std,5,0.3617,0.4
+iPhone 17 Pro Max,mean,5,0.4157,0.4
+iPhone 17 Pro Max,std,5,0.3265,0.3571
+iPhone 17 Pro Max,ratio,5,0.3524,0.4
+iPhone 17 Pro Max,mean+std,10,0.3917,0.4286
+iPhone 17 Pro Max,mean,10,0.4167,0.4
+iPhone 17 Pro Max,std,10,0.3725,0.4286
+iPhone 17 Pro Max,ratio,10,0.3654,0.4286
+iPhone 17 Pro Max,mean+std,20,0.3871,0.4667
+iPhone 17 Pro Max,mean,20,0.4211,0.4143
+iPhone 17 Pro Max,std,20,0.3878,0.5
+iPhone 17 Pro Max,ratio,20,0.3739,0.4286
+iPhone 17 Pro Max,none,all,0.2135,0.2143
+iPhone 17 Pro Max,mean+std,all,0.3871,0.4286
+iPhone 17 Pro Max,mean,all,0.4182,0.4
+iPhone 17 Pro Max,std,all,0.3913,0.5
+iPhone 17 Pro Max,ratio,all,0.3727,0.4286
+iPhone 17e,mean+std,5,0.6281,0.7333
+iPhone 17e,mean,5,0.6609,0.8
+iPhone 17e,std,5,0.6066,0.6667
+iPhone 17e,ratio,5,0.6397,0.7333
+iPhone 17e,mean+std,10,0.6748,0.8
+iPhone 17e,mean,10,0.6612,0.8
+iPhone 17e,std,10,0.678,0.8
+iPhone 17e,ratio,10,0.6695,0.8
+iPhone 17e,mean+std,20,0.6897,0.8
+iPhone 17e,mean,20,0.6555,0.8
+iPhone 17e,std,20,0.7009,0.8
+iPhone 17e,ratio,20,0.6786,0.8
+iPhone 17e,none,all,0.6607,0.8
+iPhone 17e,mean+std,all,0.6929,0.8
+iPhone 17e,mean,all,0.6605,0.8
+iPhone 17e,std,all,0.7069,0.8
+iPhone 17e,ratio,all,0.6847,0.8
+iPhone 18 Pro,mean+std,5,0.5366,0.5333
+iPhone 18 Pro,mean,5,0.5283,0.6
+iPhone 18 Pro,std,5,0.5083,0.5333
+iPhone 18 Pro,ratio,5,0.5581,0.6
+iPhone 18 Pro,mean+std,10,0.5604,0.6
+iPhone 18 Pro,mean,10,0.5391,0.6
+iPhone 18 Pro,std,10,0.5639,0.6
+iPhone 18 Pro,ratio,10,0.5656,0.6
+iPhone 18 Pro,mean+std,20,0.5439,0.6
+iPhone 18 Pro,mean,20,0.5354,0.5333
+iPhone 18 Pro,std,20,0.5538,0.6667
+iPhone 18 Pro,ratio,20,0.5669,0.6
+iPhone 18 Pro,none,all,0.4732,0.4667
+iPhone 18 Pro,mean+std,all,0.5246,0.6
+iPhone 18 Pro,mean,all,0.5263,0.5333
+iPhone 18 Pro,std,all,0.5308,0.6
+iPhone 18 Pro,ratio,all,0.5556,0.6
+iPhone 18 Pro Max,mean+std,5,0.5318,0.5714
+iPhone 18 Pro Max,mean,5,0.5364,0.5714
+iPhone 18 Pro Max,std,5,0.5254,0.5333
+iPhone 18 Pro Max,ratio,5,0.5328,0.5714
+iPhone 18 Pro Max,mean+std,10,0.5565,0.5714
+iPhone 18 Pro Max,mean,10,0.5439,0.5714
+iPhone 18 Pro Max,std,10,0.55,0.5714
+iPhone 18 Pro Max,ratio,10,0.5536,0.5714
+iPhone 18 Pro Max,mean+std,20,0.5614,0.5714
+iPhone 18 Pro Max,mean,20,0.5439,0.5714
+iPhone 18 Pro Max,std,20,0.5607,0.5333
+iPhone 18 Pro Max,ratio,20,0.5546,0.5524
+iPhone 18 Pro Max,none,all,0.3818,0.4
+iPhone 18 Pro Max,mean+std,all,0.5631,0.5714
+iPhone 18 Pro Max,mean,all,0.5455,0.5714
+iPhone 18 Pro Max,std,all,0.5577,0.5333
+iPhone 18 Pro Max,ratio,all,0.5631,0.5333
+iPhone 6s,mean+std,5,0.7872,0.8667
+iPhone 6s,mean,5,0.7876,0.8667
+iPhone 6s,std,5,0.7826,0.8667
+iPhone 6s,ratio,5,0.2449,0.2667
+iPhone 6s,mean+std,10,0.7878,0.8667
+iPhone 6s,mean,10,0.7878,0.8667
+iPhone 6s,std,10,0.7838,0.8667
+iPhone 6s,ratio,10,0.2261,0.2
+iPhone 6s,mean+std,20,0.7857,0.8667
+iPhone 6s,mean,20,0.7931,0.8667
+iPhone 6s,std,20,0.7778,0.8667
+iPhone 6s,ratio,20,0.2715,0.2667
+iPhone 6s,none,all,0.7907,0.8667
+iPhone 6s,mean+std,all,0.7832,0.8667
+iPhone 6s,mean,all,0.7928,0.8667
+iPhone 6s,std,all,0.7805,0.8667
+iPhone 6s,ratio,all,0.2758,0.2667
+iPhone 7,mean+std,5,0.8333,0.8462
+iPhone 7,mean,5,0.8372,0.8571
+iPhone 7,std,5,0.8333,0.8462
+iPhone 7,ratio,5,0.2556,0.25
+iPhone 7,mean+std,10,0.837,0.8571
+iPhone 7,mean,10,0.8367,0.8571
+iPhone 7,std,10,0.8415,0.8516
+iPhone 7,ratio,10,0.2527,0.2308
+iPhone 7,mean+std,20,0.8367,0.8571
+iPhone 7,mean,20,0.8375,0.8571
+iPhone 7,std,20,0.8372,0.8516
+iPhone 7,ratio,20,0.25,0.2308
+iPhone 7,none,all,0.8415,0.8516
+iPhone 7,mean+std,all,0.8367,0.8516
+iPhone 7,mean,all,0.8375,0.8516
+iPhone 7,std,all,0.8367,0.8516
+iPhone 7,ratio,all,0.25,0.2308
+iPhone 8,mean+std,5,0.8333,0.8667
+iPhone 8,mean,5,0.8571,0.9333
+iPhone 8,std,5,0.8409,0.8667
+iPhone 8,ratio,5,0.3939,0.4
+iPhone 8,mean+std,10,0.85,0.8667
+iPhone 8,mean,10,0.8571,0.8667
+iPhone 8,std,10,0.85,0.8667
+iPhone 8,ratio,10,0.3611,0.4
+iPhone 8,mean+std,20,0.85,0.8667
+iPhone 8,mean,20,0.8571,0.8667
+iPhone 8,std,20,0.85,0.8667
+iPhone 8,ratio,20,0.359,0.4
+iPhone 8,none,all,0.8571,0.8667
+iPhone 8,mean+std,all,0.85,0.8667
+iPhone 8,mean,all,0.8571,0.8667
+iPhone 8,std,all,0.85,0.8667
+iPhone 8,ratio,all,0.3488,0.4
+iPhone Air,mean+std,5,0.3333,0.4
+iPhone Air,mean,5,0.3545,0.4
+iPhone Air,std,5,0.281,0.3333
+iPhone Air,ratio,5,0.3607,0.4667
+iPhone Air,mean+std,10,0.3636,0.4667
+iPhone Air,mean,10,0.3585,0.4
+iPhone Air,std,10,0.3333,0.4
+iPhone Air,ratio,10,0.3889,0.5333
+iPhone Air,mean+std,20,0.3917,0.5333
+iPhone Air,mean,20,0.3636,0.4667
+iPhone Air,std,20,0.3679,0.4667
+iPhone Air,ratio,20,0.3984,0.5333
+iPhone Air,none,all,0.187,0.2
+iPhone Air,mean+std,all,0.3964,0.5333
+iPhone Air,mean,all,0.3597,0.4667
+iPhone Air,std,all,0.3809,0.4667
+iPhone Air,ratio,all,0.4,0.6
+iPhone SE (2nd generation),mean+std,5,0.75,0.8667
+iPhone SE (2nd generation),mean,5,0.7787,0.8667
+iPhone SE (2nd generation),std,5,0.75,0.8667
+iPhone SE (2nd generation),ratio,5,0.2521,0.2667
+iPhone SE (2nd generation),mean+std,10,0.77,0.8667
+iPhone SE (2nd generation),mean,10,0.785,0.8667
+iPhone SE (2nd generation),std,10,0.77,0.8667
+iPhone SE (2nd generation),ratio,10,0.2551,0.2667
+iPhone SE (2nd generation),mean+std,20,0.7728,0.8667
+iPhone SE (2nd generation),mean,20,0.7857,0.8667
+iPhone SE (2nd generation),std,20,0.77,0.8667
+iPhone SE (2nd generation),ratio,20,0.2941,0.3333
+iPhone SE (2nd generation),none,all,0.7809,0.8667
+iPhone SE (2nd generation),mean+std,all,0.7749,0.8667
+iPhone SE (2nd generation),mean,all,0.7872,0.8667
+iPhone SE (2nd generation),std,all,0.7736,0.8667
+iPhone SE (2nd generation),ratio,all,0.3333,0.3333
+iPhone X,mean+std,5,0.8318,0.8
+iPhone X,mean,5,0.86,0.8571
+iPhone X,std,5,0.8318,0.8
+iPhone X,ratio,5,0.3333,0.3571
+iPhone X,mean+std,10,0.8495,0.8
+iPhone X,mean,10,0.8571,0.8571
+iPhone X,std,10,0.8511,0.8
+iPhone X,ratio,10,0.306,0.3333
+iPhone X,mean+std,20,0.8571,0.8571
+iPhone X,mean,20,0.86,0.8571
+iPhone X,std,20,0.8539,0.8
+iPhone X,ratio,20,0.2739,0.2857
+iPhone X,none,all,0.8616,0.8
+iPhone X,mean+std,all,0.8571,0.8
+iPhone X,mean,all,0.8571,0.8571
+iPhone X,std,all,0.8542,0.8
+iPhone X,ratio,all,0.2527,0.2857
+iPhone XR,mean+std,5,0.7449,0.8571
+iPhone XR,mean,5,0.8202,0.8571
+iPhone XR,std,5,0.75,0.8571
+iPhone XR,ratio,5,0.2549,0.2857
+iPhone XR,mean+std,10,0.7843,0.8571
+iPhone XR,mean,10,0.8235,0.8571
+iPhone XR,std,10,0.7907,0.8571
+iPhone XR,ratio,10,0.2936,0.3205
+iPhone XR,mean+std,20,0.8,0.8571
+iPhone XR,mean,20,0.82,0.8571
+iPhone XR,std,20,0.8043,0.8571
+iPhone XR,ratio,20,0.36,0.4615
+iPhone XR,none,all,0.8235,0.8571
+iPhone XR,mean+std,all,0.8039,0.8667
+iPhone XR,mean,all,0.8222,0.8571
+iPhone XR,std,all,0.8043,0.8571
+iPhone XR,ratio,all,0.3815,0.4641
+iPhone XS,mean+std,5,0.7812,0.9286
+iPhone XS,mean,5,0.8372,0.9286
+iPhone XS,std,5,0.7795,0.9286
+iPhone XS,ratio,5,0.2482,0.2667
+iPhone XS,mean+std,10,0.8088,0.9286
+iPhone XS,mean,10,0.8361,0.9286
+iPhone XS,std,10,0.8092,0.931
+iPhone XS,ratio,10,0.4095,0.5333
+iPhone XS,mean+std,20,0.8261,0.9333
+iPhone XS,mean,20,0.8387,0.9286
+iPhone XS,std,20,0.8261,0.9333
+iPhone XS,ratio,20,0.4839,0.6667
+iPhone XS,none,all,0.8182,0.9286
+iPhone XS,mean+std,all,0.8281,0.9333
+iPhone XS,mean,all,0.8385,0.9286
+iPhone XS,std,all,0.8261,0.9333
+iPhone XS,ratio,all,0.5,0.6667
