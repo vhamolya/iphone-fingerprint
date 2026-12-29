@@ -194,9 +194,9 @@ normalisation~\cite{auckenthaler2000score}. For the iPhone~17~Pro~Max, $\Delta$s
 at 5\% false positives from 11.2\% to 93.8\% (iOS~26.1). The present paper differs in scope and in method. It
 covers 44 iPhone models and dates the onset of the shared pattern to the iPhone~16 hardware, separately from the
 iOS version. It removes the pattern from fingerprints and residuals with pools of up to \num{5037} photos, a step
-left open in~\cite{loison2026newhope}, and compares the removal with $\Delta$sPCE on 31 models. It adds a
-normalisation per fingerprint. Appendix~\ref{app:protocol} repeats the $\Delta$sPCE experiment
-of~\cite{loison2026newhope} on its public iPhone photos.
+previously left open~\cite{loison2026newhope}, and compares the removal with $\Delta$sPCE on 31 models. It adds a
+normalisation per fingerprint. Appendix~\ref{app:protocol} repeats the original
+$\Delta$sPCE experiment on its public iPhone photos~\cite{loison2026newhope}.
 
 \paragraph{Privacy.}
 The same test links accounts: user profiles can be matched across social networks by the camera fingerprint of
@@ -244,7 +244,7 @@ part of the photo that the filter removes. By Equation~\ref{eq:model}, it holds 
 where $\Xi$ collects $\Theta$, the scene content that the filter fails to remove, and processing artifacts. We
 subtract from $W$ its row means and its column means, which come from the readout and not from single pixels.
 
-The filter $F$ is the wavelet filter used by~\cite{lukas2006digital}. The photo is decomposed by a four-level
+The filter $F$ is the wavelet filter of the original method~\cite{lukas2006digital}. The photo is decomposed by a four-level
 db4 wavelet transform. Each coefficient $c$ of the horizontal, vertical and diagonal detail bands is treated as
 the sum of a scene part with local variance $\hat\sigma^2$ and noise with variance $\sigma^2$. The Wiener estimate
 of the scene part is $c\,\hat\sigma^2/(\hat\sigma^2+\sigma^2)$, so the part of $c$ assigned to the noise is
@@ -275,7 +275,7 @@ $X^{ab}_{mn} = X_{2m+a,\,2n+b}$ be a sub-lattice of an image $X$. Then
     + \overline{X}^{ab}_{\cdot\cdot} ,
 \end{equation}
 where the bars denote the mean over a row, over a column and over the whole sub-lattice. The second, $P$,
-flattens sharp peaks of the spectrum, following~\cite{lin2016preprocessing}. Let $\mathcal{F}$ be the
+flattens sharp peaks of the spectrum~\cite{lin2016preprocessing}. Let $\mathcal{F}$ be the
 two-dimensional discrete Fourier transform, $M = |\mathcal{F}X|$ its magnitude and $\overline{M}$ the mean of $M$
 over a $9\times9$ neighbourhood of frequencies. Then
 \begin{equation}
@@ -662,7 +662,7 @@ of the right phone, which held the shared pattern too: the share of same-phone p
 $\Delta$sPCE does not change ranks. From the iPhone~16 on it raises the AUC by 0.05--0.12 (median 0.71 to 0.78)
 and the true-positive rate at 5\% false positives by up to 21 points (median 34\% to 40\%). It also helps the
 older models (median AUC 0.87 to 0.92), so part of its gain is not specific to the shared pattern.
-The gain is far smaller than the one reported in~\cite{loison2026newhope}; the last paragraph of this section
+The gain is far smaller than the published one~\cite{loison2026newhope}; the last paragraph of this section
 returns to the difference.
 
 \paragraph{Normalisation per fingerprint.}
@@ -990,7 +990,7 @@ The second adds the zero-mean $Z$ of the fingerprint and of the test residual. T
 Section~\ref{sec:method}, with the first 20, 10 or 5 reference photos.
 
 \begin{table}[t]
-  \caption{The iPhone~17~Pro~Max photos of Loison et al.: true-positive rate at 5\% false positives (\%) for the
+  \caption{The iPhone~17~Pro~Max photos of~\citet{loison2026newhope}: true-positive rate at 5\% false positives (\%) for the
   signed PCE, for $\Delta$sPCE and for $\Delta$sPCE after the per-fingerprint normalisation (N+$\Delta$). Our rows
   are medians of three random splits.}
   \label{tab:loison}
