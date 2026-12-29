@@ -1,11 +1,6 @@
 %% When Camera Fingerprints Collide -- arXiv preprint.
 %%
 %% Build:  make            (or: latexmk -pdf main.tex)
-%%
-%% Versions, by the first line below:
-%%   arXiv preprint (default):   \documentclass[sigconf,nonacm]{acmart}
-%%   IH&MMSec double-blind:       \documentclass[sigconf,review,anonymous]{acmart}
-%% In the anonymous version, \anon{...} hides author-identifying text (the code URL).
 \documentclass[sigconf,nonacm]{acmart}
 
 \usepackage{siunitx}
@@ -148,7 +143,7 @@ contributions.
 
 \noindent We also measure what resized and recompressed copies cost (Section~\ref{sec:copies}) and release a
 reference implementation of the pipeline, with an experiment that runs on openly licensed photos and the scripts
-behind every table and figure\anon[ (link withheld for review)]{~\cite{hamolia2026code}}.
+behind every table and figure~\cite{hamolia2026code}.
 
 %% ---------------------------------------------------------------------------------------------------------------
 \section{Background and Related Work}
@@ -436,7 +431,7 @@ full-size photo again as JPEG at quality 95, 90, 80 or 70; and a copy of the kin
 longest side at \num{1600} pixels and JPEG quality 75. All JPEGs use 4:2:0 chroma subsampling.
 
 \paragraph{A public reproduction.}
-The collection is private, so our code\anon[ (link withheld for review)]{~\cite{hamolia2026code}} reproduces the
+The collection is private, so our code~\cite{hamolia2026code} reproduces the
 core of the pipeline on 60 openly licensed iPhone~11 photos from Wikimedia Commons (Appendix~\ref{app:commons}).
 
 %% ---------------------------------------------------------------------------------------------------------------
