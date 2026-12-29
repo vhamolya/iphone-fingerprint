@@ -51,15 +51,15 @@ energy (PCE) above 60 between a photo and a camera fingerprint is widely read as
 reading assumes that the fingerprints of different cameras are independent. We test the assumption on unedited
 public originals of 44 iPhone models, from the iPhone~6s to the iPhone~18~Pro~Max, and find that it fails from the
 iPhone~16 on. Two fingerprints estimated from disjoint groups of photographers share no phone and should not
-match: for the 32 earlier models the PCE between them stays below 140, and for the 12 recent models it lies between
-\num{2554} and \num{17836}. The shared pattern survives the standard fingerprint clean-up, arrives with the
+match: for the 32 earlier models the PCE between them stays below 140, and for the 12 recent models it is
+\num{2554} to \num{17836}. The shared pattern survives the standard fingerprint clean-up, arrives with the
 hardware and not with an iOS update, is common to all ten iPhone~16 and~17 models, appears with four denoisers, and
 is weak in Apple ProRAW, which points to the rendering of the finished photo as its source. The pattern damages
 attribution. In identification tests among 15 phones of one model, 6--51\% of photos from a different phone exceed
 the threshold on recent models, against at most 0.9\% on 19 earlier models, and a single photo is attributed to the
-right phone in a median of 40\% of tests, against 65\%. We evaluate three corrections. Projecting the pattern out
-of the fingerprints helps only when the pattern is estimated from thousands of photos: with \num{5037} photos
-pooled across ten models, the median rate of false matches falls from 37\% to 1.8\%. Normalising a photo's score
+right phone in a median of 40\% of tests, against 65\%. Projecting the pattern out
+of the fingerprints helps only when it is estimated from thousands of photos: with \num{5037} photos
+pooled across ten models, the median false-match rate falls from 37\% to 1.8\%. Normalising a photo's score
 across the candidate phones ($\Delta$sPCE) raises the true-positive rate at 5\% false positives from 34\% to 40\%.
 Normalising each fingerprint's scores on a few dozen photos of other phones raises correct attribution from five
 photos from 43\% to 69\%. The corrections also hold on phones from an independent data set, but identification on
@@ -457,7 +457,7 @@ The 32 models from the iPhone~6s to the iPhone~15 family score between 0.5 and 1
 (Figure~\ref{fig:strangers}). The 12 models from the iPhone~16 to the 18~Pro~Max score between \num{2554} and
 \num{17836}, at least 18 times the highest earlier value. The clean-up, which removes periodic components, does
 not remove this pattern. Older models are not perfectly clean either: the score grows from at most 21 up to the
-iPhone~11~Pro~Max to 65--138 for the iPhone~15 family, so a faint shared component predates the iPhone~16.
+iPhone~XS~Max to 65--138 for the iPhone~15 family, so a faint shared component predates the iPhone~16.
 
 \paragraph{The hardware generation, not iOS.}
 The iPhone~16 shipped with iOS~18, so the onset could belong to the phone or to the software.
@@ -622,7 +622,7 @@ We apply the three corrections of Section~\ref{sec:corrections} to the same line
 With a pattern estimated from about 100 photos of the model, the projection does little
 (Table~\ref{tab:groups}): on the recent models the share of different-phone pairs above 60 falls from a median of
 37\% to 33\% and the rank-1 rate gains at most 4.9 points. The estimate is too noisy. Two pooled patterns from
-329 and 440 photos have a coherence of only 0.17 (Section~\ref{sec:shared}); if the noise averages down with the
+329 and 440 photos have a coherence of only 0.17 (Appendix~\ref{app:robust}); if the noise averages down with the
 number of photos, an estimate from 85 photos is about 5\% pattern in energy, and one that is half pattern needs
 about two thousand photos.
 
@@ -782,7 +782,7 @@ is confounded. Other brands remain to be tested.
 
 Camera fingerprints of modern iPhones collide. From the iPhone~16 on, phones share a pattern across models and
 iOS versions, strong enough that fingerprints of strangers match at PCE values in the thousands and that the
-threshold of 60 accepts a quarter to a half of the photos from other phones. The pattern is weak in ProRAW, which
+threshold of 60 accepts 6--51\% of the photos from other phones. The pattern is weak in ProRAW, which
 points to the rendering of the finished photo, and it changed again with the iPhone~18~Pro. Up to the iPhone~15,
 classical PRNU still names the individual phone in the wild, with almost no false matches. The collision does not
 erase the device fingerprint. Projecting out the pattern removes most false matches once it is estimated from
