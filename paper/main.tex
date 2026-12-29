@@ -51,15 +51,15 @@ energy (PCE) above 60 between a photo and a camera fingerprint is widely read as
 reading assumes that the fingerprints of different cameras are independent. We test the assumption on unedited
 public originals of 44 iPhone models, from the iPhone~6s to the iPhone~18~Pro~Max, and find that it fails from the
 iPhone~16 on. Two fingerprints estimated from disjoint groups of photographers share no phone and should not
-match: for the 32 earlier models the PCE between them stays below 140, and for the 12 recent models it lies between
-\num{2554} and \num{17836}. The shared pattern survives the standard fingerprint clean-up, arrives with the
+match: for the 32 earlier models the PCE between them stays below 140, and for the 12 recent models it is
+\num{2554} to \num{17836}. The shared pattern survives the standard fingerprint clean-up, arrives with the
 hardware and not with an iOS update, is common to all ten iPhone~16 and~17 models, appears with four denoisers, and
 is weak in Apple ProRAW, which points to the rendering of the finished photo as its source. The pattern damages
 attribution. In identification tests among 15 phones of one model, 6--51\% of photos from a different phone exceed
 the threshold on recent models, against at most 0.9\% on 19 earlier models, and a single photo is attributed to the
-right phone in a median of 40\% of tests, against 65\%. We evaluate three corrections. Projecting the pattern out
-of the fingerprints helps only when the pattern is estimated from thousands of photos: with \num{5037} photos
-pooled across ten models, the median rate of false matches falls from 37\% to 1.8\%. Normalising a photo's score
+right phone in a median of 40\% of tests, against 65\%. Projecting the pattern out
+of the fingerprints helps only when it is estimated from thousands of photos: with \num{5037} photos
+pooled across ten models, the median false-match rate falls from 37\% to 1.8\%. Normalising a photo's score
 across the candidate phones ($\Delta$sPCE) raises the true-positive rate at 5\% false positives from 34\% to 40\%.
 Normalising each fingerprint's scores on a few dozen photos of other phones raises correct attribution from five
 photos from 43\% to 69\%. The corrections also hold on phones from an independent data set, but identification on
