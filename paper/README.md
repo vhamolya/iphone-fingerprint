@@ -20,8 +20,6 @@ make arxiv      # arxiv.tar.gz: sources, figure and .bbl
 ```
 
 - Red `[TODO: ...]` marks hold facts only the authors know. Set `\showtodosfalse` in `main.tex` to hide them.
-- For the double-blind IH&MMSec version, change the first line to `\documentclass[sigconf,review,anonymous]{acmart}`.
-  `\anon{...}` hides the code link.
 - `references.bib`: every entry was checked against Crossref, DataCite, arXiv or the publisher. A few fields that
   could not be opened are marked "unchecked".
 
