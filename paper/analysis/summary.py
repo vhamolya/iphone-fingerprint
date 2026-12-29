@@ -33,7 +33,7 @@ def collection():
 
 
 def strangers():
-    head('Figure 1 and Section 5.2: strangers test, 44 models')
+    head('Figure 1 and Section 5.1: strangers test, 44 models')
     d = pd.read_csv(R / 'strangers_all.csv')
     m = d.groupby('model', sort=False).pce.median()
     recent = m.index.str.contains(RECENT)
@@ -54,17 +54,17 @@ def strangers():
 
 
 def pattern():
-    head('Section 5.2: one pattern across models')
+    head('Section 5.1: one pattern across models')
     t = pd.read_csv(R / 'pattern_across_models.csv', index_col=0)
     fam = [m for m in t.index if any(k in m for k in ('16', '17', 'Air'))]
     old, new = ['iPhone 15', 'iPhone 15 Pro'], ['iPhone 18 Pro', 'iPhone 18 Pro Max']
     print('16 and 17 families, pairs of models:', span([t.loc[a, b] for a, b in itertools.combinations(fam, 2)]))
     print('iPhone 15 and 15 Pro against them:', span(t.loc[old, fam].values.ravel()), '; each other:', t.loc[old[0], old[1]])
     print('iPhone 18 Pro models against them:', span(t.loc[new, fam].values.ravel()), '; each other:', t.loc[new[0], new[1]])
-    head('Section 5.2: the same pattern on every iOS version')
+    head('Section 5.1: the same pattern on every iOS version')
     c = pd.read_csv(R / 'cross_ios.csv')
     print(c.groupby(['data', 'kind']).pce.agg(['size', 'min', 'median', 'max']).round(0).to_string())
-    head('Section 5.2: coherence by radial frequency')
+    head('Section 5.1: coherence by radial frequency')
     print(pd.read_csv(R / 'pattern_by_frequency.csv').to_string(index=False))
 
 
@@ -75,7 +75,7 @@ def proraw():
 
 
 def lineups():
-    head('Table 4 and Sections 5.4-5.5: line-ups and mitigations')
+    head('Tables 4 and 8, Sections 5.3-5.4: line-ups and mitigations')
     d = pd.read_csv(R / 'lineups.csv').set_index('model')
     old, new = ['iPhone ' + m for m in OLDER], ['iPhone ' + m for m in LATER]
     assert set(d.index) == set(old + new), set(d.index) ^ set(old + new)
@@ -92,7 +92,7 @@ def lineups():
                  ('auc_dspce', 'auc_plain'), ('auc_znorm+dspce', 'auc_plain')):
         print(f'  {a} - {b}:  recent', (d.loc[new, a] - d.loc[new, b]).agg(['min', 'median', 'max']).round(3).tolist(),
               ' older', (d.loc[old, a] - d.loc[old, b]).agg(['min', 'median', 'max']).round(3).tolist())
-    print('\nLaTeX rows of Table 4:')
+    print('\nLaTeX rows of Table 8:')
     pct = lambda v: f'{100 * v:.0f}'
     for g in (old, new):
         for m in g:
@@ -106,7 +106,7 @@ def lineups():
 
 
 def loison():
-    head('Table 6: the photos of Loison et al. (median of three splits)')
+    head('Table 9: the photos of Loison et al. (median of three splits)')
     cols = ['tpr5_spce_version', 'tpr5_dspce_version', 'tpr5_znorm_version', 'tpr5_znorm_dspce_version',
             'auc_dspce_version', 'auc_znorm_dspce_version', 'tpr5_spce_all', 'tpr5_dspce_all', 'median_same',
             'median_other_same_version']
@@ -115,14 +115,14 @@ def loison():
     print('why the normalisation helps or not: spread of the fingerprints, and of the photos relative to it')
     print(d.groupby(['setting', 'ios'], sort=False)[['fingerprint_mean_ratio', 'photo_over_fingerprint_spread']]
           .median().round(2).to_string())
-    head('Section 5.6: independent test, pattern and cohort from our collection on the phones of Loison et al.')
+    head('Section 5.5: independent test, pattern and cohort from our collection on the phones of Loison et al.')
     d = pd.read_csv(R / 'loison_pool.csv')
     print(d.groupby(['photos', 'candidates', 'score'], sort=False).median(numeric_only=True).drop(columns='split')
           .round(3).T.to_string())
 
 
 def denoisers():
-    head('Section 5.2: the strangers test with three noise filters (median of three splits)')
+    head('Section 5.1: the strangers test with three noise filters (median of three splits)')
     d = pd.read_csv(R / 'denoisers_strangers.csv')
     filters = ['wavelet', 'wiener', 'gaussian']
     m = d.groupby('model', sort=False)[filters].median()
@@ -130,9 +130,9 @@ def denoisers():
     print(m.round(1).to_string())
     for f in filters:
         print(f'{f}: up to the iPhone 15 family', span(m.loc[~recent, f]), '; from the iPhone 16 on', span(m.loc[recent, f]))
-    head('Section 5.4: line-ups with three noise filters')
+    head('Section 5.3: line-ups with three noise filters')
     print(pd.read_csv(R / 'denoisers_lineups.csv').round(3).to_string(index=False))
-    head('Section 5.2: the strangers test with DRUNet, central 2048 x 2048 pixels (median of three splits)')
+    head('Section 5.1: the strangers test with DRUNet, central 2048 x 2048 pixels (median of three splits)')
     m = pd.read_csv(R / 'denoiser_drunet.csv').groupby('model', sort=False)[['wavelet', 'drunet']].median()
     recent = m.index.str.contains(RECENT)
     print(m.round(1).to_string())
@@ -142,7 +142,7 @@ def denoisers():
 
 
 def big_pool():
-    head('Table 5 and Section 5.5: projecting out a pattern from a larger, cross-model pool (ten models of the 16 and 17 families)')
+    head('Table 5 and Section 5.4: projecting out a pattern from a larger, cross-model pool (ten models of the 16 and 17 families)')
     d = pd.read_csv(R / 'big_pool.csv')
     cols = ['rank11', 'rank15', 'far60', 'tpr60', 'tpr5', 'tpr5_dspce', 'auc', 'auc_dspce', 'rank1_znorm1',
             'rank1_znorm5', 'tpr5_znorm+dspce', 'auc_znorm+dspce', 'other_median']
@@ -158,27 +158,27 @@ def big_pool():
 
 
 def intervals():
-    head('Figure 2 and Section 5.4: bootstrap intervals over phones')
+    head('Figure 2 and Section 5.3: bootstrap intervals over phones')
     print(pd.read_csv(R / 'intervals.csv').round(3).to_string(index=False))
     print(pd.read_csv(R / 'intervals_groups.csv').T.to_string(header=False))
 
 
 def checks():
-    head('Section 5.4: accounts against devices of known identity (line-ups of ten)')
+    head('Section 5.3: accounts against devices of known identity (line-ups of ten)')
     print(pd.read_csv(R / 'groundtruth.csv').to_string(index=False))
-    head('Section 5.4: if every account held two phones')
+    head('Section 5.3: if every account held two phones')
     d = pd.read_csv(R / 'label_noise.csv')
     print(d.round(3).to_string(index=False))
     recent = d.model.str.contains(RECENT)
     for label, g in (('from the iPhone 16 on', d[recent]), ('up to the iPhone 15 family', d[~recent])):
         print(label, g.drop(columns=['model', 'accounts', 'test_photos']).median().round(3).to_dict(),
               'median fall in rank 1:', round(float((g.rank1_one_phone - g.rank1_two_phones).median()), 3))
-    head('Section 5.2: the pattern in HEIC files, at 12 megapixels')
+    head('Section 5.1: the pattern in HEIC files, at 12 megapixels')
     print(pd.read_csv(R / 'heic_check.csv').to_string(index=False))
 
 
 def norm_ablation():
-    head('Section 5.5: ablation of the per-fingerprint normalisation (median over models, %)')
+    head('Section 5.4: ablation of the per-fingerprint normalisation (median over models, %)')
     d = pd.read_csv(R / 'norm_ablation.csv')
     recent = d.model.str.contains(RECENT)
     for label, part in (('from the iPhone 16 on', d[recent]), ('up to the iPhone 15 family', d[~recent])):
@@ -188,7 +188,7 @@ def norm_ablation():
 
 
 def copies():
-    head('Table 7: copies')
+    head('Table 6: copies')
     d = pd.read_csv(R / 'resave.csv')
     for col in ('rank1_one', 'rank1_five'):
         t = d.pivot(index='variant', columns='model', values=col).reindex(d.variant.unique())
@@ -198,22 +198,22 @@ def copies():
     new = d[d.far60.notna()]
     print('models with the shared pattern (' + ', '.join(new.model.unique()) + '), medians:')
     print((100 * new.groupby('variant', sort=False)[['rank1_one', 'rank1_five', 'far60']].median()).round(1).to_string())
-    head('Section 5.7: copies of the test photo only, fingerprints from originals')
+    head('Section 5.6: copies of the test photo only, fingerprints from originals')
     one = pd.read_csv(R / 'copies_one_sided.csv')
     for col in ('rank1_one', 'far60'):
         print(col)
         print((100 * one.pivot(index='variant', columns='model', values=col).reindex(one.variant.unique())).round(1)
               .to_string())
-    head('Section 5.7: the strangers test on resized photos')
+    head('Section 5.6: the strangers test on resized photos')
     print(pd.read_csv(R / 'resize_pattern.csv').to_string(index=False))
 
 
 def provenance():
-    head('Section 5.8: provenance signal')
+    head('Appendix D: provenance signal')
     for name in ('authenticity', 'localization'):
         print(pd.read_csv(R / f'{name}.csv').to_string(index=False))
     print(pd.read_csv(R / 'forgery_strength.csv', header=None).to_string(index=False, header=False))
-    head('Section 5.8: the same check with the pattern of the large pool')
+    head('Appendix D: the same check with the pattern of the large pool')
     for name in ('authenticity_pool', 'localization_pool'):
         print(pd.read_csv(R / f'{name}.csv').to_string(index=False))
 

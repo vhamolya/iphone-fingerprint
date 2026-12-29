@@ -30,14 +30,14 @@ make arxiv      # arxiv.tar.gz: sources, figure and .bbl
 | Level | What you need | What you get |
 |---|---|---|
 | 1. Check the numbers | this repo and [uv ↗](https://docs.astral.sh/uv/getting-started/installation/) | every number, table row and figure of the paper, from `analysis/results/` |
-| 2. Public data | 199 MB of Commons photos; the photos of Loison et al.; the iRAW data set | Table 1, Table 3 (ProRAW), Table 6 (Loison comparison) |
+| 2. Public data | 199 MB of Commons photos; the photos of Loison et al.; the iRAW data set | Table 7, Table 3 (ProRAW), Table 9 (ΔsPCE under its original protocol) |
 | 3. Everything | a collection of iPhone originals with a manifest (ours is private) | all other tables and Figure 1 |
 
 ### Level 1: check the numbers (no photos)
 
 ```bash
 cd paper
-make summary    # prints every number the paper quotes, block by block, and the LaTeX rows of Table 4
+make summary    # prints every number the paper quotes, block by block, and the LaTeX rows of Table 8
 make figures    # redraws figures/strangers.pdf
 ```
 
@@ -47,14 +47,14 @@ make figures    # redraws figures/strangers.pdf
 
 Run these from the repository root.
 
-**Table 1, public reproduction on Wikimedia Commons** (199 MB, a few minutes):
+**Table 7, public reproduction on Wikimedia Commons** (199 MB, a few minutes):
 
 ```bash
 uv run experiments/fetch_photos.py
 uv run experiments/03_real_iphones.py
 ```
 
-**Table 6, comparison with Loison et al.** Their photo list and downloader are in
+**Table 9, ΔsPCE under its original protocol (photos of Loison et al.)** Their photo list and downloader are in
 [github.com/Benjamin-Loison/PRNU_New_Hope ↗](https://github.com/Benjamin-Loison/PRNU_New_Hope) (`dataset/flickr.json`,
 `dataset/download.py`). Download the iPhone 17 Pro Max photos so that they sit in
 `$LOISON/Apple iPhone 17 Pro Max/<iOS version>/<user>/<photo id>.jpg` (default `$LOISON` is `~/Data/loison`). Flickr
@@ -112,7 +112,7 @@ $R/strangers_all.py                               # results/strangers_all.csv
 $R/strangers_all.py --portrait                    # results/portrait_share.csv
 $R/strangers_by_ios.py                            # results/strangers_by_ios.csv
 
-# Table 4: line-ups on 31 models (about 10 min and 2 to 3 GB per model), then the metrics of all scores
+# Table 8: line-ups on 31 models (about 10 min and 2 to 3 GB per model), then the metrics of all scores
 $R/lineups.py "iPhone 6s" "iPhone 7" "iPhone 8" "iPhone X" "iPhone XR" "iPhone XS" "iPhone 11" "iPhone 11 Pro" \
     "iPhone SE (2nd generation)" "iPhone 12" "iPhone 12 Pro" "iPhone 13" "iPhone 13 Pro" "iPhone 14" \
     "iPhone 14 Pro" "iPhone 15" "iPhone 15 Plus" "iPhone 15 Pro" "iPhone 15 Pro Max" "iPhone 16" "iPhone 16 Plus" \
@@ -123,21 +123,21 @@ $R/evaluate.py                                    # results/lineups.csv
 # Table 5: the shared pattern from a pool of about 2,700 photos of ten models (about 11 GB more)
 $R/big_pool.py                                    # results/big_pool.csv
 
-# Sections 5.2 and 5.4: the strangers test and four line-ups with two other noise filters (no new photos)
+# Sections 5.1 and 5.3: the strangers test and four line-ups with two other noise filters (no new photos)
 $R/denoisers.py                                   # results/denoisers_strangers.csv, denoisers_lineups.csv
 
-# Table 7: copies (nine variants of the line-ups of eight models)
+# Table 6: copies (nine variants of the line-ups of eight models)
 $R/resave.py "iPhone 11" "iPhone 13" "iPhone 14 Pro" "iPhone 15" "iPhone 16" "iPhone 16 Pro" "iPhone 17" "iPhone 17 Pro"   # results/resave.csv
 
-# Section 5.2: the same pattern on every iOS version (also needs the photos of Loison et al.)
+# Section 5.1: the same pattern on every iOS version (also needs the photos of Loison et al.)
 $R/cross_ios.py                                   # results/cross_ios.csv
 
-# Section 5.8: the provenance signal
+# Appendix D: the provenance signal
 $R/authenticity.py                                # genuine photos first: the edits start from their scores
 #   ... generate the images with flux_make.py, see below ...
 $R/authenticity.py                                # results/authenticity.csv, localization.csv, forgery_strength.csv
 
-# Section 5.2: one pattern across models, and its spectrum (after lineups.py and authenticity.py)
+# Section 5.1: one pattern across models, and its spectrum (after lineups.py and authenticity.py)
 $R/pattern_structure.py                           # results/pattern_across_models.csv, pattern_by_frequency.csv
 ```
 
@@ -155,28 +155,28 @@ after photos have left the server, gives different phones and therefore somewhat
 | In the paper | Script | Results file |
 |---|---|---|
 | Section 4, the collection | `analysis/collection.py`, `analysis/strangers_all.py --portrait` | `collection.csv`, `portrait_share.csv` |
-| Table 1, public reproduction | `experiments/03_real_iphones.py` | printed by the script |
+| Table 7, public reproduction | `experiments/03_real_iphones.py` | printed by the script |
 | Figure 1, strangers test on 44 models | `analysis/strangers_all.py`, `analysis/figures.py` | `strangers_all.csv` |
 | Table 2, strangers test by iOS version | `analysis/strangers_by_ios.py` | `strangers_by_ios.csv` |
-| Section 5.2, pattern across models and frequencies | `analysis/pattern_structure.py` | `pattern_across_models.csv`, `pattern_by_frequency.csv` |
-| Section 5.2, pattern across iOS versions | `analysis/cross_ios.py` | `cross_ios.csv` |
-| Sections 5.2 and 5.4, other noise filters | `analysis/denoisers.py` | `denoisers_strangers.csv`, `denoisers_lineups.csv` |
+| Section 5.1, pattern across models and frequencies | `analysis/pattern_structure.py` | `pattern_across_models.csv`, `pattern_by_frequency.csv` |
+| Section 5.1, pattern across iOS versions | `analysis/cross_ios.py` | `cross_ios.csv` |
+| Sections 5.1 and 5.3, other noise filters | `analysis/denoisers.py` | `denoisers_strangers.csv`, `denoisers_lineups.csv` |
 | Table 5, projection with a large pool | `analysis/big_pool.py` | `big_pool.csv` |
 | Table 3, Apple ProRAW | `analysis/iraw.py` | `iraw_halves.csv`, `iraw_scenes.csv` |
-| Table 4, line-ups and mitigations | `analysis/lineups.py`, `analysis/evaluate.py` | `lineups.csv` |
+| Tables 4 and 8, line-ups and corrections | `analysis/lineups.py`, `analysis/evaluate.py` | `lineups.csv` |
 | Figure 2, bootstrap intervals of the line-ups | `analysis/intervals.py` (after `lineups.py`; saved scores only), then `analysis/figures.py` | `intervals.csv`, `intervals_groups.csv` |
-| Section 5.7, strangers test on resized photos | `analysis/resize_pattern.py` | `resize_pattern.csv` |
-| Section 5.4, accounts with two phones (simulation) | `analysis/label_noise.py` (after `lineups.py`) | `label_noise.csv` |
-| Section 5.7, copies of the test photo only | `analysis/copies_one_sided.py` (after `lineups.py`) | `copies_one_sided.csv` |
-| Section 5.4, accounts against known devices | `analysis/groundtruth.py` (after `lineups.py`) | `groundtruth.csv` |
-| Section 5.2, the pattern in HEIC files | `analysis/heic_check.py` (run with `--with pillow-heif`) | `heic_check.csv` |
-| Section 5.5, ablation of the normalisation | `analysis/norm_ablation.py` (after `lineups.py`; reads saved scores only) | `norm_ablation.csv` |
-| Table 6, comparison with Loison et al. | `analysis/loison.py` | `loison.csv` |
-| Section 5.6, independent test on their phones | `analysis/loison_pool.py` (after `big_pool.py`) | `loison_pool.csv` |
-| Section 5.2, learned denoiser | `analysis/denoiser_drunet.py` (own environment with PyTorch; see its docstring) | `denoiser_drunet.csv` |
-| Section 5.8, provenance check with the large pool | `analysis/authenticity_pool.py` (after `big_pool.py` and `authenticity.py`) | `authenticity_pool.csv`, `localization_pool.csv` |
-| Table 7, copies | `analysis/resave.py` | `resave.csv` |
-| Section 5.8, provenance signal | `analysis/flux_make.py`, `analysis/authenticity.py` | `authenticity.csv`, `localization.csv`, `forgery_strength.csv` |
+| Section 5.6, strangers test on resized photos | `analysis/resize_pattern.py` | `resize_pattern.csv` |
+| Section 5.3, accounts with two phones (simulation) | `analysis/label_noise.py` (after `lineups.py`) | `label_noise.csv` |
+| Section 5.6, copies of the test photo only | `analysis/copies_one_sided.py` (after `lineups.py`) | `copies_one_sided.csv` |
+| Section 5.3, accounts against known devices | `analysis/groundtruth.py` (after `lineups.py`) | `groundtruth.csv` |
+| Section 5.1, the pattern in HEIC files | `analysis/heic_check.py` (run with `--with pillow-heif`) | `heic_check.csv` |
+| Section 5.4, ablation of the normalisation | `analysis/norm_ablation.py` (after `lineups.py`; reads saved scores only) | `norm_ablation.csv` |
+| Table 9, ΔsPCE under its original protocol (photos of Loison et al.) | `analysis/loison.py` | `loison.csv` |
+| Section 5.5, independent test on their phones | `analysis/loison_pool.py` (after `big_pool.py`) | `loison_pool.csv` |
+| Section 5.1, learned denoiser | `analysis/denoiser_drunet.py` (own environment with PyTorch; see its docstring) | `denoiser_drunet.csv` |
+| Appendix D, provenance check with the large pool | `analysis/authenticity_pool.py` (after `big_pool.py` and `authenticity.py`) | `authenticity_pool.csv`, `localization_pool.csv` |
+| Table 6, copies | `analysis/resave.py` | `resave.csv` |
+| Appendix D, provenance signal | `analysis/flux_make.py`, `analysis/authenticity.py` | `authenticity.csv`, `localization.csv`, `forgery_strength.csv` |
 | Every number in the text | `analysis/summary.py` | reads all of the above |
 
 `analysis/common.py` holds what the scripts share: the manifest filter, the downloader and the fingerprint of a list
