@@ -398,7 +398,7 @@ photographers. Nearly all files (99.6\%) are JPEGs, although iPhones save HEIF b
 captured as one or converted by the phone when it was shared. Portrait-mode photos, which carry synthetic
 noise~\cite{vazquez2026apple}, are not excluded; by their EXIF tag they are 2.7\% of the photos in the test of
 Section~\ref{sec:shared} for the models from the iPhone~16 on and 1.3\% for older models. The licences of the
-photos differ by source (Section~\ref{sec:discussion}), so the collection cannot be redistributed and we report
+photos differ by source (see Ethical Considerations), so the collection cannot be redistributed and we report
 only aggregate numbers from it.
 
 Two public sets complement the collection. The first is the iPhone~17~Pro~Max part of the data
@@ -749,60 +749,33 @@ copy and the fingerprints come from originals, older models lose less and recent
 \section{Discussion}
 \label{sec:discussion}
 
-\paragraph{For forensic practice.}
-The threshold of 60~\cite{goljan2009large} was calibrated on cameras whose fingerprints are, after the standard
-clean-up, nearly independent across devices. That assumption fails for every iPhone from the 16 on: even against
-five-photo fingerprints, a quarter to a half of the photos from other phones pass the threshold on most models. A
-PCE above 60 for a recent iPhone is therefore not evidence of a common source. Our evidence covers unedited,
-full-size JPEG originals of the main camera; edited, cropped, zoomed and other-lens photos are outside it. Within
-that scope we suggest three safeguards. First, report a match relative to other phones of the same generation
-and not only against a fixed threshold, by normalising each fingerprint's scores on photos of other phones and
-each test photo's score on the other candidates; together the two raised the AUC from 0.71 to 0.86. Second, use
-as many fingerprint photos as the case allows (Appendix~\ref{app:protocol}). Third, estimate the shared pattern
-from thousands of photos before removing it: an estimate from a hundred photos removes little. Where none of this
-is possible, affected images can at least be flagged and set aside~\cite{bhat2022investigating}. The calibration
-depends on the hardware generation and not on the iOS release, and it has to be repeated for new hardware, since
-the iPhone~18~Pro models carry a different pattern. The same safeguards apply wherever processing adds non-unique
-artifacts, as reported for other brands~\cite{iuliani2021leak,albisani2021checking,montibeller2024shedding}.
+\paragraph{Implications for forensic practice.}
+The threshold of 60~\cite{goljan2009large} was calibrated on cameras whose fingerprints are nearly independent
+after the standard clean-up. This independence does not hold for iPhones from the 16 on, so a PCE above 60 on
+these models is not evidence of a common source. Three measures recover part of the reliability. A match should
+be reported relative to other phones of the same hardware generation, by normalising the scores per fingerprint
+and over the candidates. The fingerprint should be built from as many photos as the case allows. The shared
+pattern should be projected out only when it is estimated from thousands of photos. The calibration has to be
+repeated for each hardware generation, since the iPhone~18~Pro already carries a different pattern, and the same
+measures are likely to apply to other brands with non-unique
+artifacts~\cite{iuliani2021leak,albisani2021checking,montibeller2024shedding}. Images that cannot be corrected
+can be flagged and set aside~\cite{bhat2022investigating}.
 
-\paragraph{For privacy.}
-The line-ups use only public photos and only pixels. Five photos that a person has posted are often enough to
-link a sixth, posted anonymously, to the same phone: one photo ranks the right phone first among 15 in 43--87\%
-of tests up to the iPhone~15 family. From the iPhone~16 on the rate is 19--65\%, and 36--73\% with the
-per-fingerprint normalisation. The shared pattern thus lowers the linking rate without bringing it to chance.
-Sharing a reduced copy protects more: a messenger-sized copy leaves 17\% on four older models
-(Section~\ref{sec:copies}).
+\paragraph{Implications for privacy.}
+Five public photos of a person often suffice to link a further photo to the same phone. The right phone ranks
+first among 15 in 43--87\% of tests up to the iPhone~15 family and, once the scores are normalised, in 36--73\%
+from the iPhone~16 on. The shared pattern therefore does not make photos anonymous. A reduced copy protects
+better: a messenger-sized copy leaves 17\% on older models (Section~\ref{sec:copies}).
 
 \paragraph{Limitations.}
-\emph{Phones are accounts.} Some people use two phones of one model and some accounts are shared; we bound the
-effect (Section~\ref{sec:lineups}) but have no phones of known identity from the iPhone~16 on.
-\emph{File format.} The photos are JPEGs; the HEIF check rests on one phone at 12 megapixels.
-\emph{Confounded trends.} Models differ at once in sensor, resolution, age and source of their photos; the
-iPhone~15 family and the comparison across iOS versions remove two of these confounds, not all.
-\emph{Origin of the pattern.} That the rendering adds most of it rests on its identity across models and on four
-phones in ProRAW; we did not inspect the pipeline or test third-party camera apps.
-\emph{Reference data.} The large pool and the cohorts come from the same collection as the line-ups, the pool
-does not cover the iPhone~18~Pro models, and the independent test covers one model.
-\emph{Coverage.} Other brands remain to be tested, the copies cover eight models, and portrait-mode photos (1--3\%)
-are included without a separate measurement.
-\emph{Data availability.} We cannot offer a rerunnable benchmark. Most photos of the collection are not openly
-licensed, and a list of the photos behind each line-up would be a list of their photographers, so we release
-neither. Others therefore cannot rerun the line-ups or audit their labels. What can be rerun with our scripts is
-the pipeline on openly licensed Commons photos and the collision itself on the public photos
-of~\citet{loison2026newhope} and of iRAW. The repository also holds the aggregate results behind every table and
-figure.
-
-\paragraph{Ethics.}
-All photos were publicly accessible at the time of collection. We use them only to compute aggregate statistics,
-publish no image, fingerprint or identity derived from them, and make no attempt to identify any photographer.
-The Commons photos were listed from the categories of photos taken with each model and carry open licences. The
-Flickr photos were found through Flickr's search by camera model; most are under all rights reserved. The
-LAION-Mobile photos were fetched from the URLs in its metadata, which point to third-party websites with unknown
-licences. We therefore treat the collection as research-only and redistribute none of it. The linking test we
-measure has been public for twenty years, and our code adds no capability to it. We did not notify Apple: the
-finding concerns a forensic method and is not a vulnerability of the product. The study involves no interaction
-with people and no data beyond photos that their authors published. Our institutions have no ethics review
-board, so the study had no formal review.
+The results cover unedited, full-size JPEG originals of the main camera. Edited, cropped and zoomed photos and
+other lenses are outside their scope, and the HEIF check rests on one phone. A phone is an account and not a
+verified device; the effect is bounded (Section~\ref{sec:lineups}), but no phones of known identity were
+available from the iPhone~16 on. The origin of the pattern in the rendering stage is inferred from its identity
+across models and from four phones in ProRAW, without access to the pipeline. The reference data of the
+corrections come from the same collection as the line-ups, except in the test on one independent model. The
+models differ in sensor, resolution and the age and source of their photos, so the trend among the older models
+is confounded. Other brands remain to be tested.
 
 %% ---------------------------------------------------------------------------------------------------------------
 \section{Conclusion}
@@ -818,6 +791,26 @@ identification from a few dozen photos of other phones; neither restores the rel
 Forensic use of PRNU on recent iPhones therefore needs calibration for each hardware generation, and users should
 not assume that heavy processing makes their photos anonymous. Future work should locate the pattern within the
 rendering pipeline, repeat the line-ups on phones of known identity, and extend the study to other brands.
+
+\section*{Ethical Considerations}
+\label{sec:ethics}
+All photos were publicly accessible when they were collected. They are used only to compute aggregate
+statistics: no image, fingerprint or identity derived from them is published, and no attempt was made to identify
+a photographer. The Wikimedia Commons photos carry open licences. Most Flickr photos, found through its search by
+camera model, are under all rights reserved, and the LAION-Mobile photos come from third-party websites with
+unknown licences, so the collection is treated as research-only and is not redistributed. The linking test
+measured here has been public for twenty years, and the released code adds no capability to it. Apple was not
+notified, because the finding concerns a forensic method and not a vulnerability of the product. The study
+involves no interaction with people; the authors' institutions have no ethics review board, so it had no formal
+review.
+
+\section*{Data Availability}
+The collection cannot be released: most of its photos are not openly licensed, and a list of the photos behind
+each line-up would be a list of their photographers. The line-ups therefore cannot be rerun by others, and we do
+not offer a rerunnable benchmark. Three parts can be rerun with the released scripts: the pipeline on openly
+licensed Commons photos (Appendix~\ref{app:commons}), and the collision itself on the public photos
+of~\citet{loison2026newhope} and of iRAW. The repository also holds the aggregate results behind every table and
+figure.
 
 \begin{acks}
 We thank the photographers who publish their originals under open licences, in particular
