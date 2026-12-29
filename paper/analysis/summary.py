@@ -115,7 +115,7 @@ def loison():
     print('why the normalisation helps or not: spread of the fingerprints, and of the photos relative to it')
     print(d.groupby(['setting', 'ios'], sort=False)[['fingerprint_mean_ratio', 'photo_over_fingerprint_spread']]
           .median().round(2).to_string())
-    head('Section 5.5: independent test, pattern and cohort from our collection on the phones of Loison et al.')
+    head('Section 5.4: independent test, pattern and cohort from our collection on the phones of Loison et al.')
     d = pd.read_csv(R / 'loison_pool.csv')
     print(d.groupby(['photos', 'candidates', 'score'], sort=False).median(numeric_only=True).drop(columns='split')
           .round(3).T.to_string())
@@ -198,22 +198,22 @@ def copies():
     new = d[d.far60.notna()]
     print('models with the shared pattern (' + ', '.join(new.model.unique()) + '), medians:')
     print((100 * new.groupby('variant', sort=False)[['rank1_one', 'rank1_five', 'far60']].median()).round(1).to_string())
-    head('Section 5.6: copies of the test photo only, fingerprints from originals')
+    head('Section 5.5: copies of the test photo only, fingerprints from originals')
     one = pd.read_csv(R / 'copies_one_sided.csv')
     for col in ('rank1_one', 'far60'):
         print(col)
         print((100 * one.pivot(index='variant', columns='model', values=col).reindex(one.variant.unique())).round(1)
               .to_string())
-    head('Section 5.6: the strangers test on resized photos')
+    head('Section 5.5: the strangers test on resized photos')
     print(pd.read_csv(R / 'resize_pattern.csv').to_string(index=False))
 
 
 def provenance():
-    head('Appendix D: provenance signal')
+    head('Appendix F: provenance signal')
     for name in ('authenticity', 'localization'):
         print(pd.read_csv(R / f'{name}.csv').to_string(index=False))
     print(pd.read_csv(R / 'forgery_strength.csv', header=None).to_string(index=False, header=False))
-    head('Appendix D: the same check with the pattern of the large pool')
+    head('Appendix F: the same check with the pattern of the large pool')
     for name in ('authenticity_pool', 'localization_pool'):
         print(pd.read_csv(R / f'{name}.csv').to_string(index=False))
 

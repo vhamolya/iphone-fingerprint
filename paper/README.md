@@ -132,7 +132,7 @@ $R/resave.py "iPhone 11" "iPhone 13" "iPhone 14 Pro" "iPhone 15" "iPhone 16" "iP
 # Section 5.1: the same pattern on every iOS version (also needs the photos of Loison et al.)
 $R/cross_ios.py                                   # results/cross_ios.csv
 
-# Appendix D: the provenance signal
+# Appendix F: the provenance signal
 $R/authenticity.py                                # genuine photos first: the edits start from their scores
 #   ... generate the images with flux_make.py, see below ...
 $R/authenticity.py                                # results/authenticity.csv, localization.csv, forgery_strength.csv
@@ -165,18 +165,18 @@ after photos have left the server, gives different phones and therefore somewhat
 | Table 3, Apple ProRAW | `analysis/iraw.py` | `iraw_halves.csv`, `iraw_scenes.csv` |
 | Tables 4 and 8, line-ups and corrections | `analysis/lineups.py`, `analysis/evaluate.py` | `lineups.csv` |
 | Figure 2, bootstrap intervals of the line-ups | `analysis/intervals.py` (after `lineups.py`; saved scores only), then `analysis/figures.py` | `intervals.csv`, `intervals_groups.csv` |
-| Section 5.6, strangers test on resized photos | `analysis/resize_pattern.py` | `resize_pattern.csv` |
+| Section 5.5, strangers test on resized photos | `analysis/resize_pattern.py` | `resize_pattern.csv` |
 | Section 5.3, accounts with two phones (simulation) | `analysis/label_noise.py` (after `lineups.py`) | `label_noise.csv` |
-| Section 5.6, copies of the test photo only | `analysis/copies_one_sided.py` (after `lineups.py`) | `copies_one_sided.csv` |
+| Section 5.5, copies of the test photo only | `analysis/copies_one_sided.py` (after `lineups.py`) | `copies_one_sided.csv` |
 | Section 5.3, accounts against known devices | `analysis/groundtruth.py` (after `lineups.py`) | `groundtruth.csv` |
 | Section 5.1, the pattern in HEIC files | `analysis/heic_check.py` (run with `--with pillow-heif`) | `heic_check.csv` |
 | Section 5.4, ablation of the normalisation | `analysis/norm_ablation.py` (after `lineups.py`; reads saved scores only) | `norm_ablation.csv` |
 | Table 9, ΔsPCE under its original protocol (photos of Loison et al.) | `analysis/loison.py` | `loison.csv` |
-| Section 5.5, independent test on their phones | `analysis/loison_pool.py` (after `big_pool.py`) | `loison_pool.csv` |
+| Section 5.4, independent test on their phones | `analysis/loison_pool.py` (after `big_pool.py`) | `loison_pool.csv` |
 | Section 5.1, learned denoiser | `analysis/denoiser_drunet.py` (own environment with PyTorch; see its docstring) | `denoiser_drunet.csv` |
-| Appendix D, provenance check with the large pool | `analysis/authenticity_pool.py` (after `big_pool.py` and `authenticity.py`) | `authenticity_pool.csv`, `localization_pool.csv` |
+| Appendix F, provenance check with the large pool | `analysis/authenticity_pool.py` (after `big_pool.py` and `authenticity.py`) | `authenticity_pool.csv`, `localization_pool.csv` |
 | Table 6, copies | `analysis/resave.py` | `resave.csv` |
-| Appendix D, provenance signal | `analysis/flux_make.py`, `analysis/authenticity.py` | `authenticity.csv`, `localization.csv`, `forgery_strength.csv` |
+| Appendix F, provenance signal | `analysis/flux_make.py`, `analysis/authenticity.py` | `authenticity.csv`, `localization.csv`, `forgery_strength.csv` |
 | Every number in the text | `analysis/summary.py` | reads all of the above |
 
 `analysis/common.py` holds what the scripts share: the manifest filter, the downloader and the fingerprint of a list
